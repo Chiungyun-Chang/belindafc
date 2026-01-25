@@ -10,16 +10,24 @@ interface GalleryGridProps {
   items: GalleryItem[];
   basePath: string;
   isLoading?: boolean;
+  aspectRatio?: "landscape" | "portrait" | "square"; // portrait = A4/flyer ratio
 }
 
-const GalleryGrid = ({ items, basePath, isLoading }: GalleryGridProps) => {
+const GalleryGrid = ({ items, basePath, isLoading, aspectRatio = "landscape" }: GalleryGridProps) => {
+  // 5:4 for landscape (oil painting), 7:11 for portrait (flyer)
+  const aspectClass = aspectRatio === "portrait"
+    ? "aspect-[7/11]"
+    : aspectRatio === "square"
+      ? "aspect-square"
+      : "aspect-[5/4]";  // Standard oil painting ratio
+
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {[1, 2, 3, 4].map((i) => (
           <div
             key={i}
-            className="gallery-card aspect-[4/3] bg-muted animate-pulse"
+            className={`gallery-card ${aspectClass} bg-muted animate-pulse`}
           />
         ))}
       </div>
@@ -35,7 +43,7 @@ const GalleryGrid = ({ items, basePath, isLoading }: GalleryGridProps) => {
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {items.map((item, index) => (
         <Link
           key={item.id}
@@ -45,7 +53,7 @@ const GalleryGrid = ({ items, basePath, isLoading }: GalleryGridProps) => {
             animationDelay: `${index * 0.1}s`,
           }}
         >
-          <div className="aspect-[4/3] overflow-hidden">
+          <div className={`${aspectClass} overflow-hidden`}>
             <img
               src={item.image_url}
               alt={item.title}
@@ -60,3 +68,4 @@ const GalleryGrid = ({ items, basePath, isLoading }: GalleryGridProps) => {
 };
 
 export default GalleryGrid;
+

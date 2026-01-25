@@ -21,6 +21,8 @@ export const useExhibitions = () => {
       const { data, error } = await supabase
         .from("exhibitions")
         .select("*")
+        .not("poster_url", "is", null)  // 只顯示有海報的
+        .neq("poster_url", "")          // 排除空字串
         .order("start_date", { ascending: false });
 
       if (error) throw error;

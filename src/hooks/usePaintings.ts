@@ -20,6 +20,8 @@ export const usePaintings = () => {
       const { data, error } = await supabase
         .from("paintings")
         .select("*")
+        .not("image_url", "is", null)  // 只顯示有圖片的
+        .neq("image_url", "")          // 排除空字串
         .order("created_at", { ascending: false });
 
       if (error) throw error;

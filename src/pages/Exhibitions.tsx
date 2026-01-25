@@ -19,6 +19,7 @@ const Exhibitions = () => {
           items={galleryItems}
           basePath="/exhibitions"
           isLoading={isLoading}
+          aspectRatio="portrait"
         />
       </div>
     </MainLayout>

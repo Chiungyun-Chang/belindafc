@@ -1,0 +1,27 @@
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+
+export interface AboutContent {
+    id: string;
+    bio: string;
+    artist_statement: string | null;
+    profile_image_url: string | null;
+    created_at: string;
+    updated_at: string;
+}
+
+export const useAbout = () => {
+    return useQuery({
+        queryKey: ["about"],
+        queryFn: async () => {
+            const { data, error } = await supabase
+                .from("about")
+                .select("*")
+                .limit(1)
+                .single();
+
+            if (error && error.code !== "PGRST116") throw error; // PGRST116 = no rows returned
+            return data as AboutContent | null;
+        },
+    });
+};
