@@ -14,11 +14,15 @@ const ImageUploader = ({
     currentImageUrl,
     onImageUploaded,
     folder = "belinda_fc",
-}: ImageUploaderProps) => {
+    id,
+}: ImageUploaderProps & { id?: string }) => {
     const [isUploading, setIsUploading] = useState(false);
     const [previewUrl, setPreviewUrl] = useState<string | null>(currentImageUrl || null);
     const fileInputRef = useRef<HTMLInputElement>(null);
     const { toast } = useToast();
+
+    // Generate unique ID if not provided
+    const uniqueId = id || `image-upload-${Math.random().toString(36).substr(2, 9)}`;
 
     const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
@@ -89,7 +93,7 @@ const ImageUploader = ({
                 accept="image/*"
                 onChange={handleFileSelect}
                 className="hidden"
-                id="image-upload"
+                id={uniqueId}
             />
 
             {previewUrl ? (
@@ -118,7 +122,7 @@ const ImageUploader = ({
                 </div>
             ) : (
                 <label
-                    htmlFor="image-upload"
+                    htmlFor={uniqueId}
                     className="flex flex-col items-center justify-center w-full h-48 border-2 border-dashed border-muted-foreground/25 rounded-lg cursor-pointer hover:border-muted-foreground/50 transition-colors"
                 >
                     {isUploading ? (

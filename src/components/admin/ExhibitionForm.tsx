@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import ImageUploader from "./ImageUploader";
 import { Exhibition } from "@/hooks/useExhibitions";
+import { X, Plus, Image as ImageIcon } from "lucide-react";
 
 interface ExhibitionFormProps {
     exhibition?: Exhibition | null;
@@ -21,6 +22,8 @@ export interface ExhibitionFormData {
     start_date: string;
     end_date: string;
     poster_url: string;
+    external_link: string;
+    photos: { image_url: string; dimensions: string }[];
 }
 
 const ExhibitionForm = ({
@@ -37,6 +40,8 @@ const ExhibitionForm = ({
         start_date: "",
         end_date: "",
         poster_url: "",
+        external_link: "",
+        photos: [],
     });
 
     useEffect(() => {
@@ -49,6 +54,11 @@ const ExhibitionForm = ({
                 start_date: exhibition.start_date || "",
                 end_date: exhibition.end_date || "",
                 poster_url: exhibition.poster_url,
+                external_link: exhibition.external_link || "",
+                photos: exhibition.exhibition_photos?.map(p => ({
+                    image_url: p.image_url,
+                    dimensions: p.dimensions || ""
+                })) || [],
             });
         }
     }, [exhibition]);
@@ -68,6 +78,30 @@ const ExhibitionForm = ({
         }));
     };
 
+    // Photo handlers
+    const handleAddPhoto = (url: string) => {
+        setFormData(prev => ({
+            ...prev,
+            photos: [...prev.photos, { image_url: url, dimensions: "" }]
+        }));
+    };
+
+    const handleRemovePhoto = (index: number) => {
+        setFormData(prev => ({
+            ...prev,
+            photos: prev.photos.filter((_, i) => i !== index)
+        }));
+    };
+
+    const handlePhotoDimensionsChange = (index: number, value: string) => {
+        setFormData(prev => ({
+            ...prev,
+            photos: prev.photos.map((p, i) =>
+                i === index ? { ...p, dimensions: value } : p
+            )
+        }));
+    };
+
     const isValid = formData.title.trim() && formData.poster_url;
 
     return (
@@ -75,6 +109,7 @@ const ExhibitionForm = ({
             <div className="space-y-2">
                 <Label htmlFor="poster">Exhibition Poster *</Label>
                 <ImageUploader
+                    id="poster-upload"
                     currentImageUrl={formData.poster_url}
                     onImageUploaded={(url) =>
                         setFormData((prev) => ({ ...prev, poster_url: url }))
@@ -151,6 +186,61 @@ const ExhibitionForm = ({
                         type="date"
                         value={formData.end_date}
                         onChange={handleChange}
+                    />
+                </div>
+            </div>
+
+            <div className="space-y-2">
+                <Label htmlFor="external_link">Learn More Link</Label>
+                <Input
+                    id="external_link"
+                    name="external_link"
+                    value={formData.external_link}
+                    onChange={handleChange}
+                    placeholder="https://..."
+                />
+            </div>
+
+            {/* Gallery Photos Section */}
+            <div className="space-y-4 pt-4 border-t">
+                <h3 className="text-lg font-medium">Gallery Photos</h3>
+                <p className="text-sm text-muted-foreground">Add installation shots or extra photos. Dimensions required for layout.</p>
+
+                <div className="grid gap-4">
+                    {formData.photos.map((photo, index) => (
+                        <div key={index} className="flex items-start gap-4 p-4 border rounded-lg bg-muted/30">
+                            <div className="w-24 h-24 flex-shrink-0 rounded overflow-hidden bg-muted">
+                                <img src={photo.image_url} alt="Gallery" className="w-full h-full object-cover" />
+                            </div>
+                            <div className="flex-1 space-y-2">
+                                <Label>Dimensions (Height * Width)</Label>
+                                <Input
+                                    value={photo.dimensions}
+                                    onChange={(e) => handlePhotoDimensionsChange(index, e.target.value)}
+                                    placeholder="e.g. 72.5 * 60.5"
+                                />
+                                <p className="text-xs text-muted-foreground">Needed for auto-layout (Landscape top, Portrait bottom)</p>
+                            </div>
+                            <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon"
+                                onClick={() => handleRemovePhoto(index)}
+                                className="text-red-500 hover:text-red-600 hover:bg-red-50"
+                            >
+                                <X className="w-4 h-4" />
+                            </Button>
+                        </div>
+                    ))}
+                </div>
+
+                <div className="p-4 border-2 border-dashed rounded-lg">
+                    <div className="text-center mb-4 text-sm text-muted-foreground">Add New Photo</div>
+                    <ImageUploader
+                        id="gallery-upload"
+                        key={formData.photos.length} // Force reset after upload
+                        onImageUploaded={handleAddPhoto}
+                        folder="exhibitions/gallery"
                     />
                 </div>
             </div>

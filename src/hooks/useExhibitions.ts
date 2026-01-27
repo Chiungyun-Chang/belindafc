@@ -1,6 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
+export interface ExhibitionPhoto {
+  id: string;
+  exhibition_id: string;
+  image_url: string;
+  dimensions: string | null;
+  created_at: string;
+}
+
 export interface Exhibition {
   id: string;
   title: string;
@@ -10,8 +18,10 @@ export interface Exhibition {
   start_date: string | null;
   end_date: string | null;
   poster_url: string;
+  external_link: string | null;
   created_at: string;
   updated_at: string;
+  exhibition_photos: ExhibitionPhoto[];
 }
 
 export const useExhibitions = () => {
@@ -20,7 +30,7 @@ export const useExhibitions = () => {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("exhibitions")
-        .select("*")
+        .select("*, exhibition_photos(*)")
         .not("poster_url", "is", null)  // 只顯示有海報的
         .neq("poster_url", "")          // 排除空字串
         .order("start_date", { ascending: false });
@@ -37,7 +47,7 @@ export const useExhibition = (id: string) => {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("exhibitions")
-        .select("*")
+        .select("*, exhibition_photos(*)")
         .eq("id", id)
         .maybeSingle();
 

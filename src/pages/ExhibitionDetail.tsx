@@ -1,13 +1,32 @@
+import { useRef, useMemo } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, MapPin, Calendar } from "lucide-react";
 import MainLayout from "@/components/MainLayout";
 import { useExhibition } from "@/hooks/useExhibitions";
 import { Button } from "@/components/ui/button";
 import { format } from "date-fns";
+import { getAspectRatioStyle, isLandscape } from "@/utils/dimensions";
 
 const ExhibitionDetail = () => {
   const { id } = useParams<{ id: string }>();
   const { data: exhibition, isLoading } = useExhibition(id || "");
+
+  const sortedPhotos = useMemo(() => {
+    if (!exhibition?.exhibition_photos) return [];
+
+    const landscape: typeof exhibition.exhibition_photos = [];
+    const portrait: typeof exhibition.exhibition_photos = [];
+
+    exhibition.exhibition_photos.forEach((p) => {
+      if (isLandscape(p.dimensions)) {
+        landscape.push(p);
+      } else {
+        portrait.push(p);
+      }
+    });
+
+    return [...landscape, ...portrait];
+  }, [exhibition]);
 
   const formatDateRange = () => {
     if (!exhibition?.start_date) return null;
@@ -60,48 +79,79 @@ const ExhibitionDetail = () => {
         </Link>
 
         {/* Poster Image */}
-        <div className="gallery-card mb-8">
+        <div className="gallery-card mb-12">
           <img
             src={exhibition.poster_url}
             alt={exhibition.title}
-            className="w-full h-auto max-h-[60vh] object-contain"
+            className="w-full h-auto max-h-[80vh] object-contain mx-auto"
           />
         </div>
 
         {/* Exhibition Details */}
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 gap-12 mb-16">
           <div>
-            <h1 className="artwork-title text-5xl mb-6">{exhibition.title}</h1>
+            <h1 className="artwork-title text-4xl md:text-5xl mb-6 leading-tight">{exhibition.title}</h1>
             {exhibition.description && (
-              <p className="text-muted-foreground leading-relaxed text-lg">
+              <p className="text-muted-foreground leading-relaxed text-lg whitespace-pre-line">
                 {exhibition.description}
               </p>
             )}
           </div>
 
-          <div className="space-y-4">
-            {exhibition.venue && (
-              <div className="flex items-start gap-3 text-muted-foreground">
-                <MapPin className="w-5 h-5 mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="font-medium text-foreground">{exhibition.venue}</p>
-                  {exhibition.location && <p>{exhibition.location}</p>}
+          <div className="space-y-6">
+            <div className="p-6 bg-muted/30 rounded-lg space-y-4">
+              {exhibition.venue && (
+                <div className="flex items-start gap-3">
+                  <MapPin className="w-5 h-5 mt-1 text-muted-foreground flex-shrink-0" />
+                  <div>
+                    <p className="font-medium text-foreground text-lg">{exhibition.venue}</p>
+                    {exhibition.location && <p className="text-muted-foreground">{exhibition.location}</p>}
+                  </div>
                 </div>
-              </div>
-            )}
-            
-            {formatDateRange() && (
-              <div className="flex items-center gap-3 text-muted-foreground">
-                <Calendar className="w-5 h-5 flex-shrink-0" />
-                <p>{formatDateRange()}</p>
-              </div>
-            )}
+              )}
 
-            <Button className="mt-6 rounded-full px-8 py-6 text-base">
-              Learn more
-            </Button>
+              {formatDateRange() && (
+                <div className="flex items-center gap-3">
+                  <Calendar className="w-5 h-5 text-muted-foreground flex-shrink-0" />
+                  <p className="text-muted-foreground">{formatDateRange()}</p>
+                </div>
+              )}
+            </div>
+
+            {exhibition.external_link && (
+              <Button asChild className="w-full md:w-auto rounded-full px-8 py-6 text-base">
+                <a href={exhibition.external_link} target="_blank" rel="noopener noreferrer">
+                  Learn more
+                </a>
+              </Button>
+            )}
           </div>
         </div>
+
+        {/* Exhibition Gallery */}
+        {sortedPhotos.length > 0 && (
+          <div className="border-t pt-16">
+            <h2 className="artwork-title text-3xl mb-8">Installation View</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {sortedPhotos.map((photo) => (
+                <div key={photo.id} className="gallery-card group">
+                  <div
+                    className="relative w-full bg-muted overflow-hidden rounded-gallery"
+                    style={getAspectRatioStyle(photo.dimensions)}
+                  >
+                    <img
+                      src={photo.image_url}
+                      alt="Exhibition view"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
       </div>
     </MainLayout>
   );

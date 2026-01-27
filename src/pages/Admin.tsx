@@ -166,6 +166,8 @@ const Admin = () => {
     const handleExhibitionSubmit = async (data: ExhibitionFormData) => {
         setIsSubmitting(true);
         try {
+            let exhibitionId = selectedExhibition?.id;
+
             if (selectedExhibition) {
                 // Update existing exhibition
                 const { error } = await supabase
@@ -178,35 +180,70 @@ const Admin = () => {
                         start_date: data.start_date || null,
                         end_date: data.end_date || null,
                         poster_url: data.poster_url,
+                        external_link: data.external_link || null,
                         updated_at: new Date().toISOString(),
                     })
                     .eq("id", selectedExhibition.id);
 
                 if (error) throw error;
-                toast({ title: "Exhibition updated successfully" });
+                toast({ title: "Exhibition details updated" });
             } else {
                 // Create new exhibition
-                const { error } = await supabase.from("exhibitions").insert({
-                    title: data.title,
-                    description: data.description || null,
-                    venue: data.venue || null,
-                    location: data.location || null,
-                    start_date: data.start_date || null,
-                    end_date: data.end_date || null,
-                    poster_url: data.poster_url,
-                });
+                const { data: newExhibition, error } = await supabase
+                    .from("exhibitions")
+                    .insert({
+                        title: data.title,
+                        description: data.description || null,
+                        venue: data.venue || null,
+                        location: data.location || null,
+                        start_date: data.start_date || null,
+                        end_date: data.end_date || null,
+                        poster_url: data.poster_url,
+                        external_link: data.external_link || null,
+                    })
+                    .select()
+                    .single();
 
                 if (error) throw error;
-                toast({ title: "Exhibition added successfully" });
+                exhibitionId = newExhibition.id;
+                toast({ title: "Exhibition created successfully" });
+            }
+
+            // Sync Photos (Delete all -> Re-insert strategy)
+            if (exhibitionId) {
+                // 1. Delete existing photos
+                const { error: deleteError } = await supabase
+                    .from("exhibition_photos")
+                    .delete()
+                    .eq("exhibition_id", exhibitionId);
+
+                if (deleteError) throw deleteError;
+
+                // 2. Insert new photos
+                if (data.photos.length > 0) {
+                    const photosToInsert = data.photos.map(p => ({
+                        exhibition_id: exhibitionId,
+                        image_url: p.image_url,
+                        dimensions: p.dimensions || null
+                    }));
+
+                    const { error: insertError } = await supabase
+                        .from("exhibition_photos")
+                        .insert(photosToInsert);
+
+                    if (insertError) throw insertError;
+                }
             }
 
             queryClient.invalidateQueries({ queryKey: ["exhibitions"] });
             setExhibitionDialogOpen(false);
-        } catch (error) {
+            toast({ title: "Exhibition saved successfully" });
+
+        } catch (error: any) {
             console.error("Error saving exhibition:", error);
             toast({
                 title: "Error",
-                description: "Failed to save exhibition. Please try again.",
+                description: `Failed to save exhibition: ${error.message || "Unknown error"}`,
                 variant: "destructive",
             });
         } finally {

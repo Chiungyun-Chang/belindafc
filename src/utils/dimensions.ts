@@ -23,3 +23,16 @@ export const getAspectRatioStyle = (dimensions: string | null): React.CSSPropert
 
     return { aspectRatio: '4/5' }; // Default fallback
 };
+
+export const isLandscape = (dimensions: string | null): boolean => {
+    if (!dimensions) return false;
+    // Regex matches "Number * Number" with standard or special asterisk
+    const match = dimensions.match(/(\d+\.?\d*)\s*[\*xX∗]\s*(\d+\.?\d*)/);
+    if (match) {
+        const height = parseFloat(match[1]);
+        const width = parseFloat(match[2]);
+        // If Width > Height -> Landscape
+        return width > height;
+    }
+    return false;
+};
