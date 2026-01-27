@@ -32,19 +32,43 @@ export default async function handler(req, res) {
     // Verify token with Supabase
     try {
         const supabaseUrl = process.env.VITE_SUPABASE_URL;
+        const supabaseKey = process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+
+        // Debug: Log env vars presence (not values for security)
+        console.log('Supabase URL present:', !!supabaseUrl);
+        console.log('Supabase Key present:', !!supabaseKey);
+
+        if (!supabaseUrl || !supabaseKey) {
+            console.error('Missing Supabase environment variables');
+            return res.status(500).json({
+                error: 'Server configuration error - Missing Supabase credentials',
+                debug: { urlPresent: !!supabaseUrl, keyPresent: !!supabaseKey }
+            });
+        }
+
         const response = await fetch(`${supabaseUrl}/auth/v1/user`, {
             headers: {
                 Authorization: `Bearer ${token}`,
-                apikey: process.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+                apikey: supabaseKey,
             },
         });
 
         if (!response.ok) {
-            return res.status(401).json({ error: 'Unauthorized - Invalid token' });
+            const errorBody = await response.text();
+            console.error('Supabase auth failed:', response.status, errorBody);
+            return res.status(401).json({
+                error: 'Unauthorized - Invalid token',
+                debug: { status: response.status, message: errorBody }
+            });
         }
+
+        console.log('Token verified successfully');
     } catch (error) {
         console.error('Auth verification error:', error);
-        return res.status(401).json({ error: 'Unauthorized - Token verification failed' });
+        return res.status(401).json({
+            error: 'Unauthorized - Token verification failed',
+            debug: { message: error.message }
+        });
     }
 
     // Get the base64 image and folder from request body
