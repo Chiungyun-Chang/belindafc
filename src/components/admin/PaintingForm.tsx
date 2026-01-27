@@ -117,14 +117,17 @@ const PaintingForm = ({
                 </div>
 
                 <div className="space-y-2">
-                    <Label htmlFor="dimensions">Dimensions</Label>
+                    <Label htmlFor="dimensions">Dimensions (Height * Width)</Label>
                     <Input
                         id="dimensions"
                         name="dimensions"
                         value={formData.dimensions}
                         onChange={handleChange}
-                        placeholder="e.g., 24 x 36 inches"
+                        placeholder="e.g., 72.5 * 60.5 cm"
                     />
+                    <p className="text-xs text-muted-foreground">
+                        Format: Height * Width (e.g., "72.5 * 60.5"). Used for automatic layout.
+                    </p>
                 </div>
             </div>
 
