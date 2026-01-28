@@ -1,0 +1,32 @@
+{
+    "nav": {
+        "work": "作品",
+        "exhibitions": "展覽",
+        "about": "關於",
+        "admin": "管理"
+    },
+    "home": {
+        "title": "作品集"
+    },
+    "exhibitions": {
+        "title": "展覽",
+        "backToExhibitions": "返回展覽列表",
+        "notFound": "找不到此展覽。",
+        "learnMore": "了解更多",
+        "installationView": "展場實景"
+    },
+    "about": {
+        "title": "關於",
+        "artistStatement": "創作理念"
+    },
+    "work": {
+        "backToWork": "返回作品"
+    },
+    "common": {
+        "loading": "載入中...",
+        "error": "錯誤"
+    },
+    "footer": {
+        "copyright": "© {year} 陳貝琳達. 版權所有."
+    }
+}

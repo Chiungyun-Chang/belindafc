@@ -1,8 +1,10 @@
 import MainLayout from "@/components/MainLayout";
 import { useAbout } from "@/hooks/useAbout";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const About = () => {
   const { data: about, isLoading } = useAbout();
+  const { t } = useLanguage();
 
   // Default content if no data in Supabase
   const defaultBio = `Belinda FC Lo is a visual artist whose oil paintings explore the 
@@ -27,7 +29,7 @@ and is held in private collections worldwide.`;
     return (
       <MainLayout>
         <div className="max-w-3xl animate-fade-in">
-          <h1 className="artwork-title text-5xl mb-8">About</h1>
+          <h1 className="artwork-title text-5xl mb-8">{t('about.title')}</h1>
           <div className="animate-pulse space-y-4">
             <div className="h-4 bg-muted rounded w-3/4"></div>
             <div className="h-4 bg-muted rounded w-full"></div>
@@ -45,7 +47,7 @@ and is held in private collections worldwide.`;
   return (
     <MainLayout>
       <div className="max-w-3xl animate-fade-in">
-        <h1 className="artwork-title text-5xl mb-8">About</h1>
+        <h1 className="artwork-title text-5xl mb-8">{t('about.title')}</h1>
 
         <div className="space-y-8">
           {profileImage && (
@@ -66,7 +68,7 @@ and is held in private collections worldwide.`;
 
           {artistStatement && (
             <div className="mt-12 pt-8 border-t border-border">
-              <h2 className="artwork-title text-3xl mb-6">Artist Statement</h2>
+              <h2 className="artwork-title text-3xl mb-6">{t('about.artistStatement')}</h2>
               <div className="space-y-4 text-lg leading-relaxed text-muted-foreground italic">
                 {artistStatement.split('\n\n').map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>

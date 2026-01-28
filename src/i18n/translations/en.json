@@ -1,0 +1,32 @@
+{
+    "nav": {
+        "work": "Work",
+        "exhibitions": "Exhibitions",
+        "about": "About",
+        "admin": "Admin"
+    },
+    "home": {
+        "title": "Gallery"
+    },
+    "exhibitions": {
+        "title": "Exhibitions",
+        "backToExhibitions": "Back to exhibitions",
+        "notFound": "Exhibition not found.",
+        "learnMore": "Learn more",
+        "installationView": "Installation View"
+    },
+    "about": {
+        "title": "About",
+        "artistStatement": "Artist Statement"
+    },
+    "work": {
+        "backToWork": "Back to work"
+    },
+    "common": {
+        "loading": "Loading...",
+        "error": "Error"
+    },
+    "footer": {
+        "copyright": "© {year} Belinda Chen. All rights reserved."
+    }
+}

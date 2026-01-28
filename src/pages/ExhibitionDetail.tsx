@@ -1,15 +1,18 @@
 import { useRef, useMemo } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { ArrowLeft, MapPin, Calendar } from "lucide-react";
 import MainLayout from "@/components/MainLayout";
 import { useExhibition } from "@/hooks/useExhibitions";
 import { Button } from "@/components/ui/button";
 import { format } from "date-fns";
 import { getAspectRatioStyle, isLandscape } from "@/utils/dimensions";
+import { useLanguage } from "@/i18n/LanguageContext";
+import LocalizedLink from "@/components/LocalizedLink";
 
 const ExhibitionDetail = () => {
   const { id } = useParams<{ id: string }>();
   const { data: exhibition, isLoading } = useExhibition(id || "");
+  const { t } = useLanguage();
 
   const sortedPhotos = useMemo(() => {
     if (!exhibition?.exhibition_photos) return [];
@@ -54,14 +57,14 @@ const ExhibitionDetail = () => {
     return (
       <MainLayout>
         <div className="max-w-5xl">
-          <Link
+          <LocalizedLink
             to="/exhibitions"
             className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8"
           >
             <ArrowLeft className="w-4 h-4" />
-            Back to exhibitions
-          </Link>
-          <p className="text-lg text-muted-foreground">Exhibition not found.</p>
+            {t('exhibitions.backToExhibitions')}
+          </LocalizedLink>
+          <p className="text-lg text-muted-foreground">{t('exhibitions.notFound')}</p>
         </div>
       </MainLayout>
     );
@@ -70,13 +73,13 @@ const ExhibitionDetail = () => {
   return (
     <MainLayout>
       <div className="max-w-5xl animate-fade-in">
-        <Link
+        <LocalizedLink
           to="/exhibitions"
           className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8"
         >
           <ArrowLeft className="w-4 h-4" />
-          Back to exhibitions
-        </Link>
+          {t('exhibitions.backToExhibitions')}
+        </LocalizedLink>
 
         {/* Poster Image */}
         <div className="gallery-card mb-12">
@@ -121,7 +124,7 @@ const ExhibitionDetail = () => {
             {exhibition.external_link && (
               <Button asChild className="w-full md:w-auto rounded-full px-8 py-6 text-base">
                 <a href={exhibition.external_link} target="_blank" rel="noopener noreferrer">
-                  Learn more
+                  {t('exhibitions.learnMore')}
                 </a>
               </Button>
             )}
@@ -131,7 +134,7 @@ const ExhibitionDetail = () => {
         {/* Exhibition Gallery */}
         {sortedPhotos.length > 0 && (
           <div className="border-t pt-16">
-            <h2 className="artwork-title text-3xl mb-8">Installation View</h2>
+            <h2 className="artwork-title text-3xl mb-8">{t('exhibitions.installationView')}</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {sortedPhotos.map((photo) => (
                 <div key={photo.id} className="gallery-card group">

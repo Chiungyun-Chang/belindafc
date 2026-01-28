@@ -1,12 +1,15 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import MainLayout from "@/components/MainLayout";
 import { usePainting } from "@/hooks/usePaintings";
 import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/i18n/LanguageContext";
+import LocalizedLink from "@/components/LocalizedLink";
 
 const WorkDetail = () => {
   const { id } = useParams<{ id: string }>();
   const { data: painting, isLoading } = usePainting(id || "");
+  const { t } = useLanguage();
 
   if (isLoading) {
     return (
@@ -24,13 +27,13 @@ const WorkDetail = () => {
     return (
       <MainLayout>
         <div className="max-w-5xl">
-          <Link
+          <LocalizedLink
             to="/"
             className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8"
           >
             <ArrowLeft className="w-4 h-4" />
-            Back to gallery
-          </Link>
+            {t('work.backToWork')}
+          </LocalizedLink>
           <p className="text-lg text-muted-foreground">Painting not found.</p>
         </div>
       </MainLayout>
@@ -40,13 +43,13 @@ const WorkDetail = () => {
   return (
     <MainLayout>
       <div className="max-w-5xl animate-fade-in">
-        <Link
+        <LocalizedLink
           to="/"
           className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8"
         >
           <ArrowLeft className="w-4 h-4" />
-          Back to gallery
-        </Link>
+          {t('work.backToWork')}
+        </LocalizedLink>
 
         {/* Artwork Image */}
         <div className="gallery-card mb-8">

@@ -2,10 +2,12 @@ import MainLayout from "@/components/MainLayout";
 import GalleryGrid from "@/components/GalleryGrid";
 import { usePaintings } from "@/hooks/usePaintings";
 import { useMemo } from "react";
-import { getAspectRatioStyle, isLandscape } from "@/utils/dimensions";
+import { isLandscape } from "@/utils/dimensions";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const Index = () => {
   const { data: paintings, isLoading } = usePaintings();
+  const { lang } = useLanguage();
 
   const sortedPaintings = useMemo(() => {
     if (!paintings) return [];
@@ -31,7 +33,7 @@ const Index = () => {
       <div className="max-w-5xl animate-fade-in">
         <GalleryGrid
           items={sortedPaintings}
-          basePath="/work"
+          basePath={`/${lang}/work`}
           isLoading={isLoading}
         />
       </div>
