@@ -1,11 +1,11 @@
 import React, { createContext, useContext, ReactNode } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import en from './translations/en.json';
-import zh from './translations/zh.json';
+import tw from './translations/tw.json';
 
-export type Language = 'en' | 'zh';
+export type Language = 'en' | 'tw';
 
-const translations: Record<Language, typeof en> = { en, zh };
+const translations: Record<Language, typeof en> = { en, tw };
 
 interface LanguageContextType {
     lang: Language;
@@ -21,7 +21,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     const location = useLocation();
 
     // Default to 'en' if no valid language in URL
-    const lang: Language = (langParam === 'zh' || langParam === 'en') ? langParam : 'en';
+    const lang: Language = (langParam === 'tw' || langParam === 'en') ? langParam : 'en';
 
     const t = (key: string, params?: Record<string, string | number>): string => {
         const keys = key.split('.');
@@ -49,7 +49,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     const switchLanguage = (newLang: Language) => {
         // Replace current language in path with new language
         const currentPath = location.pathname;
-        const newPath = currentPath.replace(/^\/(en|zh)/, `/${newLang}`);
+        const newPath = currentPath.replace(/^\/(en|tw)/, `/${newLang}`);
         navigate(newPath);
     };
 

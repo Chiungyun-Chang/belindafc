@@ -14,7 +14,7 @@ const ArtistSidebar = () => {
 
   // Check if current path matches the nav item
   const isActive = (path: string) => {
-    const currentPath = location.pathname.replace(/^\/(en|zh)/, '');
+    const currentPath = location.pathname.replace(/^\/(en|tw)/, '');
     if (path === '/') {
       return currentPath === '' || currentPath === '/';
     }
@@ -54,17 +54,17 @@ const ArtistSidebar = () => {
           <button
             onClick={() => switchLanguage('en')}
             className={`px-3 py-1 text-sm rounded transition-colors ${lang === 'en'
-                ? 'bg-primary text-primary-foreground'
-                : 'bg-secondary hover:bg-muted'
+              ? 'bg-primary text-primary-foreground'
+              : 'bg-secondary hover:bg-muted'
               }`}
           >
             EN
           </button>
           <button
-            onClick={() => switchLanguage('zh')}
-            className={`px-3 py-1 text-sm rounded transition-colors ${lang === 'zh'
-                ? 'bg-primary text-primary-foreground'
-                : 'bg-secondary hover:bg-muted'
+            onClick={() => switchLanguage('tw')}
+            className={`px-3 py-1 text-sm rounded transition-colors ${lang === 'tw'
+              ? 'bg-primary text-primary-foreground'
+              : 'bg-secondary hover:bg-muted'
               }`}
           >
             中
