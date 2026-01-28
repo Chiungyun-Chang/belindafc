@@ -2,7 +2,7 @@
     "nav": {
         "work": "作品",
         "exhibitions": "展覽",
-        "about": "關於",
+        "about": "作者介紹",
         "admin": "管理"
     },
     "home": {
@@ -16,7 +16,7 @@
         "installationView": "展場實景"
     },
     "about": {
-        "title": "關於",
+        "title": "作者介紹",
         "artistStatement": "創作理念"
     },
     "work": {
