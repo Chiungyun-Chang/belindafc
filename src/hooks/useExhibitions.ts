@@ -12,9 +12,13 @@ export interface ExhibitionPhoto {
 export interface Exhibition {
   id: string;
   title: string;
+  title_tw: string | null;
   description: string | null;
+  description_tw: string | null;
   venue: string | null;
+  venue_tw: string | null;
   location: string | null;
+  location_tw: string | null;
   start_date: string | null;
   end_date: string | null;
   poster_url: string;

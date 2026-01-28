@@ -15,8 +15,11 @@ interface PaintingFormProps {
 
 export interface PaintingFormData {
     title: string;
+    title_tw: string;
     description: string;
+    description_tw: string;
     medium: string;
+    medium_tw: string;
     dimensions: string;
     year: number | null;
     image_url: string;
@@ -30,8 +33,11 @@ const PaintingForm = ({
 }: PaintingFormProps) => {
     const [formData, setFormData] = useState<PaintingFormData>({
         title: "",
+        title_tw: "",
         description: "",
+        description_tw: "",
         medium: "",
+        medium_tw: "",
         dimensions: "",
         year: null,
         image_url: "",
@@ -41,8 +47,11 @@ const PaintingForm = ({
         if (painting) {
             setFormData({
                 title: painting.title,
+                title_tw: painting.title_tw || "",
                 description: painting.description || "",
+                description_tw: painting.description_tw || "",
                 medium: painting.medium || "",
+                medium_tw: painting.medium_tw || "",
                 dimensions: painting.dimensions || "",
                 year: painting.year,
                 image_url: painting.image_url,
@@ -80,33 +89,61 @@ const PaintingForm = ({
                 />
             </div>
 
-            <div className="space-y-2">
-                <Label htmlFor="title">Title *</Label>
-                <Input
-                    id="title"
-                    name="title"
-                    value={formData.title}
-                    onChange={handleChange}
-                    placeholder="Enter painting title"
-                    required
-                />
-            </div>
-
-            <div className="space-y-2">
-                <Label htmlFor="description">Description</Label>
-                <Textarea
-                    id="description"
-                    name="description"
-                    value={formData.description}
-                    onChange={handleChange}
-                    placeholder="Enter painting description"
-                    rows={4}
-                />
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
+            {/* Title Section */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                    <Label htmlFor="medium">Medium</Label>
+                    <Label htmlFor="title">Title (EN) *</Label>
+                    <Input
+                        id="title"
+                        name="title"
+                        value={formData.title}
+                        onChange={handleChange}
+                        placeholder="Enter painting title"
+                        required
+                    />
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="title_tw">標題 (中文)</Label>
+                    <Input
+                        id="title_tw"
+                        name="title_tw"
+                        value={formData.title_tw}
+                        onChange={handleChange}
+                        placeholder="輸入中文標題"
+                    />
+                </div>
+            </div>
+
+            {/* Description Section */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                    <Label htmlFor="description">Description (EN)</Label>
+                    <Textarea
+                        id="description"
+                        name="description"
+                        value={formData.description}
+                        onChange={handleChange}
+                        placeholder="Enter painting description"
+                        rows={4}
+                    />
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="description_tw">描述 (中文)</Label>
+                    <Textarea
+                        id="description_tw"
+                        name="description_tw"
+                        value={formData.description_tw}
+                        onChange={handleChange}
+                        placeholder="輸入中文描述"
+                        rows={4}
+                    />
+                </div>
+            </div>
+
+            {/* Medium Section */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                    <Label htmlFor="medium">Medium (EN)</Label>
                     <Input
                         id="medium"
                         name="medium"
@@ -115,7 +152,19 @@ const PaintingForm = ({
                         placeholder="e.g., Oil on canvas"
                     />
                 </div>
+                <div className="space-y-2">
+                    <Label htmlFor="medium_tw">媒材 (中文)</Label>
+                    <Input
+                        id="medium_tw"
+                        name="medium_tw"
+                        value={formData.medium_tw}
+                        onChange={handleChange}
+                        placeholder="例如：油彩、畫布"
+                    />
+                </div>
+            </div>
 
+            <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                     <Label htmlFor="dimensions">Dimensions (Height * Width)</Label>
                     <Input
@@ -129,20 +178,20 @@ const PaintingForm = ({
                         Format: Height * Width (e.g., "72.5 * 60.5"). Used for automatic layout.
                     </p>
                 </div>
-            </div>
 
-            <div className="space-y-2">
-                <Label htmlFor="year">Year</Label>
-                <Input
-                    id="year"
-                    name="year"
-                    type="number"
-                    value={formData.year || ""}
-                    onChange={handleChange}
-                    placeholder="e.g., 2024"
-                    min={1900}
-                    max={2100}
-                />
+                <div className="space-y-2">
+                    <Label htmlFor="year">Year</Label>
+                    <Input
+                        id="year"
+                        name="year"
+                        type="number"
+                        value={formData.year || ""}
+                        onChange={handleChange}
+                        placeholder="e.g., 2024"
+                        min={1900}
+                        max={2100}
+                    />
+                </div>
             </div>
 
             <div className="flex justify-end gap-3 pt-4">

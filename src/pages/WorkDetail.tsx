@@ -9,7 +9,12 @@ import LocalizedLink from "@/components/LocalizedLink";
 const WorkDetail = () => {
   const { id } = useParams<{ id: string }>();
   const { data: painting, isLoading } = usePainting(id || "");
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+
+  // Get bilingual content
+  const getTitle = () => lang === 'tw' ? (painting?.title_tw || painting?.title) : painting?.title;
+  const getDescription = () => lang === 'tw' ? (painting?.description_tw || painting?.description) : painting?.description;
+  const getMedium = () => lang === 'tw' ? (painting?.medium_tw || painting?.medium) : painting?.medium;
 
   if (isLoading) {
     return (
@@ -55,7 +60,7 @@ const WorkDetail = () => {
         <div className="gallery-card mb-8">
           <img
             src={painting.image_url}
-            alt={painting.title}
+            alt={getTitle() || ''}
             className="w-full h-auto max-h-[60vh] object-contain"
           />
         </div>
@@ -63,17 +68,17 @@ const WorkDetail = () => {
         {/* Artwork Details */}
         <div className="grid md:grid-cols-2 gap-8">
           <div>
-            <h1 className="artwork-title text-5xl mb-6">{painting.title}</h1>
-            {painting.description && (
+            <h1 className="artwork-title text-5xl mb-6">{getTitle()}</h1>
+            {getDescription() && (
               <p className="text-muted-foreground leading-relaxed text-lg">
-                {painting.description}
+                {getDescription()}
               </p>
             )}
           </div>
 
           <div className="space-y-4">
-            {painting.medium && (
-              <p className="text-muted-foreground">{painting.medium}</p>
+            {getMedium() && (
+              <p className="text-muted-foreground">{getMedium()}</p>
             )}
             {painting.dimensions && (
               <p className="text-muted-foreground">{painting.dimensions}</p>

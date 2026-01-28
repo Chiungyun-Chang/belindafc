@@ -111,8 +111,11 @@ const Admin = () => {
                     .from("paintings")
                     .update({
                         title: data.title,
+                        title_tw: data.title_tw || null,
                         description: data.description || null,
+                        description_tw: data.description_tw || null,
                         medium: data.medium || null,
+                        medium_tw: data.medium_tw || null,
                         dimensions: data.dimensions || null,
                         year: data.year,
                         image_url: data.image_url,
@@ -126,8 +129,11 @@ const Admin = () => {
                 // Create new painting
                 const { error } = await supabase.from("paintings").insert({
                     title: data.title,
+                    title_tw: data.title_tw || null,
                     description: data.description || null,
+                    description_tw: data.description_tw || null,
                     medium: data.medium || null,
+                    medium_tw: data.medium_tw || null,
                     dimensions: data.dimensions || null,
                     year: data.year,
                     image_url: data.image_url,

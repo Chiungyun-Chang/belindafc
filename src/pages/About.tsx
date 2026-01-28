@@ -4,10 +4,10 @@ import { useLanguage } from "@/i18n/LanguageContext";
 
 const About = () => {
   const { data: about, isLoading } = useAbout();
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   // Default content if no data in Supabase
-  const defaultBio = `Belinda FC Lo is a visual artist whose oil paintings explore the 
+  const defaultBioEn = `Belinda FC Lo is a visual artist whose oil paintings explore the 
 interplay of light, color, and emotion. Her work draws inspiration 
 from the natural world, capturing fleeting moments of beauty in 
 landscapes, florals, and quiet interior scenes.
@@ -15,15 +15,13 @@ landscapes, florals, and quiet interior scenes.
 With a classical approach to technique and a contemporary eye for 
 composition, Belinda creates works that invite contemplation and 
 connection. Each piece is crafted with meticulous attention to detail, 
-resulting in paintings that feel both timeless and intimately personal.
+resulting in paintings that feel both timeless and intimately personal.`;
 
-Originally trained in traditional oil painting, Belinda has developed 
-a distinctive style that balances realism with a subtle impressionistic 
-quality. Her palette reflects the warm, golden tones of the California 
-landscape where she lives and works.
+  const defaultBioTw = `羅貝琳達是一位視覺藝術家，透過油畫創作探索光影、色彩與情感的交織。
+她的作品深受自然世界啟發，捕捉風景、花卉和靜謐室內場景中稍縱即逝的美麗瞬間。
 
-Belinda's work has been exhibited in galleries throughout the Bay Area 
-and is held in private collections worldwide.`;
+憑藉著傳統的繪畫技法與當代的構圖視角，貝琳達創作出令人沉思並產生共鳴的作品。
+每一件作品都經過精心雕琢，呈現出既永恆又親密的個人風格。`;
 
   if (isLoading) {
     return (
@@ -40,8 +38,15 @@ and is held in private collections worldwide.`;
     );
   }
 
-  const bio = about?.bio || defaultBio;
-  const artistStatement = about?.artist_statement;
+  // Use Chinese content if available and language is TW, otherwise use English
+  const bio = lang === 'tw'
+    ? (about?.bio_tw || about?.bio || defaultBioTw)
+    : (about?.bio || defaultBioEn);
+
+  const artistStatement = lang === 'tw'
+    ? (about?.artist_statement_tw || about?.artist_statement)
+    : about?.artist_statement;
+
   const profileImage = about?.profile_image_url;
 
   return (
