@@ -41,7 +41,7 @@ const App = () => (
           <Route path="/" element={<Navigate to="/en" replace />} />
 
           {/* Admin route (no language prefix needed) */}
-          <Route path="/admin" element={<Admin />} />
+          <Route path="/dollars" element={<Admin />} />
 
           {/* Language-prefixed routes */}
           <Route path="/:lang/*" element={<LanguageRoutes />} />
