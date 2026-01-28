@@ -180,9 +180,13 @@ const Admin = () => {
                     .from("exhibitions")
                     .update({
                         title: data.title,
+                        title_tw: data.title_tw || null,
                         description: data.description || null,
+                        description_tw: data.description_tw || null,
                         venue: data.venue || null,
+                        venue_tw: data.venue_tw || null,
                         location: data.location || null,
+                        location_tw: data.location_tw || null,
                         start_date: data.start_date || null,
                         end_date: data.end_date || null,
                         poster_url: data.poster_url,
@@ -199,9 +203,13 @@ const Admin = () => {
                     .from("exhibitions")
                     .insert({
                         title: data.title,
+                        title_tw: data.title_tw || null,
                         description: data.description || null,
+                        description_tw: data.description_tw || null,
                         venue: data.venue || null,
+                        venue_tw: data.venue_tw || null,
                         location: data.location || null,
+                        location_tw: data.location_tw || null,
                         start_date: data.start_date || null,
                         end_date: data.end_date || null,
                         poster_url: data.poster_url,
@@ -267,7 +275,9 @@ const Admin = () => {
                     .from("about")
                     .update({
                         bio: data.bio,
+                        bio_tw: data.bio_tw || null,
                         artist_statement: data.artist_statement || null,
+                        artist_statement_tw: data.artist_statement_tw || null,
                         profile_image_url: data.profile_image_url || null,
                         updated_at: new Date().toISOString(),
                     })
@@ -279,7 +289,9 @@ const Admin = () => {
                 // Create new about entry
                 const { error } = await supabase.from("about").insert({
                     bio: data.bio,
+                    bio_tw: data.bio_tw || null,
                     artist_statement: data.artist_statement || null,
+                    artist_statement_tw: data.artist_statement_tw || null,
                     profile_image_url: data.profile_image_url || null,
                 });
 

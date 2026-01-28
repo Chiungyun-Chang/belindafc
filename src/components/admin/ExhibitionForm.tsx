@@ -16,9 +16,13 @@ interface ExhibitionFormProps {
 
 export interface ExhibitionFormData {
     title: string;
+    title_tw: string;
     description: string;
+    description_tw: string;
     venue: string;
+    venue_tw: string;
     location: string;
+    location_tw: string;
     start_date: string;
     end_date: string;
     poster_url: string;
@@ -34,9 +38,13 @@ const ExhibitionForm = ({
 }: ExhibitionFormProps) => {
     const [formData, setFormData] = useState<ExhibitionFormData>({
         title: "",
+        title_tw: "",
         description: "",
+        description_tw: "",
         venue: "",
+        venue_tw: "",
         location: "",
+        location_tw: "",
         start_date: "",
         end_date: "",
         poster_url: "",
@@ -48,9 +56,13 @@ const ExhibitionForm = ({
         if (exhibition) {
             setFormData({
                 title: exhibition.title,
+                title_tw: exhibition.title_tw || "",
                 description: exhibition.description || "",
+                description_tw: exhibition.description_tw || "",
                 venue: exhibition.venue || "",
+                venue_tw: exhibition.venue_tw || "",
                 location: exhibition.location || "",
+                location_tw: exhibition.location_tw || "",
                 start_date: exhibition.start_date || "",
                 end_date: exhibition.end_date || "",
                 poster_url: exhibition.poster_url,
@@ -118,33 +130,61 @@ const ExhibitionForm = ({
                 />
             </div>
 
-            <div className="space-y-2">
-                <Label htmlFor="title">Title *</Label>
-                <Input
-                    id="title"
-                    name="title"
-                    value={formData.title}
-                    onChange={handleChange}
-                    placeholder="e.g., 2026 February Los Altos Library"
-                    required
-                />
-            </div>
-
-            <div className="space-y-2">
-                <Label htmlFor="description">Description</Label>
-                <Textarea
-                    id="description"
-                    name="description"
-                    value={formData.description}
-                    onChange={handleChange}
-                    placeholder="Enter exhibition description"
-                    rows={4}
-                />
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
+            {/* Title Section */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                    <Label htmlFor="venue">Venue</Label>
+                    <Label htmlFor="title">Title (EN) *</Label>
+                    <Input
+                        id="title"
+                        name="title"
+                        value={formData.title}
+                        onChange={handleChange}
+                        placeholder="e.g., 2026 February Los Altos Library"
+                        required
+                    />
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="title_tw">標題 (中文)</Label>
+                    <Input
+                        id="title_tw"
+                        name="title_tw"
+                        value={formData.title_tw}
+                        onChange={handleChange}
+                        placeholder="例如：2026年2月洛斯阿圖斯圖書館展覽"
+                    />
+                </div>
+            </div>
+
+            {/* Description Section */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                    <Label htmlFor="description">Description (EN)</Label>
+                    <Textarea
+                        id="description"
+                        name="description"
+                        value={formData.description}
+                        onChange={handleChange}
+                        placeholder="Enter exhibition description"
+                        rows={4}
+                    />
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="description_tw">描述 (中文)</Label>
+                    <Textarea
+                        id="description_tw"
+                        name="description_tw"
+                        value={formData.description_tw}
+                        onChange={handleChange}
+                        placeholder="輸入中文描述"
+                        rows={4}
+                    />
+                </div>
+            </div>
+
+            {/* Venue Section */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                    <Label htmlFor="venue">Venue (EN)</Label>
                     <Input
                         id="venue"
                         name="venue"
@@ -153,15 +193,38 @@ const ExhibitionForm = ({
                         placeholder="e.g., Los Altos Library"
                     />
                 </div>
-
                 <div className="space-y-2">
-                    <Label htmlFor="location">Location</Label>
+                    <Label htmlFor="venue_tw">展覽地點 (中文)</Label>
+                    <Input
+                        id="venue_tw"
+                        name="venue_tw"
+                        value={formData.venue_tw}
+                        onChange={handleChange}
+                        placeholder="例如：洛斯阿圖斯圖書館"
+                    />
+                </div>
+            </div>
+
+            {/* Location Section */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                    <Label htmlFor="location">Location (EN)</Label>
                     <Input
                         id="location"
                         name="location"
                         value={formData.location}
                         onChange={handleChange}
                         placeholder="e.g., Los Altos, CA"
+                    />
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="location_tw">地址 (中文)</Label>
+                    <Input
+                        id="location_tw"
+                        name="location_tw"
+                        value={formData.location_tw}
+                        onChange={handleChange}
+                        placeholder="例如：加州洛斯阿圖斯"
                     />
                 </div>
             </div>
