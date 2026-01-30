@@ -49,8 +49,8 @@ const App = () => (
           {/* Redirect root to English version */}
           <Route path="/" element={<Navigate to="/en" replace />} />
 
-          {/* Admin route (no language prefix needed) */}
-          <Route path="/dollars" element={<Admin />} />
+          {/* Admin route (wrapped in LanguageProvider for MainLayout components) */}
+          <Route path="/dollars" element={<LanguageProvider><Admin /></LanguageProvider>} />
 
           {/* Language-prefixed routes with guard */}
           <Route path="/:lang/*" element={<LanguageGuard />} />
