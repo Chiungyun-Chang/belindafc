@@ -149,7 +149,7 @@ const ExhibitionDetail = () => {
             <h2 className="artwork-title text-3xl mb-8 flex items-baseline gap-4">
               {t('exhibitions.installationView')}
               <span className="text-lg text-muted-foreground font-normal">
-                {sortedPhotos.length} {lang === 'tw' ? '幅' : 'Works'}
+                {exhibition.artworks_count || sortedPhotos.length} {lang === 'tw' ? '幅' : 'Works'}
               </span>
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

@@ -19,6 +19,7 @@ export interface Exhibition {
   venue_tw: string | null;
   location: string | null;
   location_tw: string | null;
+  artworks_count: string | null;
   start_date: string | null;
   end_date: string | null;
   poster_url: string;

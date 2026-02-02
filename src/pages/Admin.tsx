@@ -192,6 +192,7 @@ const Admin = () => {
                         poster_url: data.poster_url,
                         external_link: data.external_link || null,
                         country: data.country || "USA",
+                        artworks_count: data.artworks_count || null,
                         updated_at: new Date().toISOString(),
                     })
                     .eq("id", selectedExhibition.id);
@@ -216,6 +217,7 @@ const Admin = () => {
                         poster_url: data.poster_url,
                         external_link: data.external_link || null,
                         country: data.country || "USA",
+                        artworks_count: data.artworks_count || null,
                     })
                     .select()
                     .single();

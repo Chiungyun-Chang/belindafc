@@ -28,6 +28,7 @@ export interface ExhibitionFormData {
     poster_url: string;
     external_link: string;
     country: string;
+    artworks_count: string;
     photos: { image_url: string; dimensions: string }[];
 }
 
@@ -51,6 +52,7 @@ const ExhibitionForm = ({
         poster_url: "",
         external_link: "",
         country: "USA",
+        artworks_count: "",
         photos: [],
     });
 
@@ -70,6 +72,7 @@ const ExhibitionForm = ({
                 poster_url: exhibition.poster_url,
                 external_link: exhibition.external_link || "",
                 country: exhibition.country || "USA",
+                artworks_count: exhibition.artworks_count || "",
                 photos: exhibition.exhibition_photos?.map(p => ({
                     image_url: p.image_url,
                     dimensions: p.dimensions || ""
@@ -267,18 +270,30 @@ const ExhibitionForm = ({
                 />
             </div>
 
-            <div className="space-y-2">
-                <Label htmlFor="country">Country 國家</Label>
-                <select
-                    id="country"
-                    name="country"
-                    value={formData.country}
-                    onChange={(e) => setFormData(prev => ({ ...prev, country: e.target.value }))}
-                    className="w-full h-10 px-3 py-2 border rounded-md bg-background text-foreground"
-                >
-                    <option value="USA">USA 美國</option>
-                    <option value="Taiwan">Taiwan 台灣</option>
-                </select>
+            <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                    <Label htmlFor="country">Country 國家</Label>
+                    <select
+                        id="country"
+                        name="country"
+                        value={formData.country}
+                        onChange={(e) => setFormData(prev => ({ ...prev, country: e.target.value }))}
+                        className="w-full h-10 px-3 py-2 border rounded-md bg-background text-foreground"
+                    >
+                        <option value="USA">USA 美國</option>
+                        <option value="Taiwan">Taiwan 台灣</option>
+                    </select>
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="artworks_count">Artworks Count 畫作數量</Label>
+                    <Input
+                        id="artworks_count"
+                        name="artworks_count"
+                        value={formData.artworks_count}
+                        onChange={handleChange}
+                        placeholder="e.g. 12"
+                    />
+                </div>
             </div>
 
             {/* Gallery Photos Section */}
