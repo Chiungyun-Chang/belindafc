@@ -5,7 +5,7 @@ import MainLayout from "@/components/MainLayout";
 import { useExhibition } from "@/hooks/useExhibitions";
 import { Button } from "@/components/ui/button";
 import { format } from "date-fns";
-import { getAspectRatioStyle, isLandscape } from "@/utils/dimensions";
+import { getAspectRatioStyle } from "@/utils/dimensions";
 import { useLanguage } from "@/i18n/LanguageContext";
 import LocalizedLink from "@/components/LocalizedLink";
 import { getOptimizedImageUrl, getThumbnailUrl } from "@/utils/imageOptimization";
@@ -17,22 +17,8 @@ const ExhibitionDetail = () => {
   const { data: exhibition, isLoading } = useExhibition(id || "");
   const { t, lang } = useLanguage();
 
-  const sortedPhotos = useMemo(() => {
-    if (!exhibition?.exhibition_photos) return [];
-
-    const landscape: typeof exhibition.exhibition_photos = [];
-    const portrait: typeof exhibition.exhibition_photos = [];
-
-    exhibition.exhibition_photos.forEach((p) => {
-      if (isLandscape(p.dimensions)) {
-        landscape.push(p);
-      } else {
-        portrait.push(p);
-      }
-    });
-
-    return [...landscape, ...portrait];
-  }, [exhibition]);
+  // Use photos directly from the hook which handles sorting
+  const sortedPhotos = exhibition?.exhibition_photos || [];
 
   // Format date for ROC calendar (民國)
   const formatDate = (date: Date) => {
