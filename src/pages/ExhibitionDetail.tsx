@@ -32,11 +32,24 @@ const ExhibitionDetail = () => {
     return [...landscape, ...portrait];
   }, [exhibition]);
 
+  // Format date for ROC calendar (民國)
+  const formatDate = (date: Date) => {
+    if (lang === 'tw') {
+      const rocYear = date.getFullYear() - 1911;
+      const month = date.getMonth() + 1;
+      const day = date.getDate();
+      return `民國${rocYear}年${month}月${day}日`;
+    }
+    return format(date, "MMMM d, yyyy");
+  };
+
   const formatDateRange = () => {
     if (!exhibition?.start_date) return null;
-    const start = format(new Date(exhibition.start_date), "MMMM d, yyyy");
+    const startDate = new Date(exhibition.start_date);
+    const start = formatDate(startDate);
     if (exhibition.end_date) {
-      const end = format(new Date(exhibition.end_date), "MMMM d, yyyy");
+      const endDate = new Date(exhibition.end_date);
+      const end = formatDate(endDate);
       return `${start} — ${end}`;
     }
     return start;
