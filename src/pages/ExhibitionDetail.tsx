@@ -1,6 +1,6 @@
 import { useRef, useMemo } from "react";
 import { useParams } from "react-router-dom";
-import { ArrowLeft, MapPin, Calendar } from "lucide-react";
+import { ArrowLeft, MapPin, Calendar, Palette } from "lucide-react";
 import MainLayout from "@/components/MainLayout";
 import { useExhibition } from "@/hooks/useExhibitions";
 import { Button } from "@/components/ui/button";
@@ -115,6 +115,14 @@ const ExhibitionDetail = () => {
 
           <div className="space-y-6">
             <div className="p-6 bg-muted/30 rounded-lg space-y-4">
+              {(exhibition.artworks_count || sortedPhotos.length > 0) && (
+                <div className="flex items-center gap-3">
+                  <Palette className="w-5 h-5 text-muted-foreground flex-shrink-0" />
+                  <p className="text-muted-foreground">
+                    {lang === 'tw' ? `展出畫作 ${exhibition.artworks_count || sortedPhotos.length} 幅` : `Display Artworks ${exhibition.artworks_count || sortedPhotos.length}`}
+                  </p>
+                </div>
+              )}
               {getVenue() && (
                 <div className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 mt-1 text-muted-foreground flex-shrink-0" />
@@ -146,12 +154,7 @@ const ExhibitionDetail = () => {
         {/* Exhibition Gallery */}
         {sortedPhotos.length > 0 && (
           <div className="border-t pt-16">
-            <h2 className="artwork-title text-3xl mb-8 flex items-baseline gap-4">
-              {t('exhibitions.installationView')}
-              <span className="text-lg text-muted-foreground font-normal">
-                {exhibition.artworks_count || sortedPhotos.length} {lang === 'tw' ? '幅' : 'Works'}
-              </span>
-            </h2>
+            <h2 className="artwork-title text-3xl mb-8">{t('exhibitions.installationView')}</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {sortedPhotos.map((photo) => (
                 <div key={photo.id} className="gallery-card group">
