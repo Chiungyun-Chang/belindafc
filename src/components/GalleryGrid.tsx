@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { getAspectRatioStyle } from "@/utils/dimensions";
+import { getThumbnailUrl } from "@/utils/imageOptimization";
 
 interface GalleryItem {
   id: string;
@@ -71,7 +72,7 @@ const GalleryGrid = ({ items, basePath, isLoading, aspectRatio = "landscape" }: 
               style={dynamicStyle}
             >
               <img
-                src={item.image_url}
+                src={getThumbnailUrl(item.image_url)}
                 alt={item.title}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 loading="lazy"

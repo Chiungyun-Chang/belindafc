@@ -5,6 +5,7 @@ import { usePainting } from "@/hooks/usePaintings";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/i18n/LanguageContext";
 import LocalizedLink from "@/components/LocalizedLink";
+import { getFullSizeUrl } from "@/utils/imageOptimization";
 
 const WorkDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -59,7 +60,7 @@ const WorkDetail = () => {
         {/* Artwork Image */}
         <div className="gallery-card mb-8">
           <img
-            src={painting.image_url}
+            src={getFullSizeUrl(painting.image_url)}
             alt={getTitle() || ''}
             className="w-full h-auto max-h-[60vh] object-contain"
           />
