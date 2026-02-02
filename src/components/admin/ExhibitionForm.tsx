@@ -27,6 +27,7 @@ export interface ExhibitionFormData {
     end_date: string;
     poster_url: string;
     external_link: string;
+    country: string;
     photos: { image_url: string; dimensions: string }[];
 }
 
@@ -49,6 +50,7 @@ const ExhibitionForm = ({
         end_date: "",
         poster_url: "",
         external_link: "",
+        country: "USA",
         photos: [],
     });
 
@@ -67,6 +69,7 @@ const ExhibitionForm = ({
                 end_date: exhibition.end_date || "",
                 poster_url: exhibition.poster_url,
                 external_link: exhibition.external_link || "",
+                country: exhibition.country || "USA",
                 photos: exhibition.exhibition_photos?.map(p => ({
                     image_url: p.image_url,
                     dimensions: p.dimensions || ""
@@ -262,6 +265,20 @@ const ExhibitionForm = ({
                     onChange={handleChange}
                     placeholder="https://..."
                 />
+            </div>
+
+            <div className="space-y-2">
+                <Label htmlFor="country">Country 國家</Label>
+                <select
+                    id="country"
+                    name="country"
+                    value={formData.country}
+                    onChange={(e) => setFormData(prev => ({ ...prev, country: e.target.value }))}
+                    className="w-full h-10 px-3 py-2 border rounded-md bg-background text-foreground"
+                >
+                    <option value="USA">USA 美國</option>
+                    <option value="Taiwan">Taiwan 台灣</option>
+                </select>
             </div>
 
             {/* Gallery Photos Section */}

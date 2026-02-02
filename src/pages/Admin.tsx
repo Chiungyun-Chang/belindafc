@@ -191,6 +191,7 @@ const Admin = () => {
                         end_date: data.end_date || null,
                         poster_url: data.poster_url,
                         external_link: data.external_link || null,
+                        country: data.country || "USA",
                         updated_at: new Date().toISOString(),
                     })
                     .eq("id", selectedExhibition.id);
@@ -214,6 +215,7 @@ const Admin = () => {
                         end_date: data.end_date || null,
                         poster_url: data.poster_url,
                         external_link: data.external_link || null,
+                        country: data.country || "USA",
                     })
                     .select()
                     .single();
