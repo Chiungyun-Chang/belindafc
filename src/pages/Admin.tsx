@@ -237,10 +237,11 @@ const Admin = () => {
 
                 // 2. Insert new photos
                 if (data.photos.length > 0) {
-                    const photosToInsert = data.photos.map(p => ({
+                    const photosToInsert = data.photos.map((p, index) => ({
                         exhibition_id: exhibitionId,
                         image_url: p.image_url,
-                        dimensions: p.dimensions || null
+                        dimensions: p.dimensions || null,
+                        sort_order: index
                     }));
 
                     const { error: insertError } = await supabase

@@ -5,7 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import ImageUploader from "./ImageUploader";
 import { Exhibition } from "@/hooks/useExhibitions";
-import { X, Plus, Image as ImageIcon } from "lucide-react";
+import { X, Plus, Image as ImageIcon, ChevronUp, ChevronDown } from "lucide-react";
 
 interface ExhibitionFormProps {
     exhibition?: Exhibition | null;
@@ -317,15 +317,48 @@ const ExhibitionForm = ({
                                     </label>
                                 </div>
                             </div>
-                            <Button
-                                type="button"
-                                variant="ghost"
-                                size="icon"
-                                onClick={() => handleRemovePhoto(index)}
-                                className="text-red-500 hover:text-red-600 hover:bg-red-50"
-                            >
-                                <X className="w-4 h-4" />
-                            </Button>
+                            <div className="flex flex-col gap-2">
+                                <Button
+                                    type="button"
+                                    variant="ghost"
+                                    size="icon"
+                                    onClick={() => {
+                                        if (index === 0) return;
+                                        const newPhotos = [...formData.photos];
+                                        [newPhotos[index - 1], newPhotos[index]] = [newPhotos[index], newPhotos[index - 1]];
+                                        setFormData(prev => ({ ...prev, photos: newPhotos }));
+                                    }}
+                                    disabled={index === 0}
+                                    title="Move Up"
+                                >
+                                    <ChevronUp className="w-4 h-4" />
+                                </Button>
+                                <Button
+                                    type="button"
+                                    variant="ghost"
+                                    size="icon"
+                                    onClick={() => {
+                                        if (index === formData.photos.length - 1) return;
+                                        const newPhotos = [...formData.photos];
+                                        [newPhotos[index], newPhotos[index + 1]] = [newPhotos[index + 1], newPhotos[index]];
+                                        setFormData(prev => ({ ...prev, photos: newPhotos }));
+                                    }}
+                                    disabled={index === formData.photos.length - 1}
+                                    title="Move Down"
+                                >
+                                    <ChevronDown className="w-4 h-4" />
+                                </Button>
+                                <Button
+                                    type="button"
+                                    variant="ghost"
+                                    size="icon"
+                                    onClick={() => handleRemovePhoto(index)}
+                                    className="text-red-500 hover:text-red-600 hover:bg-red-50 mt-auto"
+                                    title="Remove"
+                                >
+                                    <X className="w-4 h-4" />
+                                </Button>
+                            </div>
                         </div>
                     ))}
                 </div>

@@ -38,7 +38,8 @@ export const useExhibitions = () => {
         .select("*, exhibition_photos(*)")
         .not("poster_url", "is", null)  // 只顯示有海報的
         .neq("poster_url", "")          // 排除空字串
-        .order("start_date", { ascending: false });
+        .order("start_date", { ascending: false })
+        .order("sort_order", { foreignTable: "exhibition_photos", ascending: true });
 
       if (error) throw error;
       return data as Exhibition[];
@@ -54,6 +55,7 @@ export const useExhibition = (id: string) => {
         .from("exhibitions")
         .select("*, exhibition_photos(*)")
         .eq("id", id)
+        .order("sort_order", { foreignTable: "exhibition_photos", ascending: true })
         .maybeSingle();
 
       if (error) throw error;
