@@ -27,7 +27,7 @@ const ExhibitionCard = ({ exhibition, lang, t }: ExhibitionCardProps) => {
       {/* Title, Year, Country - Above poster */}
       <div className="mb-3 text-center">
         <h3
-          className={`text-lg font-medium line-clamp-2 ${lang === 'tw' ? 'text-[#36454F]' : 'text-foreground'}`}
+          className="text-lg font-medium line-clamp-2 text-[#36454F]"
           style={lang === 'tw' ? { fontFamily: '"Songti TC", "Noto Serif TC", serif' } : undefined}
         >
           {title}
@@ -127,12 +127,20 @@ const Exhibitions = () => {
   return (
     <MainLayout>
       <div className="max-w-5xl animate-fade-in">
-        <h1 className="artwork-title text-5xl mb-8">{t('exhibitions.title')}</h1>
+        <h1
+          className="artwork-title text-5xl mb-8"
+          style={lang === 'tw' ? { fontFamily: '"Songti TC", "Noto Serif TC", serif' } : undefined}
+        >
+          {t('exhibitions.title')}
+        </h1>
 
         {/* Current & Upcoming Exhibitions */}
         {currentUpcoming.length > 0 && (
           <section className="mb-12">
-            <h2 className="text-2xl font-semibold mb-6 text-foreground border-b pb-2">
+            <h2
+              className="text-2xl font-semibold mb-6 text-foreground border-b pb-2"
+              style={lang === 'tw' ? { fontFamily: '"Songti TC", "Noto Serif TC", serif' } : undefined}
+            >
               {t('exhibitions.currentUpcoming')}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
@@ -151,7 +159,10 @@ const Exhibitions = () => {
         {/* Past Exhibitions */}
         {past.length > 0 && (
           <section>
-            <h2 className="text-2xl font-semibold mb-6 text-foreground border-b pb-2">
+            <h2
+              className="text-2xl font-semibold mb-6 text-foreground border-b pb-2"
+              style={lang === 'tw' ? { fontFamily: '"Songti TC", "Noto Serif TC", serif' } : undefined}
+            >
               {t('exhibitions.past')}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
