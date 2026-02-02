@@ -11,13 +11,48 @@ export interface CloudinaryUploadResult {
 }
 
 /**
- * Convert file to base64 for API upload
+ * Compress and convert file to base64 for API upload
+ * Resizes images larger than maxWidth to reduce upload size
  */
-const fileToBase64 = (file: File): Promise<string> => {
+const compressAndConvertToBase64 = (file: File, maxWidth: number = 2000): Promise<string> => {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.readAsDataURL(file);
-    reader.onload = () => resolve(reader.result as string);
+    reader.onload = (event) => {
+      const img = new Image();
+      img.onload = () => {
+        // If image is smaller than maxWidth, return original
+        if (img.width <= maxWidth) {
+          resolve(event.target?.result as string);
+          return;
+        }
+
+        // Calculate new dimensions
+        const ratio = maxWidth / img.width;
+        const newWidth = maxWidth;
+        const newHeight = img.height * ratio;
+
+        // Create canvas and resize
+        const canvas = document.createElement('canvas');
+        canvas.width = newWidth;
+        canvas.height = newHeight;
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          reject(new Error('Failed to get canvas context'));
+          return;
+        }
+
+        ctx.drawImage(img, 0, 0, newWidth, newHeight);
+
+        // Convert to JPEG with 85% quality for better compression
+        const compressedBase64 = canvas.toDataURL('image/jpeg', 0.85);
+        console.log(`Compressed image from ${img.width}x${img.height} to ${newWidth}x${newHeight}`);
+        resolve(compressedBase64);
+      };
+      img.onerror = (error) => reject(error);
+      img.src = event.target?.result as string;
+    };
     reader.onerror = (error) => reject(error);
   });
 };
@@ -40,8 +75,8 @@ export const uploadToCloudinary = async (
     throw new Error("Authentication required for upload");
   }
 
-  // Convert file to base64
-  const base64Image = await fileToBase64(file);
+  // Compress and convert file to base64
+  const base64Image = await compressAndConvertToBase64(file);
 
   try {
     const response = await fetch("/api/upload", {
