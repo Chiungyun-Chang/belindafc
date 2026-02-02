@@ -3,6 +3,7 @@ import GalleryGrid from "@/components/GalleryGrid";
 import { usePaintings, Painting } from "@/hooks/usePaintings";
 import { useMemo } from "react";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { isLandscape } from "@/utils/dimensions";
 
 const Index = () => {
   const { data: paintings, isLoading } = usePaintings();
@@ -21,9 +22,21 @@ const Index = () => {
       groups[year].push(p);
     });
 
-    // Sort items within each year by created_at desc
+    // Sort items within each year:
+    // 1. Landscape first
+    // 2. Then by created_at desc (newest first)
     Object.keys(groups).forEach((year) => {
-      groups[year].sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+      groups[year].sort((a, b) => {
+        const aIsLandscape = isLandscape(a.dimensions);
+        const bIsLandscape = isLandscape(b.dimensions);
+
+        // Priority to Landscape
+        if (aIsLandscape && !bIsLandscape) return -1;
+        if (!aIsLandscape && bIsLandscape) return 1;
+
+        // Secondary sort by date
+        return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+      });
     });
 
     // Return array of groups sorted by year desc
