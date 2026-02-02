@@ -4,6 +4,7 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import { Link } from "react-router-dom";
 import { getThumbnailUrl } from "@/utils/imageOptimization";
 import { useMemo } from "react";
+import { parseLocalDate } from "@/utils/dateUtils";
 
 interface ExhibitionCardProps {
   exhibition: Exhibition;
@@ -13,7 +14,8 @@ interface ExhibitionCardProps {
 
 const ExhibitionCard = ({ exhibition, lang, t }: ExhibitionCardProps) => {
   const title = lang === 'tw' && exhibition.title_tw ? exhibition.title_tw : exhibition.title;
-  const year = exhibition.start_date ? new Date(exhibition.start_date).getFullYear() : '';
+  const startDate = parseLocalDate(exhibition.start_date);
+  const year = startDate ? startDate.getFullYear() : '';
   const country = exhibition.country || 'Taiwan';
   const countryDisplay = t(`exhibitions.country.${country}`) || country;
 
@@ -61,10 +63,14 @@ const Exhibitions = () => {
 
     exhibitions.forEach((ex) => {
       if (ex.end_date) {
-        const endDate = new Date(ex.end_date);
-        if (endDate >= today) {
+        // Use parseLocalDate to avoid timezone issues
+        const endDate = parseLocalDate(ex.end_date);
+        if (endDate && endDate >= today) {
           current.push(ex);
+        } else if (endDate && endDate < today) {
+          pastExhibitions.push(ex);
         } else {
+          // Fallback if parsing fails but shouldn't happen with valid date string
           pastExhibitions.push(ex);
         }
       } else {
@@ -75,15 +81,15 @@ const Exhibitions = () => {
 
     // Sort current/upcoming by start_date ascending (soonest first)
     current.sort((a, b) => {
-      const dateA = a.start_date ? new Date(a.start_date).getTime() : 0;
-      const dateB = b.start_date ? new Date(b.start_date).getTime() : 0;
+      const dateA = parseLocalDate(a.start_date)?.getTime() || 0;
+      const dateB = parseLocalDate(b.start_date)?.getTime() || 0;
       return dateA - dateB;
     });
 
     // Sort past by start_date descending (most recent first)
     pastExhibitions.sort((a, b) => {
-      const dateA = a.start_date ? new Date(a.start_date).getTime() : 0;
-      const dateB = b.start_date ? new Date(b.start_date).getTime() : 0;
+      const dateA = parseLocalDate(a.start_date)?.getTime() || 0;
+      const dateB = parseLocalDate(b.start_date)?.getTime() || 0;
       return dateB - dateA;
     });
 

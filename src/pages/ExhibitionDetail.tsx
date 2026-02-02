@@ -10,6 +10,8 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import LocalizedLink from "@/components/LocalizedLink";
 import { getOptimizedImageUrl, getThumbnailUrl } from "@/utils/imageOptimization";
 
+import { parseLocalDate, formatROCDate } from "@/utils/dateUtils";
+
 const ExhibitionDetail = () => {
   const { id } = useParams<{ id: string }>();
   const { data: exhibition, isLoading } = useExhibition(id || "");
@@ -35,22 +37,26 @@ const ExhibitionDetail = () => {
   // Format date for ROC calendar (民國)
   const formatDate = (date: Date) => {
     if (lang === 'tw') {
-      const rocYear = date.getFullYear() - 1911;
-      const month = date.getMonth() + 1;
-      const day = date.getDate();
-      return `民國${rocYear}年${month}月${day}日`;
+      return formatROCDate(date);
     }
     return format(date, "MMMM d, yyyy");
   };
 
   const formatDateRange = () => {
     if (!exhibition?.start_date) return null;
-    const startDate = new Date(exhibition.start_date);
+
+    // Use parseLocalDate to avoid timezone shifts
+    const startDate = parseLocalDate(exhibition.start_date);
+    if (!startDate) return null;
+
     const start = formatDate(startDate);
+
     if (exhibition.end_date) {
-      const endDate = new Date(exhibition.end_date);
-      const end = formatDate(endDate);
-      return `${start} — ${end}`;
+      const endDate = parseLocalDate(exhibition.end_date);
+      if (endDate) {
+        const end = formatDate(endDate);
+        return `${start} — ${end}`;
+      }
     }
     return start;
   };
