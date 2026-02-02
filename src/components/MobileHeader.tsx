@@ -58,7 +58,7 @@ const MobileHeader = () => {
                   FC Lo
                 </h2>
                 <p className="text-muted-foreground text-sm tracking-wide">
-                  Visual Artist
+                  Oil Painter
                 </p>
               </div>
 

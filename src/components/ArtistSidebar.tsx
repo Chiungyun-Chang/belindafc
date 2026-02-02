@@ -33,7 +33,7 @@ const ArtistSidebar = () => {
           </h1>
         </LocalizedLink>
         <p className="text-muted-foreground text-sm tracking-wide">
-          Visual Artist
+          Oil Painter
         </p>
       </div>
 
