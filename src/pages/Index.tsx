@@ -46,10 +46,17 @@ const Index = () => {
           <GalleryGrid items={[]} basePath={`/${lang}/work`} isLoading={true} />
         ) : (
           groupedPaintings.map((group) => (
-            <div key={group.year} className="space-y-6">
-              <h2 className="text-2xl font-light tracking-wider pl-1 border-l-2 border-primary/50">
-                {group.year === "Other" ? "Other Works" : `${group.year} 年`}
-              </h2>
+            <div key={group.year} className="space-y-8">
+              <div className="relative flex items-center justify-center py-4">
+                <div className="absolute inset-0 flex items-center">
+                  <span className="w-full border-t border-muted"></span>
+                </div>
+                <div className="relative bg-background px-4 text-center">
+                  <span className="text-3xl font-light tracking-[0.2em] text-foreground/80">
+                    {group.year === "Other" ? "Others" : group.year}
+                  </span>
+                </div>
+              </div>
               <GalleryGrid
                 items={group.items}
                 basePath={`/${lang}/work`}
