@@ -24,7 +24,20 @@ const Index = () => {
       }
     });
 
-    // Both groups are already sorted by date (New->Old) from the API query
+    // Sort each group by year (newest first), then by created_at for same year
+    const sortByYear = (a: typeof paintings[0], b: typeof paintings[0]) => {
+      const yearA = a.year ?? 0;
+      const yearB = b.year ?? 0;
+      if (yearB !== yearA) {
+        return yearB - yearA; // Newest year first
+      }
+      // Same year: sort by created_at (newest first)
+      return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+    };
+
+    landscape.sort(sortByYear);
+    portrait.sort(sortByYear);
+
     return [...landscape, ...portrait];
   }, [paintings]);
 
