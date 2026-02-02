@@ -119,7 +119,9 @@ const ExhibitionDetail = () => {
                 <div className="flex items-center gap-3">
                   <Palette className="w-5 h-5 text-muted-foreground flex-shrink-0" />
                   <p className="text-muted-foreground">
-                    {lang === 'tw' ? `展出畫作 ${exhibition.artworks_count || sortedPhotos.length} 幅` : `Display Artworks ${exhibition.artworks_count || sortedPhotos.length}`}
+                    {lang === 'tw'
+                      ? `精選展出畫作 ${exhibition.artworks_count || sortedPhotos.length} 幅`
+                      : `Featured Works: ${exhibition.artworks_count || sortedPhotos.length}`}
                   </p>
                 </div>
               )}

@@ -32,6 +32,13 @@ const ExhibitionCard = ({ exhibition, lang, t }: ExhibitionCardProps) => {
         <p className="text-sm text-muted-foreground mt-1">
           {year} · {countryDisplay}
         </p>
+        {(exhibition.artworks_count || (exhibition.exhibition_photos?.length || 0) > 0) && (
+          <p className="text-xs text-muted-foreground mt-0.5">
+            {lang === 'tw'
+              ? `精選展出畫作 ${exhibition.artworks_count || exhibition.exhibition_photos?.length || 0} 幅`
+              : `Featured Works: ${exhibition.artworks_count || exhibition.exhibition_photos?.length || 0}`}
+          </p>
+        )}
       </div>
 
       {/* Poster */}
