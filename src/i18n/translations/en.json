@@ -13,7 +13,13 @@
         "backToExhibitions": "Back to exhibitions",
         "notFound": "Exhibition not found.",
         "learnMore": "Learn more",
-        "installationView": "Installation View"
+        "installationView": "Installation View",
+        "currentUpcoming": "Current & Upcoming Exhibitions",
+        "past": "Past Exhibitions",
+        "country": {
+            "Taiwan": "Taiwan",
+            "USA": "USA"
+        }
     },
     "about": {
         "title": "About",

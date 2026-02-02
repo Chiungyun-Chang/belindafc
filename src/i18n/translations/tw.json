@@ -13,7 +13,13 @@
         "backToExhibitions": "返回展覽列表",
         "notFound": "找不到此展覽。",
         "learnMore": "了解更多",
-        "installationView": "展場實景"
+        "installationView": "展場實景",
+        "currentUpcoming": "現在展出 / 即將展出",
+        "past": "過往展覽",
+        "country": {
+            "Taiwan": "台灣",
+            "USA": "美國"
+        }
     },
     "about": {
         "title": "作者介紹",

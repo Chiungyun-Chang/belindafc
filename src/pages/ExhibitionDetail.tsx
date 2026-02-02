@@ -8,6 +8,7 @@ import { format } from "date-fns";
 import { getAspectRatioStyle, isLandscape } from "@/utils/dimensions";
 import { useLanguage } from "@/i18n/LanguageContext";
 import LocalizedLink from "@/components/LocalizedLink";
+import { getOptimizedImageUrl, getThumbnailUrl } from "@/utils/imageOptimization";
 
 const ExhibitionDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -149,7 +150,7 @@ const ExhibitionDetail = () => {
                     style={getAspectRatioStyle(photo.dimensions)}
                   >
                     <img
-                      src={photo.image_url}
+                      src={getThumbnailUrl(photo.image_url)}
                       alt="Exhibition view"
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       loading="lazy"

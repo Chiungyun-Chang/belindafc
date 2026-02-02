@@ -23,6 +23,7 @@ export interface Exhibition {
   end_date: string | null;
   poster_url: string;
   external_link: string | null;
+  country: string | null;
   created_at: string;
   updated_at: string;
   exhibition_photos: ExhibitionPhoto[];
