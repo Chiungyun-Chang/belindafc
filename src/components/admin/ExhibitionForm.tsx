@@ -267,7 +267,7 @@ const ExhibitionForm = ({
             {/* Gallery Photos Section */}
             <div className="space-y-4 pt-4 border-t">
                 <h3 className="text-lg font-medium">Gallery Photos</h3>
-                <p className="text-sm text-muted-foreground">Add installation shots or extra photos. Dimensions required for layout.</p>
+                <p className="text-sm text-muted-foreground">Add installation shots or extra photos. Select orientation for each photo.</p>
 
                 <div className="grid gap-4">
                     {formData.photos.map((photo, index) => (
@@ -276,13 +276,29 @@ const ExhibitionForm = ({
                                 <img src={photo.image_url} alt="Gallery" className="w-full h-full object-cover" />
                             </div>
                             <div className="flex-1 space-y-2">
-                                <Label>Dimensions (Height * Width)</Label>
-                                <Input
-                                    value={photo.dimensions}
-                                    onChange={(e) => handlePhotoDimensionsChange(index, e.target.value)}
-                                    placeholder="e.g. 72.5 * 60.5"
-                                />
-                                <p className="text-xs text-muted-foreground">Needed for auto-layout (Landscape top, Portrait bottom)</p>
+                                <Label>Orientation 方向</Label>
+                                <div className="flex gap-4">
+                                    <label className="flex items-center gap-2 cursor-pointer">
+                                        <input
+                                            type="radio"
+                                            name={`orientation-${index}`}
+                                            checked={photo.dimensions === "100 * 150" || photo.dimensions?.includes("100")}
+                                            onChange={() => handlePhotoDimensionsChange(index, "100 * 150")}
+                                            className="w-4 h-4"
+                                        />
+                                        <span className="text-sm">橫式 Landscape</span>
+                                    </label>
+                                    <label className="flex items-center gap-2 cursor-pointer">
+                                        <input
+                                            type="radio"
+                                            name={`orientation-${index}`}
+                                            checked={photo.dimensions === "150 * 100" || photo.dimensions?.includes("150")}
+                                            onChange={() => handlePhotoDimensionsChange(index, "150 * 100")}
+                                            className="w-4 h-4"
+                                        />
+                                        <span className="text-sm">直式 Portrait</span>
+                                    </label>
+                                </div>
                             </div>
                             <Button
                                 type="button"
