@@ -26,7 +26,10 @@ const ExhibitionCard = ({ exhibition, lang, t }: ExhibitionCardProps) => {
     >
       {/* Title, Year, Country - Above poster */}
       <div className="mb-3 text-center">
-        <h3 className="text-lg font-medium text-foreground line-clamp-2">
+        <h3
+          className={`text-lg font-medium line-clamp-2 ${lang === 'tw' ? 'text-[#36454F]' : 'text-foreground'}`}
+          style={lang === 'tw' ? { fontFamily: '"Songti TC", "Noto Serif TC", serif' } : undefined}
+        >
           {title}
         </h3>
         <p className="text-sm text-muted-foreground mt-1">
