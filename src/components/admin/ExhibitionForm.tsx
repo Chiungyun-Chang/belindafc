@@ -6,6 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import ImageUploader from "./ImageUploader";
 import { Exhibition } from "@/hooks/useExhibitions";
 import { X, Plus, Image as ImageIcon, ChevronUp, ChevronDown } from "lucide-react";
+import { isLandscape } from "@/utils/dimensions";
 
 interface ExhibitionFormProps {
     exhibition?: Exhibition | null;
@@ -118,6 +119,48 @@ const ExhibitionForm = ({
                 i === index ? { ...p, dimensions: value } : p
             )
         }));
+    };
+
+    const handlePhotoOrientationChange = (index: number, targetLandscape: boolean) => {
+        setFormData(prev => {
+            const photo = prev.photos[index];
+            const currentDims = photo.dimensions || "150 * 100";
+
+            // Parse current dimensions
+            const match = currentDims.match(/(\d+\.?\d*)\s*[\*xX∗]\s*(\d+\.?\d*)/);
+            if (!match) {
+                // If invalid, set default based on target
+                return {
+                    ...prev,
+                    photos: prev.photos.map((p, i) =>
+                        i === index ? { ...p, dimensions: targetLandscape ? "100 * 150" : "150 * 100" } : p
+                    )
+                };
+            }
+
+            const h = parseFloat(match[1]);
+            const w = parseFloat(match[2]);
+
+            const isCurrentlyLandscape = w > h;
+
+            if (isCurrentlyLandscape === targetLandscape) {
+                return prev; // No change needed
+            }
+
+            // Swap dimensions (Format: H * W)
+            // If target is Landscape, we need W > H. Currently W <= H.
+            // Swapping H and W will result in NewH = W, NewW = H.
+            // Since OldH >= OldW, NewW >= NewH. -> Landscape.
+
+            const newDims = `${w} * ${h}`;
+
+            return {
+                ...prev,
+                photos: prev.photos.map((p, i) =>
+                    i === index ? { ...p, dimensions: newDims } : p
+                )
+            };
+        });
     };
 
     const isValid = formData.title.trim() && formData.poster_url;
@@ -314,8 +357,8 @@ const ExhibitionForm = ({
                                         <input
                                             type="radio"
                                             name={`orientation-${index}`}
-                                            checked={photo.dimensions === "100 * 150" || photo.dimensions?.includes("100")}
-                                            onChange={() => handlePhotoDimensionsChange(index, "100 * 150")}
+                                            checked={isLandscape(photo.dimensions)}
+                                            onChange={() => handlePhotoOrientationChange(index, true)}
                                             className="w-4 h-4"
                                         />
                                         <span className="text-sm">橫式 Landscape</span>
@@ -324,8 +367,8 @@ const ExhibitionForm = ({
                                         <input
                                             type="radio"
                                             name={`orientation-${index}`}
-                                            checked={photo.dimensions === "150 * 100" || photo.dimensions?.includes("150")}
-                                            onChange={() => handlePhotoDimensionsChange(index, "150 * 100")}
+                                            checked={!isLandscape(photo.dimensions)}
+                                            onChange={() => handlePhotoOrientationChange(index, false)}
                                             className="w-4 h-4"
                                         />
                                         <span className="text-sm">直式 Portrait</span>
