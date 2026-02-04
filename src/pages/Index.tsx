@@ -15,9 +15,12 @@ const CATEGORIES = [
   { id: "Featured", label: "Featured Work 精選作品", short_tw: "精選作品" },
 ];
 
-// Precision layout settings
-const ROW_HEIGHT = 1; // px
-const GAP = 16; // px (gap-4)
+/**
+ * Grid Configuration
+ * precision height (1px) prevents rounding errors that cause cropping
+ */
+const ROW_HEIGHT = 1;
+const GAP = 16;
 
 const Index = () => {
   const { data: paintings, isLoading } = usePaintings();
@@ -28,6 +31,7 @@ const Index = () => {
   // Row span calculation state
   const gridRef = useRef<HTMLDivElement>(null);
   const [rowSpans, setRowSpans] = useState<Record<string, number>>({});
+
   // Initialize colCount based on window width
   const [colCount, setColCount] = useState(() => {
     if (typeof window !== 'undefined') {
@@ -74,27 +78,25 @@ const Index = () => {
 
         filteredPaintings.forEach(painting => {
           const ratio = getAspectRatio(painting.dimensions);
-          const isPortrait = ratio < 0.85;
 
           let colSpan = 1;
-          // Logic primarily for calculating row spans to match CSS grid spans
-          // 12-Col Precision Grid:
+
+          /**
+           * SPAN LOGIC
+           * To satisfy "3 columns" and "Featured 1.5x~2x":
+           * Desktop (12 cols):
+           * - Normal: 4 cols (12/4 = 3 items per row). 1/3 width.
+           * - Featured: 8 cols (8/4 = 2x Normal). 2/3 width.
+           * - [Featured (8)] + [Normal (4)] = 12 (Full row). Perfect packing.
+           * 
+           * Tablet (6 cols):
+           * - Normal: 3 cols (6/3 = 2 items per row). 1/2 width.
+           * - Featured: 6 cols (Full width).
+           */
           if (cols >= 12) {
-            // Desktop: 
-            // Feat = 6 (1.5x of 4)
-            // Land = 4 (Standard 3-col)
-            // Port = 2 (Gap filler)
-            if (painting.is_featured) colSpan = 6;
-            else if (isPortrait) colSpan = 2;
-            else colSpan = 4;
+            colSpan = painting.is_featured ? 8 : 4;
           } else if (cols >= 6) {
-            // Tablet:
-            // Feat = 6 (Full)
-            // Land = 3 (Half)
-            // Port = 2 (Third)
-            if (painting.is_featured) colSpan = 6;
-            else if (isPortrait) colSpan = 2;
-            else colSpan = 3;
+            colSpan = painting.is_featured ? 6 : 3;
           }
           // Mobile is always 1
 
@@ -198,22 +200,22 @@ const Index = () => {
             >
               {filteredPaintings.map((painting) => {
                 const isFeat = painting.is_featured;
-                const ratio = getAspectRatio(painting.dimensions);
-                const isPortrait = ratio < 0.85;
 
                 // Responsive Classes mappings:
-                // Desktop (lg): Feat=6, Land=4, Port=2
-                // Tablet (md): Feat=6, Land=3, Port=2
+                // Desktop (lg): Feat=8, Normal=4
+                // Tablet (md): Feat=6, Normal=3
                 // Mobile: 1
 
                 // Construct class string
                 let spanClass = "col-span-1";
 
                 // MD (Tablet) Logic
-                const mdClass = isFeat ? "md:col-span-6" : (isPortrait ? "md:col-span-2" : "md:col-span-3");
+                // Feat=6 (Full), Normal=3 (Half)
+                const mdClass = isFeat ? "md:col-span-6" : "md:col-span-3";
 
                 // LG (Desktop) Logic
-                const lgClass = isFeat ? "lg:col-span-6" : (isPortrait ? "lg:col-span-2" : "lg:col-span-4");
+                // Feat=8 (2/3 width), Normal=4 (1/3 width)
+                const lgClass = isFeat ? "lg:col-span-8" : "lg:col-span-4";
 
                 return (
                   <div
@@ -224,23 +226,11 @@ const Index = () => {
                     }}
                   >
                     <Link to={`/${lang}/work/${painting.id}`} className="block w-full h-full relative">
-                      <img
-                        src={getThumbnailUrl(painting.image_url)}
-                        alt={painting.title}
-                        className="absolute inset-0 w-full h-full transition-transform duration-700 group-hover:scale-105"
-                      // Removed object-cover to prevent cropping. 
-                      // With precise calculation, image should fit perfectly.
-                      // We can use object-fill or simply let it constrain by container.
-                      // Actually object-cover is safe IF the aspect ratio is matched perfectly.
-                      // Given row_height=1, it should be matched within 1px.
-                      // object-cover is safer for "filling" if there's a 0.5px gap.
-                      // But user said "complete painting". 
-                      // I will keep object-cover but rely on the precise container size.
-                      // If I remove object-cover, it might distort if container is wrong.
-                      // Let's us NO object-fit class, just w-full h-full?
-                      // "w-full h-full object-cover" ensures scaling.
-                      />
-                      {/* Re-add object-cover but trust the math */}
+                      {/* 
+                         Using object-cover matched with precise height calculation ensures:
+                         1. Full width/height is filled.
+                         2. No cropping because ratio matches container.
+                      */}
                       <img
                         src={getThumbnailUrl(painting.image_url)}
                         alt={painting.title}
