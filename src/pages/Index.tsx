@@ -30,8 +30,8 @@ const Index = () => {
   // Initialize colCount based on window width to avoid "1 col" flash
   const [colCount, setColCount] = useState(() => {
     if (typeof window !== 'undefined') {
-      if (window.innerWidth >= 1024) return 12;
-      if (window.innerWidth >= 768) return 6;
+      if (window.innerWidth >= 1024) return 3; // lg: 3 cols
+      if (window.innerWidth >= 768) return 2;  // md: 2 cols
     }
     return 1;
   });
@@ -63,8 +63,8 @@ const Index = () => {
         const containerWidth = entry.contentRect.width;
 
         let cols = 1;
-        if (containerWidth >= 1024) cols = 12;
-        else if (containerWidth >= 768) cols = 6;
+        if (containerWidth >= 1024) cols = 3;     // lg
+        else if (containerWidth >= 768) cols = 2; // md
 
         setColCount(cols);
 
@@ -73,24 +73,26 @@ const Index = () => {
 
         filteredPaintings.forEach(painting => {
           const ratio = getAspectRatio(painting.dimensions);
-          const isPortrait = ratio < 0.85;
 
           let colSpan = 1;
-          // Logic primarily for calculating row spans, 
-          // actual column spanning is handled by CSS classes now.
-          if (cols >= 12) {
-            if (painting.is_featured) colSpan = 6;
-            else if (isPortrait) colSpan = 2;
-            else colSpan = 4;
-          } else if (cols >= 6) {
-            if (painting.is_featured) colSpan = 4;
-            else if (isPortrait) colSpan = 2;
-            else colSpan = 3;
+          // Logic primarily for calculating row spans to match CSS grid spans
+          // 3-Col Asymmetric Grid:
+          // Featured: 2 cols
+          // Others: 1 col
+          if (cols >= 3) {
+            colSpan = painting.is_featured ? 2 : 1;
+          } else if (cols >= 2) {
+            // Tablet: 2 Cols. Featured takes 2 (full width) for emphasis
+            colSpan = painting.is_featured ? 2 : 1;
           }
           // Mobile is always 1
 
           const itemWidth = (unitWidth * colSpan) + (GAP * (colSpan - 1));
+
+          // CRITICAL: Calculate exact height to avoid cropping
+          // Height = Width / AspectRatio
           const itemHeight = itemWidth / ratio;
+
           const span = Math.ceil((itemHeight + GAP) / (ROW_HEIGHT + GAP));
           newRowSpans[painting.id] = span;
         });
@@ -178,37 +180,30 @@ const Index = () => {
               ))}
             </div>
           ) : (
-            /* 12-Column Mosaic Grid using Tailwind Classes */
+            /* 3-Column Asymmetric Grid using Tailwind Classes */
             <div
               ref={gridRef}
-              className="grid gap-4 grid-flow-dense grid-cols-1 md:grid-cols-6 lg:grid-cols-12"
+              className="grid gap-4 grid-flow-dense grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
               style={{
                 gridAutoRows: `${ROW_HEIGHT}px`
               }}
             >
               {filteredPaintings.map((painting) => {
                 const isFeat = painting.is_featured;
-                const ratio = getAspectRatio(painting.dimensions);
-                const isPortrait = ratio < 0.85;
 
                 // Responsive Classes mappings:
-                // Desktop (lg): Feat=6, Port=2, Norm=4
-                // Tablet (md): Feat=4, Port=2, Norm=3
+                // Desktop (lg): Feat=2, Norm=1
+                // Tablet (md): Feat=2 (Full), Norm=1
                 // Mobile: 1
 
                 // Construct class string
                 let spanClass = "col-span-1";
 
                 // MD (Tablet) Logic
-                const mdClass = isFeat ? "md:col-span-4" : (isPortrait ? "md:col-span-2" : "md:col-span-3");
+                const mdClass = isFeat ? "md:col-span-2" : "md:col-span-1";
 
                 // LG (Desktop) Logic
-                // Featured: 6 (1/2 width)
-                // Landscape: 4 (1/3 width) - Standard 3 per row
-                // Portrait: 3 (1/4 width) - Widen from 2 to 3 to avoid "thin" look. 
-                //    - Fits: Feat(6) + Port(3) + Port(3) = 12
-                //    - Fits: Land(4) + Land(4) + Land(4) = 12
-                const lgClass = isFeat ? "lg:col-span-6" : (isPortrait ? "lg:col-span-3" : "lg:col-span-4");
+                const lgClass = isFeat ? "lg:col-span-2" : "lg:col-span-1";
 
                 return (
                   <div
