@@ -203,7 +203,12 @@ const Index = () => {
                 const mdClass = isFeat ? "md:col-span-4" : (isPortrait ? "md:col-span-2" : "md:col-span-3");
 
                 // LG (Desktop) Logic
-                const lgClass = isFeat ? "lg:col-span-6" : (isPortrait ? "lg:col-span-2" : "lg:col-span-4");
+                // Featured: 6 (1/2 width)
+                // Landscape: 4 (1/3 width) - Standard 3 per row
+                // Portrait: 3 (1/4 width) - Widen from 2 to 3 to avoid "thin" look. 
+                //    - Fits: Feat(6) + Port(3) + Port(3) = 12
+                //    - Fits: Land(4) + Land(4) + Land(4) = 12
+                const lgClass = isFeat ? "lg:col-span-6" : (isPortrait ? "lg:col-span-3" : "lg:col-span-4");
 
                 return (
                   <div
