@@ -43,8 +43,8 @@ const Index = () => {
           <button
             onClick={() => setSelectedCategory(null)}
             className={`px-4 py-2 text-sm uppercase tracking-widest transition-colors ${selectedCategory === null
-                ? "bg-foreground text-background"
-                : "bg-transparent text-muted-foreground hover:text-foreground border border-transparent hover:border-foreground"
+              ? "bg-foreground text-background"
+              : "bg-transparent text-muted-foreground hover:text-foreground border border-transparent hover:border-foreground"
               }`}
           >
             All
@@ -54,8 +54,8 @@ const Index = () => {
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
               className={`px-4 py-2 text-sm uppercase tracking-widest transition-colors ${selectedCategory === cat.id
-                  ? "bg-foreground text-background"
-                  : "bg-transparent text-muted-foreground hover:text-foreground border border-transparent hover:border-foreground"
+                ? "bg-foreground text-background"
+                : "bg-transparent text-muted-foreground hover:text-foreground border border-transparent hover:border-foreground"
                 }`}
             >
               {lang === 'tw' ? cat.short_tw : cat.id}
@@ -71,36 +71,47 @@ const Index = () => {
             ))}
           </div>
         ) : filteredPaintings.length > 0 ? (
-          <div className="columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8">
+          <div className="columns-1 md:columns-2 lg:columns-3 gap-4 space-y-4">
             {filteredPaintings.map((painting) => (
-              <div key={painting.id} className="break-inside-avoid mb-8 group">
-                <Link to={`/${lang}/work/${painting.id}`} className="block">
+              <div key={painting.id} className="break-inside-avoid mb-4 group relative">
+                <Link to={`/${lang}/work/${painting.id}`} className="block relative overflow-hidden">
                   <div
-                    className="overflow-hidden bg-gray-50 mb-4"
+                    className="w-full bg-gray-50"
                     style={painting.dimensions ? getAspectRatioStyle(painting.dimensions) : undefined}
                   >
                     <img
                       src={getThumbnailUrl(painting.image_url)}
                       alt={painting.title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700"
                       loading="lazy"
                     />
-                  </div>
 
-                  {/* Caption */}
-                  <div className="text-center space-y-1">
-                    <h3 className="text-lg font-medium text-foreground">{painting.title}</h3>
-                    {painting.title_tw && (
-                      <h3
-                        className="text-lg text-[#36454F]"
-                        style={{ fontFamily: '"Songti TC", "Noto Serif TC", serif' }}
-                      >
-                        {painting.title_tw}
-                      </h3>
-                    )}
-                    <p className="text-sm text-muted-foreground font-light tracking-wide">
-                      {painting.year}
-                    </p>
+                    {/* Hover Overlay Caption */}
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center text-white p-4 text-center">
+                      {lang === 'en' ? (
+                        <h3 className="text-sm tracking-widest uppercase font-light mb-1">
+                          {painting.title}
+                        </h3>
+                      ) : (
+                        painting.title_tw && (
+                          <h3
+                            className="text-base tracking-widest mb-1"
+                            style={{ fontFamily: '"Songti TC", "Noto Serif TC", serif' }}
+                          >
+                            {painting.title_tw}
+                          </h3>
+                        )
+                      )}
+
+                      {/* Fallback if no TW title in TW mode, show EN? User said "Only EN in EN, Only TW in TW". 
+                          If TW is missing, showing nothing might be confusing, but I will stick to request. 
+                          Actually let's show EN as fallback if TW is missing but user asked for strict separation.
+                          I will follow strict separation but ensure Year is shown. */}
+
+                      <p className="text-xs font-light tracking-wide opacity-80">
+                        {painting.year}
+                      </p>
+                    </div>
                   </div>
                 </Link>
               </div>
