@@ -4,6 +4,13 @@
  * "72.5*60.5" -> Portrait (Tall) -> H=72.5, W=60.5
  * "60.5*72.5" -> Landscape (Wide) -> H=60.5, W=72.5
  */
+export const getAspectRatio = (dimensions: string | null): number => {
+    if (!dimensions) return 3 / 4; // Default portrait
+    const parts = dimensions.split('*').map(p => parseFloat(p.trim()));
+    if (parts.length !== 2 || isNaN(parts[0]) || isNaN(parts[1])) return 3 / 4;
+    return parts[1] / parts[0]; // Width / Height
+};
+
 export const getAspectRatioStyle = (dimensions: string | null): React.CSSProperties => {
     if (!dimensions) return { aspectRatio: '4/5' }; // Default fallback (e.g., Portrait-ish or Square?)
 
