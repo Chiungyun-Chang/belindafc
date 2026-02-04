@@ -57,12 +57,12 @@ const WorkDetail = () => {
           {t('work.backToWork')}
         </LocalizedLink>
 
-        {/* Artwork Image */}
-        <div className="gallery-card mb-8">
+        {/* Artwork Image - Full Width */}
+        <div className="mb-8">
           <img
             src={getFullSizeUrl(painting.image_url)}
             alt={getTitle() || ''}
-            className="w-full h-auto max-h-[60vh] object-contain"
+            className="w-full h-auto"
           />
         </div>
 
