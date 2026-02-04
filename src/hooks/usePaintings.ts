@@ -13,7 +13,6 @@ export interface Painting {
   category: string | null;
   year: number | null;
   image_url: string;
-  is_featured: boolean;
   created_at: string;
   updated_at: string;
 }
