@@ -60,6 +60,7 @@ export type Database = {
           dimensions: string | null
           id: string
           image_url: string
+          is_featured: boolean
           medium: string | null
           title: string
           updated_at: string
@@ -71,6 +72,7 @@ export type Database = {
           dimensions?: string | null
           id?: string
           image_url: string
+          is_featured?: boolean
           medium?: string | null
           title: string
           updated_at?: string
@@ -82,6 +84,7 @@ export type Database = {
           dimensions?: string | null
           id?: string
           image_url?: string
+          is_featured?: boolean
           medium?: string | null
           title?: string
           updated_at?: string

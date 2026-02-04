@@ -26,7 +26,8 @@
         "artistStatement": "Artist Statement"
     },
     "work": {
-        "backToWork": "Back to work"
+        "backToWork": "Back to work",
+        "contactMessage": "Feel free to write to us for artistic inspiration or to inquire about specific pieces. We look forward to hearing from you."
     },
     "common": {
         "loading": "Loading...",
