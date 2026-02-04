@@ -398,43 +398,47 @@ const Admin = () => {
                                 No paintings yet. Add your first painting!
                             </div>
                         ) : (
-                            <div className="grid gap-4">
+                            <div className="columns-1 md:columns-2 lg:columns-3 gap-4 space-y-4">
                                 {paintings?.map((painting) => (
                                     <div
                                         key={painting.id}
-                                        className="flex items-center gap-4 p-4 bg-card rounded-lg border"
+                                        className="break-inside-avoid mb-4 bg-card rounded-lg border overflow-hidden group relative"
                                     >
-                                        <div className="w-20 h-20 flex-shrink-0 rounded overflow-hidden bg-muted">
+                                        <div className="relative">
                                             {painting.image_url ? (
                                                 <img
                                                     src={painting.image_url}
                                                     alt={painting.title}
-                                                    className="w-full h-full object-cover"
+                                                    className="w-full h-auto object-cover"
                                                 />
                                             ) : (
-                                                <div className="w-full h-full flex items-center justify-center">
+                                                <div className="w-full aspect-[4/5] flex items-center justify-center bg-muted">
                                                     <ImageIcon className="w-8 h-8 text-muted-foreground" />
                                                 </div>
                                             )}
                                         </div>
-                                        <div className="flex-1 min-w-0">
+
+                                        <div className="p-3">
                                             <h3 className="font-medium truncate">{painting.title}</h3>
-                                            <p className="text-sm text-muted-foreground">
-                                                {[painting.medium, painting.year].filter(Boolean).join(" • ") ||
-                                                    "No details"}
+                                            {painting.title_tw && <p className="text-xs text-muted-foreground font-songti">{painting.title_tw}</p>}
+                                            <p className="text-xs text-muted-foreground mt-1">
+                                                {[painting.category, painting.year].filter(Boolean).join(" • ")}
                                             </p>
                                         </div>
-                                        <div className="flex gap-2">
+
+                                        <div className="absolute top-2 right-2 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity bg-black/50 p-1 rounded">
                                             <Button
-                                                variant="outline"
+                                                variant="ghost"
                                                 size="icon"
+                                                className="h-8 w-8 text-white hover:text-white hover:bg-white/20"
                                                 onClick={() => handleEditPainting(painting)}
                                             >
                                                 <Pencil className="w-4 h-4" />
                                             </Button>
                                             <Button
-                                                variant="outline"
+                                                variant="ghost"
                                                 size="icon"
+                                                className="h-8 w-8 text-white hover:text-white hover:bg-white/20"
                                                 onClick={() =>
                                                     handleDeleteClick("painting", painting.id, painting.title)
                                                 }

@@ -56,8 +56,9 @@ const Index = () => {
 
       // Determine columns based on breakpoints matching Tailwind
       let cols = 1;
-      if (containerWidth >= 1024) cols = 5;      // lg
-      else if (containerWidth >= 768) cols = 3;  // md
+      // Use 12-column grid for refined mosaic on desktop
+      if (containerWidth >= 1024) cols = 12;     // lg
+      else if (containerWidth >= 768) cols = 6;  // md (6 cols allows 4/2 split easily)
 
       setColCount(cols);
 
@@ -71,14 +72,38 @@ const Index = () => {
       filteredPaintings.forEach(painting => {
         // Determine column span
         let colSpan = 1;
-        if (cols >= 5) {
-          colSpan = painting.is_featured ? 3 : 2;
-        } else if (cols >= 3) {
-          // On tablet (3 cols), featured is 2, normal is 1 (2x ratio? User wanted 1.5x)
-          // 2 vs 1 is 2x. 
-          // If we want closer to 1.5x, we'd need finer grid, but 3 cols is standard tablet.
-          // Let's stick to Featured=2, Normal=1 for Tablet.
-          colSpan = painting.is_featured ? 2 : 1;
+        const ratio = getAspectRatio(painting.dimensions);
+        const isPortrait = ratio < 0.85; // Taller than wide (e.g. 3/4 = 0.75)
+        const isLandscape = ratio > 1.15; // Wider than tall
+
+        if (cols >= 12) {
+          // Desktop: 12 Cols
+          // Featured: 6 (1.5x of Normal 4)
+          // Normal (Landscape/Square): 4 (3 items per row)
+          // Portrait (Vertical): 2 (Gap filler)
+
+          if (painting.is_featured) {
+            colSpan = 6;
+          } else if (isPortrait) {
+            colSpan = 2; // Fill gaps
+          } else {
+            colSpan = 4; // Standard
+          }
+
+        } else if (cols >= 6) {
+          // Tablet: 6 Cols
+          // Featured: 4 (2/3 width)
+          // Normal: 3 (1/2 width)
+          // Portrait: 2 (1/3 width) - fits into gaps? Or just 3?
+          // Let's try: Feat=4, Land=3, Port=2? 
+          // 2x3=6, 3x2=6, 4+2=6.
+          if (painting.is_featured) {
+            colSpan = 4;
+          } else if (isPortrait) {
+            colSpan = 2;
+          } else {
+            colSpan = 3;
+          }
         } else {
           colSpan = 1; // Mobile
         }
@@ -87,29 +112,9 @@ const Index = () => {
         const itemWidth = (unitWidth * colSpan) + (GAP * (colSpan - 1));
 
         // Calculate Height based on Aspect Ratio
-        const ratio = getAspectRatio(painting.dimensions);
         const itemHeight = itemWidth / ratio;
 
         // Calculate Row Span
-        // Height = Span * ROW_HEIGHT + (Span - 1) * GAP ?
-        // Actually grid-auto-rows is 10px. Gap is 16px.
-        // Grid Calculation: TotalHeight = (Rows * RowHeight) + ((Rows - 1) * Gap)
-        // We need to solve for Rows.
-        // Approx: Rows = Height / (RowHeight + Gap)? No, gap is only between tracks.
-        // If we use `display: grid; gap: 16px; grid-auto-rows: 10px;`
-        // A span of N covers N rows and (N-1) gaps.
-        // H = N*10 + (N-1)*16 = 10N + 16N - 16 = 26N - 16
-        // 26N = H + 16
-        // N = (H + 16) / 26
-        // Let's check math: 
-        // Span 1: 10px. (No gap inside).
-        // Span 2: 10 + 16 + 10 = 36px.
-        // Formula: H = Span*ROW_HEIGHT + (Span - 1)*GAP_ROW
-        // Here GAP_ROW is same as GAP (16).
-        // H = Span * 10 + (Span - 1) * 16
-        // H = 10S + 16S - 16 = 26S - 16
-        // S = (H + 16) / 26
-
         const span = Math.ceil((itemHeight + GAP) / (ROW_HEIGHT + GAP));
         newRowSpans[painting.id] = span;
       });
@@ -194,28 +199,39 @@ const Index = () => {
               ))}
             </div>
           ) : (
-            /* 5-Column Grid with dense flow and calculated row spans */
+            /* 12-Column Mosaic Grid */
             <div
               ref={gridRef}
               className="grid gap-4 grid-flow-dense"
               style={{
-                gridTemplateColumns: colCount === 5 ? 'repeat(5, 1fr)' : (colCount === 3 ? 'repeat(3, 1fr)' : '1fr'),
+                gridTemplateColumns: colCount === 12 ? 'repeat(12, 1fr)' : (colCount === 6 ? 'repeat(6, 1fr)' : '1fr'),
                 gridAutoRows: `${ROW_HEIGHT}px`
               }}
             >
               {filteredPaintings.map((painting) => {
                 const isFeat = painting.is_featured;
-                // Determine col span matching logic in effect
+                const ratio = getAspectRatio(painting.dimensions);
+                const isPortrait = ratio < 0.85;
+
+                // Determine col span matching logic
                 let spanClass = 'col-span-1';
-                if (colCount >= 5) spanClass = isFeat ? 'col-span-3' : 'col-span-2';
-                else if (colCount >= 3) spanClass = isFeat ? 'col-span-2' : 'col-span-1';
+
+                if (colCount >= 12) {
+                  if (isFeat) spanClass = 'col-span-6';
+                  else if (isPortrait) spanClass = 'col-span-2';
+                  else spanClass = 'col-span-4';
+                } else if (colCount >= 6) {
+                  if (isFeat) spanClass = 'col-span-4';
+                  else if (isPortrait) spanClass = 'col-span-2';
+                  else spanClass = 'col-span-3';
+                }
 
                 return (
                   <div
                     key={painting.id}
                     className={`relative group overflow-hidden bg-gray-50 ${spanClass}`}
                     style={{
-                      gridRowEnd: `span ${rowSpans[painting.id] || 20}` // Default to something if not calculated yet
+                      gridRowEnd: `span ${rowSpans[painting.id] || 20}`
                     }}
                   >
                     <Link to={`/${lang}/work/${painting.id}`} className="block w-full h-full relative">
