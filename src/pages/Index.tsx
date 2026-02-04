@@ -66,14 +66,14 @@ const Index = () => {
 
         {/* Content */}
         {isLoading ? (
-          <div className="columns-1 md:columns-2 lg:columns-3 gap-4">
+          <div className="columns-1 md:columns-2 lg:columns-2 gap-4">
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <div key={i} className="aspect-[3/4] bg-muted animate-pulse mb-4 break-inside-avoid" />
             ))}
           </div>
         ) : filteredPaintings.length > 0 ? (
           /* Simple CSS Columns Masonry - Guaranteed No Cropping */
-          <div className="columns-1 md:columns-2 lg:columns-3 gap-4">
+          <div className="columns-1 md:columns-2 lg:columns-2 gap-4">
             {filteredPaintings.map((painting) => (
               <div key={painting.id} className="break-inside-avoid mb-4 group relative">
                 <Link to={`/${lang}/work/${painting.id}`} className="block relative overflow-hidden">
