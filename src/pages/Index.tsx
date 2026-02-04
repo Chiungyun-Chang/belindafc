@@ -66,42 +66,46 @@ const Index = () => {
 
         {/* Content */}
         {isLoading ? (
-          <div className="columns-1 md:columns-2 lg:columns-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="aspect-[3/4] bg-muted animate-pulse mb-4 break-inside-avoid" />
+              <div key={i} className="aspect-[3/4] bg-muted animate-pulse" />
             ))}
           </div>
         ) : filteredPaintings.length > 0 ? (
-          /* Simple CSS Columns Masonry - Guaranteed No Cropping */
-          <div className="columns-1 md:columns-2 lg:columns-2 gap-4">
-            {filteredPaintings.map((painting) => (
-              <div key={painting.id} className="break-inside-avoid mb-4 group relative">
-                <Link to={`/${lang}/work/${painting.id}`} className="block relative overflow-hidden">
-                  <div className="w-full bg-gray-50">
-                    {/* 
-                      CRITICAL: w-full h-auto ensures natural aspect ratio.
-                      NO object-cover = NO cropping.
-                    */}
-                    <img
-                      src={getThumbnailUrl(painting.image_url)}
-                      alt={painting.title}
-                      className="w-full h-auto transition-transform duration-700 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center text-white p-4 text-center z-10">
-                      {lang === 'en' ? (
-                        <h3 className="text-sm tracking-widest uppercase font-light mb-1">{painting.title}</h3>
-                      ) : (
-                        painting.title_tw && (
-                          <h3 className="text-base tracking-widest mb-1" style={{ fontFamily: '"Songti TC", "Noto Serif TC", serif' }}>{painting.title_tw}</h3>
-                        )
-                      )}
-                      <p className="text-xs font-light tracking-wide opacity-80">{painting.year}</p>
+          /* 2-Column Grid with Featured spanning full width */
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {filteredPaintings.map((painting) => {
+              const isFeatured = painting.is_featured;
+
+              return (
+                <div
+                  key={painting.id}
+                  className={`group relative ${isFeatured ? 'md:col-span-2' : 'col-span-1'}`}
+                >
+                  <Link to={`/${lang}/work/${painting.id}`} className="block relative overflow-hidden">
+                    <div className="w-full bg-gray-50">
+                      {/* w-full h-auto = natural aspect ratio, NO cropping */}
+                      <img
+                        src={getThumbnailUrl(painting.image_url)}
+                        alt={painting.title}
+                        className="w-full h-auto transition-transform duration-700 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center text-white p-4 text-center z-10">
+                        {lang === 'en' ? (
+                          <h3 className="text-sm tracking-widest uppercase font-light mb-1">{painting.title}</h3>
+                        ) : (
+                          painting.title_tw && (
+                            <h3 className="text-base tracking-widest mb-1" style={{ fontFamily: '"Songti TC", "Noto Serif TC", serif' }}>{painting.title_tw}</h3>
+                          )
+                        )}
+                        <p className="text-xs font-light tracking-wide opacity-80">{painting.year}</p>
+                      </div>
                     </div>
-                  </div>
-                </Link>
-              </div>
-            ))}
+                  </Link>
+                </div>
+              );
+            })}
           </div>
         ) : (
           <div className="text-center py-20 text-muted-foreground">
