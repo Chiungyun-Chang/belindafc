@@ -71,47 +71,83 @@ const Index = () => {
             ))}
           </div>
         ) : filteredPaintings.length > 0 ? (
-          <div className="columns-1 md:columns-2 lg:columns-3 gap-4 space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-min grid-flow-dense">
             {filteredPaintings.map((painting) => (
-              <div key={painting.id} className="break-inside-avoid mb-4 group relative">
-                <Link to={`/${lang}/work/${painting.id}`} className="block relative overflow-hidden">
-                  <div
-                    className="w-full bg-gray-50"
-                    style={painting.dimensions ? getAspectRatioStyle(painting.dimensions) : undefined}
-                  >
+              <div
+                key={painting.id}
+                className={`relative group overflow-hidden bg-gray-50
+                  ${painting.is_featured ? 'md:col-span-2 md:row-span-2' : 'col-span-1 row-span-1'}
+                `}
+              >
+                <Link to={`/${lang}/work/${painting.id}`} className="block w-full h-full relative">
+                  {/* Aspect Ratio Container: 
+                      For non-featured, we use padding-bottom based on dimensions. 
+                      For featured (square 2x2 grid), we might want to fill the cell.
+                      However, 'grid-flow-dense' cells usually have fixed height or aspect ratio.
+                      To keep it simple and responsive:
+                      - Non-featured: maintain their natural aspect ratio.
+                      - Featured: effectively 4x area.
+                      
+                      Actually, CSS Grid cells don't automatically respect content aspect ratio if we want a strict grid.
+                      If we want a strict "Art Gallery Grid" where cells align:
+                      We should probably enforce an aspect ratio on cells or let the grid define height.
+                      
+                      Strategy:
+                      Use standard aspect ratio for basic items (e.g., square or 3:4).
+                      Let's try sticking to the "Masonry-like" feel but aligned to grid.
+                      
+                      If we use `style={{ paddingBottom: ... }}` it mimics the image ratio.
+                      But grid cells need to lineup.
+                      
+                      Better approach for "Artistic Grid":
+                      Let's make all base cells square (aspect-square) or standard portrait.
+                      And featured cells 2x2 square.
+                      BUT user's paintings have varied dimensions.
+                      
+                      If we use `grid-flow-dense` with varied aspect ratios, it becomes complex without `grid-auto-rows` and `span` calculation.
+                      
+                      Compromise:
+                      Use `object-cover` and enforce cell aspect ratios.
+                      Small items: `aspect-[3/4]` (Portrait) or `aspect-square`.
+                      Featured items: `aspect-square` or `aspect-[3/2]`?
+                      
+                      Let's try enforcing `aspect-[3/4]` for standard items and `aspect-[6/4]` or similar for big ones?
+                      Or just `h-full` if the grid row height is fixed.
+                      
+                      Let's assume "Artistic Grid" usually implies `object-cover` filling the cell.
+                      I will set base items to `aspect-[4/5]` (common portrait) and featured to covers 2x2.
+                      
+                      Wait, if I use `aspect-ratio` on the container, the grid will respect it.
+                  */}
+                  <div className={`w-full h-full ${painting.is_featured ? 'aspect-square md:aspect-auto' : 'aspect-[4/5]'}`}>
                     <img
                       src={getThumbnailUrl(painting.image_url)}
                       alt={painting.title}
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       loading="lazy"
                     />
+                  </div>
 
-                    {/* Hover Overlay Caption */}
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center text-white p-4 text-center">
-                      {lang === 'en' ? (
-                        <h3 className="text-sm tracking-widest uppercase font-light mb-1">
-                          {painting.title}
+                  {/* Hover Overlay Caption */}
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center text-white p-4 text-center z-10">
+                    {lang === 'en' ? (
+                      <h3 className="text-sm tracking-widest uppercase font-light mb-1">
+                        {painting.title}
+                      </h3>
+                    ) : (
+                      painting.title_tw && (
+                        <h3
+                          className="text-base tracking-widest mb-1"
+                          style={{ fontFamily: '"Songti TC", "Noto Serif TC", serif' }}
+                        >
+                          {painting.title_tw}
                         </h3>
-                      ) : (
-                        painting.title_tw && (
-                          <h3
-                            className="text-base tracking-widest mb-1"
-                            style={{ fontFamily: '"Songti TC", "Noto Serif TC", serif' }}
-                          >
-                            {painting.title_tw}
-                          </h3>
-                        )
-                      )}
+                      )
+                    )}
 
-                      {/* Fallback if no TW title in TW mode, show EN? User said "Only EN in EN, Only TW in TW". 
-                          If TW is missing, showing nothing might be confusing, but I will stick to request. 
-                          Actually let's show EN as fallback if TW is missing but user asked for strict separation.
-                          I will follow strict separation but ensure Year is shown. */}
-
-                      <p className="text-xs font-light tracking-wide opacity-80">
-                        {painting.year}
-                      </p>
-                    </div>
+                    <p className="text-xs font-light tracking-wide opacity-80">
+                      {painting.year}
+                    </p>
                   </div>
                 </Link>
               </div>

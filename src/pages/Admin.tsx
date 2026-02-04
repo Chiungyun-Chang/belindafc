@@ -119,6 +119,8 @@ const Admin = () => {
                         dimensions: data.dimensions || null,
                         year: data.year,
                         image_url: data.image_url,
+                        category: data.category || null,
+                        is_featured: data.is_featured,
                         updated_at: new Date().toISOString(),
                     })
                     .eq("id", selectedPainting.id);
@@ -137,6 +139,8 @@ const Admin = () => {
                     dimensions: data.dimensions || null,
                     year: data.year,
                     image_url: data.image_url,
+                    category: data.category || null,
+                    is_featured: data.is_featured,
                 });
 
                 if (error) throw error;

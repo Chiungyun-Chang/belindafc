@@ -11,6 +11,7 @@ export interface Painting {
   medium_tw: string | null;
   dimensions: string | null;
   category: string | null;
+  is_featured: boolean;
   year: number | null;
   image_url: string;
   created_at: string;

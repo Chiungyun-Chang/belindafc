@@ -24,6 +24,7 @@ export interface PaintingFormData {
     year: number | null;
     image_url: string;
     category: string;
+    is_featured: boolean;
 }
 
 const PaintingForm = ({
@@ -43,6 +44,7 @@ const PaintingForm = ({
         year: null,
         image_url: "",
         category: "",
+        is_featured: false,
     });
 
     useEffect(() => {
@@ -58,6 +60,7 @@ const PaintingForm = ({
                 year: painting.year,
                 image_url: painting.image_url,
                 category: painting.category || "",
+                is_featured: painting.is_featured || false,
             });
         }
     }, [painting]);
@@ -215,6 +218,18 @@ const PaintingForm = ({
                         />
                     </div>
                 </div>
+            </div>
+
+            <div className="flex items-center space-x-2">
+                <input
+                    type="checkbox"
+                    id="is_featured"
+                    name="is_featured"
+                    checked={formData.is_featured}
+                    onChange={(e) => setFormData(prev => ({ ...prev, is_featured: e.target.checked }))}
+                    className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+                />
+                <Label htmlFor="is_featured">Featured Painting (Large Display)</Label>
             </div>
 
             <div className="flex justify-end gap-3 pt-4">
