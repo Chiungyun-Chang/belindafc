@@ -27,7 +27,14 @@ const Index = () => {
   // Row span calculation state
   const gridRef = useRef<HTMLDivElement>(null);
   const [rowSpans, setRowSpans] = useState<Record<string, number>>({});
-  const [colCount, setColCount] = useState(1);
+  // Initialize colCount based on window width to avoid "1 col" flash
+  const [colCount, setColCount] = useState(() => {
+    if (typeof window !== 'undefined') {
+      if (window.innerWidth >= 1024) return 12;
+      if (window.innerWidth >= 768) return 6;
+    }
+    return 1;
+  });
 
   // Shuffle paintings on load
   useEffect(() => {
@@ -48,83 +55,55 @@ const Index = () => {
 
   // Calculate grid Layout
   useEffect(() => {
-    if (isFeaturedFilter) return; // Don't calculate for simple masonry view
+    if (isFeaturedFilter) return;
 
-    const calculateSpans = () => {
-      if (!gridRef.current) return;
-      const containerWidth = gridRef.current.clientWidth;
+    // ResizeObserver is more reliable than window.resize
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const containerWidth = entry.contentRect.width;
 
-      // Determine columns based on breakpoints matching Tailwind
-      let cols = 1;
-      // Use 12-column grid for refined mosaic on desktop
-      if (containerWidth >= 1024) cols = 12;     // lg
-      else if (containerWidth >= 768) cols = 6;  // md (6 cols allows 4/2 split easily)
+        let cols = 1;
+        if (containerWidth >= 1024) cols = 12;
+        else if (containerWidth >= 768) cols = 6;
 
-      setColCount(cols);
+        setColCount(cols);
 
-      const newRowSpans: Record<string, number> = {};
+        const newRowSpans: Record<string, number> = {};
+        const unitWidth = (containerWidth - (cols - 1) * GAP) / cols;
 
-      // Calculate unit width (width of a 1-col span)
-      // Total Width = (Cols * Unit) + ((Cols - 1) * GAP)
-      // Unit = (Total - (Cols-1)*Gap) / Cols
-      const unitWidth = (containerWidth - (cols - 1) * GAP) / cols;
+        filteredPaintings.forEach(painting => {
+          const ratio = getAspectRatio(painting.dimensions);
+          const isPortrait = ratio < 0.85;
 
-      filteredPaintings.forEach(painting => {
-        // Determine column span
-        let colSpan = 1;
-        const ratio = getAspectRatio(painting.dimensions);
-        const isPortrait = ratio < 0.85; // Taller than wide (e.g. 3/4 = 0.75)
-        const isLandscape = ratio > 1.15; // Wider than tall
-
-        if (cols >= 12) {
-          // Desktop: 12 Cols
-          // Featured: 6 (1.5x of Normal 4)
-          // Normal (Landscape/Square): 4 (3 items per row)
-          // Portrait (Vertical): 2 (Gap filler)
-
-          if (painting.is_featured) {
-            colSpan = 6;
-          } else if (isPortrait) {
-            colSpan = 2; // Fill gaps
-          } else {
-            colSpan = 4; // Standard
+          let colSpan = 1;
+          // Logic primarily for calculating row spans, 
+          // actual column spanning is handled by CSS classes now.
+          if (cols >= 12) {
+            if (painting.is_featured) colSpan = 6;
+            else if (isPortrait) colSpan = 2;
+            else colSpan = 4;
+          } else if (cols >= 6) {
+            if (painting.is_featured) colSpan = 4;
+            else if (isPortrait) colSpan = 2;
+            else colSpan = 3;
           }
+          // Mobile is always 1
 
-        } else if (cols >= 6) {
-          // Tablet: 6 Cols
-          // Featured: 4 (2/3 width)
-          // Normal: 3 (1/2 width)
-          // Portrait: 2 (1/3 width) - fits into gaps? Or just 3?
-          // Let's try: Feat=4, Land=3, Port=2? 
-          // 2x3=6, 3x2=6, 4+2=6.
-          if (painting.is_featured) {
-            colSpan = 4;
-          } else if (isPortrait) {
-            colSpan = 2;
-          } else {
-            colSpan = 3;
-          }
-        } else {
-          colSpan = 1; // Mobile
-        }
+          const itemWidth = (unitWidth * colSpan) + (GAP * (colSpan - 1));
+          const itemHeight = itemWidth / ratio;
+          const span = Math.ceil((itemHeight + GAP) / (ROW_HEIGHT + GAP));
+          newRowSpans[painting.id] = span;
+        });
 
-        // Calculate Pixel Width of item
-        const itemWidth = (unitWidth * colSpan) + (GAP * (colSpan - 1));
+        setRowSpans(newRowSpans);
+      }
+    });
 
-        // Calculate Height based on Aspect Ratio
-        const itemHeight = itemWidth / ratio;
+    if (gridRef.current) {
+      observer.observe(gridRef.current);
+    }
 
-        // Calculate Row Span
-        const span = Math.ceil((itemHeight + GAP) / (ROW_HEIGHT + GAP));
-        newRowSpans[painting.id] = span;
-      });
-
-      setRowSpans(newRowSpans);
-    };
-
-    calculateSpans();
-    window.addEventListener('resize', calculateSpans);
-    return () => window.removeEventListener('resize', calculateSpans);
+    return () => observer.disconnect();
   }, [filteredPaintings, isFeaturedFilter]);
 
 
@@ -199,12 +178,11 @@ const Index = () => {
               ))}
             </div>
           ) : (
-            /* 12-Column Mosaic Grid */
+            /* 12-Column Mosaic Grid using Tailwind Classes */
             <div
               ref={gridRef}
-              className="grid gap-4 grid-flow-dense"
+              className="grid gap-4 grid-flow-dense grid-cols-1 md:grid-cols-6 lg:grid-cols-12"
               style={{
-                gridTemplateColumns: colCount === 12 ? 'repeat(12, 1fr)' : (colCount === 6 ? 'repeat(6, 1fr)' : '1fr'),
                 gridAutoRows: `${ROW_HEIGHT}px`
               }}
             >
@@ -213,25 +191,26 @@ const Index = () => {
                 const ratio = getAspectRatio(painting.dimensions);
                 const isPortrait = ratio < 0.85;
 
-                // Determine col span matching logic
-                let spanClass = 'col-span-1';
+                // Responsive Classes mappings:
+                // Desktop (lg): Feat=6, Port=2, Norm=4
+                // Tablet (md): Feat=4, Port=2, Norm=3
+                // Mobile: 1
 
-                if (colCount >= 12) {
-                  if (isFeat) spanClass = 'col-span-6';
-                  else if (isPortrait) spanClass = 'col-span-2';
-                  else spanClass = 'col-span-4';
-                } else if (colCount >= 6) {
-                  if (isFeat) spanClass = 'col-span-4';
-                  else if (isPortrait) spanClass = 'col-span-2';
-                  else spanClass = 'col-span-3';
-                }
+                // Construct class string
+                let spanClass = "col-span-1";
+
+                // MD (Tablet) Logic
+                const mdClass = isFeat ? "md:col-span-4" : (isPortrait ? "md:col-span-2" : "md:col-span-3");
+
+                // LG (Desktop) Logic
+                const lgClass = isFeat ? "lg:col-span-6" : (isPortrait ? "lg:col-span-2" : "lg:col-span-4");
 
                 return (
                   <div
                     key={painting.id}
-                    className={`relative group overflow-hidden bg-gray-50 ${spanClass}`}
+                    className={`relative group overflow-hidden bg-gray-50 ${spanClass} ${mdClass} ${lgClass}`}
                     style={{
-                      gridRowEnd: `span ${rowSpans[painting.id] || 20}`
+                      gridRowEnd: `span ${rowSpans[painting.id] || 30}` // Default buffer span
                     }}
                   >
                     <Link to={`/${lang}/work/${painting.id}`} className="block w-full h-full relative">
