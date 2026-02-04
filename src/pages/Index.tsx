@@ -1,10 +1,9 @@
 import MainLayout from "@/components/MainLayout";
 import { usePaintings, Painting } from "@/hooks/usePaintings";
-import { useMemo, useState, useEffect, useRef } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { Link } from "react-router-dom";
 import { getThumbnailUrl } from "@/utils/imageOptimization";
-import { getAspectRatio } from "@/utils/dimensions";
 
 const CATEGORIES = [
   { id: "American Horizons", label: "American Horizons 美洲遠征", short_tw: "美洲遠征" },
@@ -15,31 +14,11 @@ const CATEGORIES = [
   { id: "Featured", label: "Featured Work 精選作品", short_tw: "精選作品" },
 ];
 
-/**
- * Grid Configuration
- * precision height (1px) prevents rounding errors that cause cropping
- */
-const ROW_HEIGHT = 1;
-const GAP = 16;
-
 const Index = () => {
   const { data: paintings, isLoading } = usePaintings();
   const { lang } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [shuffledPaintings, setShuffledPaintings] = useState<Painting[]>([]);
-
-  // Row span calculation state
-  const gridRef = useRef<HTMLDivElement>(null);
-  const [rowSpans, setRowSpans] = useState<Record<string, number>>({});
-
-  // Initialize colCount based on window width
-  const [colCount, setColCount] = useState(() => {
-    if (typeof window !== 'undefined') {
-      if (window.innerWidth >= 1024) return 6; // lg: 6 cols
-      if (window.innerWidth >= 768) return 3;  // md: 3 cols
-    }
-    return 1;
-  });
 
   // Shuffle paintings on load
   useEffect(() => {
@@ -55,72 +34,6 @@ const Index = () => {
     if (selectedCategory === "Featured") return shuffledPaintings.filter(p => p.is_featured);
     return shuffledPaintings.filter(p => p.category === selectedCategory);
   }, [shuffledPaintings, selectedCategory]);
-
-  const isFeaturedFilter = selectedCategory === "Featured";
-
-  // Calculate grid Layout
-  useEffect(() => {
-    if (isFeaturedFilter) return;
-
-    // ResizeObserver is more reliable than window.resize
-    const observer = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const containerWidth = entry.contentRect.width;
-
-        let cols = 1;
-        if (containerWidth >= 1024) cols = 12;     // lg
-        else if (containerWidth >= 768) cols = 6;  // md
-
-        setColCount(cols);
-
-        const newRowSpans: Record<string, number> = {};
-        const unitWidth = (containerWidth - (cols - 1) * GAP) / cols;
-
-        filteredPaintings.forEach(painting => {
-          const ratio = getAspectRatio(painting.dimensions);
-
-          let colSpan = 1;
-
-          /**
-           * SPAN LOGIC
-           * To satisfy "3 columns" and "Featured 1.5x~2x":
-           * Desktop (12 cols):
-           * - Normal: 4 cols (12/4 = 3 items per row). 1/3 width.
-           * - Featured: 8 cols (8/4 = 2x Normal). 2/3 width.
-           * - [Featured (8)] + [Normal (4)] = 12 (Full row). Perfect packing.
-           * 
-           * Tablet (6 cols):
-           * - Normal: 3 cols (6/3 = 2 items per row). 1/2 width.
-           * - Featured: 6 cols (Full width).
-           */
-          if (cols >= 12) {
-            colSpan = painting.is_featured ? 8 : 4;
-          } else if (cols >= 6) {
-            colSpan = painting.is_featured ? 6 : 3;
-          }
-          // Mobile is always 1
-
-          const itemWidth = (unitWidth * colSpan) + (GAP * (colSpan - 1));
-
-          // CRITICAL: Calculate exact height to avoid cropping
-          // Height = Width / AspectRatio
-          const itemHeight = itemWidth / ratio;
-
-          const span = Math.ceil((itemHeight + GAP) / (ROW_HEIGHT + GAP));
-          newRowSpans[painting.id] = span;
-        });
-
-        setRowSpans(newRowSpans);
-      }
-    });
-
-    if (gridRef.current) {
-      observer.observe(gridRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, [filteredPaintings, isFeaturedFilter]);
-
 
   return (
     <MainLayout>
@@ -153,115 +66,43 @@ const Index = () => {
 
         {/* Content */}
         {isLoading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="columns-1 md:columns-2 lg:columns-3 gap-4">
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="aspect-[3/4] bg-muted animate-pulse" />
+              <div key={i} className="aspect-[3/4] bg-muted animate-pulse mb-4 break-inside-avoid" />
             ))}
           </div>
         ) : filteredPaintings.length > 0 ? (
-          isFeaturedFilter ? (
-            /* Featured Filter: Ordinary Masonry (Waterfall) */
-            <div className="columns-1 md:columns-2 lg:columns-3 gap-4 space-y-4">
-              {filteredPaintings.map((painting) => (
-                <div key={painting.id} className="break-inside-avoid mb-4 group relative">
-                  <Link to={`/${lang}/work/${painting.id}`} className="block relative overflow-hidden">
-                    <div
-                      className="w-full bg-gray-50"
-                    >
-                      <img
-                        src={getThumbnailUrl(painting.image_url)}
-                        alt={painting.title}
-                        className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center text-white p-4 text-center z-10">
-                        {lang === 'en' ? (
-                          <h3 className="text-sm tracking-widest uppercase font-light mb-1">{painting.title}</h3>
-                        ) : (
-                          painting.title_tw && (
-                            <h3 className="text-base tracking-widest mb-1" style={{ fontFamily: '"Songti TC", "Noto Serif TC", serif' }}>{painting.title_tw}</h3>
-                          )
-                        )}
-                        <p className="text-xs font-light tracking-wide opacity-80">{painting.year}</p>
-                      </div>
+          /* Simple CSS Columns Masonry - Guaranteed No Cropping */
+          <div className="columns-1 md:columns-2 lg:columns-3 gap-4">
+            {filteredPaintings.map((painting) => (
+              <div key={painting.id} className="break-inside-avoid mb-4 group relative">
+                <Link to={`/${lang}/work/${painting.id}`} className="block relative overflow-hidden">
+                  <div className="w-full bg-gray-50">
+                    {/* 
+                      CRITICAL: w-full h-auto ensures natural aspect ratio.
+                      NO object-cover = NO cropping.
+                    */}
+                    <img
+                      src={getThumbnailUrl(painting.image_url)}
+                      alt={painting.title}
+                      className="w-full h-auto transition-transform duration-700 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center text-white p-4 text-center z-10">
+                      {lang === 'en' ? (
+                        <h3 className="text-sm tracking-widest uppercase font-light mb-1">{painting.title}</h3>
+                      ) : (
+                        painting.title_tw && (
+                          <h3 className="text-base tracking-widest mb-1" style={{ fontFamily: '"Songti TC", "Noto Serif TC", serif' }}>{painting.title_tw}</h3>
+                        )
+                      )}
+                      <p className="text-xs font-light tracking-wide opacity-80">{painting.year}</p>
                     </div>
-                  </Link>
-                </div>
-              ))}
-            </div>
-          ) : (
-            /* 12-Column Precision Grid using Tailwind Classes */
-            <div
-              ref={gridRef}
-              className="grid gap-4 grid-flow-dense grid-cols-1 md:grid-cols-6 lg:grid-cols-12"
-              style={{
-                gridAutoRows: `${ROW_HEIGHT}px`
-              }}
-            >
-              {filteredPaintings.map((painting) => {
-                const isFeat = painting.is_featured;
-
-                // Responsive Classes mappings:
-                // Desktop (lg): Feat=8, Normal=4
-                // Tablet (md): Feat=6, Normal=3
-                // Mobile: 1
-
-                // Construct class string
-                let spanClass = "col-span-1";
-
-                // MD (Tablet) Logic
-                // Feat=6 (Full), Normal=3 (Half)
-                const mdClass = isFeat ? "md:col-span-6" : "md:col-span-3";
-
-                // LG (Desktop) Logic
-                // Feat=8 (2/3 width), Normal=4 (1/3 width)
-                const lgClass = isFeat ? "lg:col-span-8" : "lg:col-span-4";
-
-                return (
-                  <div
-                    key={painting.id}
-                    className={`relative group overflow-hidden bg-gray-50 ${spanClass} ${mdClass} ${lgClass}`}
-                    style={{
-                      gridRowEnd: `span ${rowSpans[painting.id] || 300}` // Default buffer
-                    }}
-                  >
-                    <Link to={`/${lang}/work/${painting.id}`} className="block w-full h-full relative">
-                      {/* 
-                         Using object-cover matched with precise height calculation ensures:
-                         1. Full width/height is filled.
-                         2. No cropping because ratio matches container.
-                      */}
-                      <img
-                        src={getThumbnailUrl(painting.image_url)}
-                        alt={painting.title}
-                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-
-                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center text-white p-4 text-center z-10">
-                        {lang === 'en' ? (
-                          <h3 className="text-sm tracking-widest uppercase font-light mb-1">
-                            {painting.title}
-                          </h3>
-                        ) : (
-                          painting.title_tw && (
-                            <h3
-                              className="text-base tracking-widest mb-1"
-                              style={{ fontFamily: '"Songti TC", "Noto Serif TC", serif' }}
-                            >
-                              {painting.title_tw}
-                            </h3>
-                          )
-                        )}
-                        <p className="text-xs font-light tracking-wide opacity-80">
-                          {painting.year}
-                        </p>
-                      </div>
-                    </Link>
                   </div>
-                );
-              })}
-            </div>
-          )
+                </Link>
+              </div>
+            ))}
+          </div>
         ) : (
           <div className="text-center py-20 text-muted-foreground">
             No paintings found in this category.

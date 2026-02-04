@@ -8,7 +8,9 @@ export const getAspectRatio = (dimensions: string | null): number => {
     if (!dimensions) return 3 / 4; // Default portrait
     const parts = dimensions.split('*').map(p => parseFloat(p.trim()));
     if (parts.length !== 2 || isNaN(parts[0]) || isNaN(parts[1])) return 3 / 4;
-    return parts[1] / parts[0]; // Width / Height
+    // Fix: Dimensions are likely "Width * Height" based on visual evidence (Landscape images were rendered as strips)
+    // Previous assumption "Height * Width" caused 100*80 (Landscape) to be parsed as H=100 W=80 (Portrait)
+    return parts[0] / parts[1]; // Width / Height
 };
 
 export const getAspectRatioStyle = (dimensions: string | null): React.CSSProperties => {
@@ -36,9 +38,9 @@ export const isLandscape = (dimensions: string | null): boolean => {
     // Regex matches "Number * Number" with standard or special asterisk
     const match = dimensions.match(/(\d+\.?\d*)\s*[\*xX∗]\s*(\d+\.?\d*)/);
     if (match) {
-        const height = parseFloat(match[1]);
-        const width = parseFloat(match[2]);
-        // If Width > Height -> Landscape
+        // Assume format "Width * Height"
+        const width = parseFloat(match[1]);
+        const height = parseFloat(match[2]);
         return width > height;
     }
     return false;
