@@ -3,8 +3,7 @@ import { usePaintings, Painting } from "@/hooks/usePaintings";
 import { useMemo, useState, useEffect } from "react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { Link } from "react-router-dom";
-import { getThumbnailUrl } from "@/utils/imageOptimization";
-import { getAspectRatioStyle } from "@/utils/dimensions";
+import { getThumbnailUrl, getFullSizeUrl } from "@/utils/imageOptimization";
 
 const CATEGORIES = [
   { id: "American Horizons", label: "American Horizons 美洲遠征", short_tw: "美洲遠征" },
@@ -63,59 +62,58 @@ const Index = () => {
           ))}
         </div>
 
-        {/* Masonry Grid */}
+        {/* CSS Grid Gallery */}
         {isLoading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="aspect-[3/4] bg-muted animate-pulse" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+              <div key={i} className="aspect-square bg-muted animate-pulse rounded-lg" />
             ))}
           </div>
         ) : filteredPaintings.length > 0 ? (
-          <div className="columns-1 md:columns-2 lg:columns-3 gap-4 space-y-4">
-            {filteredPaintings.map((painting) => (
-              <div key={painting.id} className="break-inside-avoid mb-4 group relative">
-                <Link to={`/${lang}/work/${painting.id}`} className="block relative overflow-hidden">
-                  <div
-                    className="w-full bg-gray-50"
-                    style={painting.dimensions ? getAspectRatioStyle(painting.dimensions) : undefined}
-                  >
-                    <img
-                      src={getThumbnailUrl(painting.image_url)}
-                      alt={painting.title}
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700"
-                      loading="lazy"
-                    />
-
-                    {/* Hover Overlay Caption */}
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center text-white p-4 text-center">
-                      {lang === 'en' ? (
-                        <h3 className="text-sm tracking-widest uppercase font-light mb-1">
-                          {painting.title}
-                        </h3>
-                      ) : (
-                        painting.title_tw && (
-                          <h3
-                            className="text-base tracking-widest mb-1"
-                            style={{ fontFamily: '"Songti TC", "Noto Serif TC", serif' }}
-                          >
-                            {painting.title_tw}
-                          </h3>
-                        )
-                      )}
-
-                      {/* Fallback if no TW title in TW mode, show EN? User said "Only EN in EN, Only TW in TW". 
-                          If TW is missing, showing nothing might be confusing, but I will stick to request. 
-                          Actually let's show EN as fallback if TW is missing but user asked for strict separation.
-                          I will follow strict separation but ensure Year is shown. */}
-
-                      <p className="text-xs font-light tracking-wide opacity-80">
-                        {painting.year}
-                      </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 auto-rows-[minmax(280px,auto)]" style={{ gridAutoFlow: 'dense' }}>
+            {filteredPaintings.map((painting) => {
+              const isFeatured = painting.is_featured;
+              
+              return (
+                <div 
+                  key={painting.id} 
+                  className={`group ${isFeatured ? 'md:col-span-2 md:row-span-2' : ''}`}
+                >
+                  <Link to={`/${lang}/work/${painting.id}`} className="block h-full">
+                    {/* Image Container */}
+                    <div className="relative overflow-hidden rounded-lg bg-muted aspect-square h-full">
+                      <img
+                        src={isFeatured ? getFullSizeUrl(painting.image_url) : getThumbnailUrl(painting.image_url)}
+                        alt={painting.title}
+                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                      
+                      {/* Subtle gradient overlay for text readability */}
+                      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     </div>
-                  </div>
-                </Link>
-              </div>
-            ))}
+                    
+                    {/* Caption below image */}
+                    <div className="mt-3 text-center">
+                      <h3 
+                        className="text-foreground text-sm md:text-base tracking-wide leading-tight"
+                        style={{ fontFamily: '"Noto Serif TC", "Cormorant Garamond", serif' }}
+                      >
+                        {painting.title}
+                      </h3>
+                      {painting.year && (
+                        <p 
+                          className="text-muted-foreground text-xs md:text-sm mt-1 italic"
+                          style={{ fontFamily: '"Noto Serif TC", "Cormorant Garamond", serif' }}
+                        >
+                          {painting.year}
+                        </p>
+                      )}
+                    </div>
+                  </Link>
+                </div>
+              );
+            })}
           </div>
         ) : (
           <div className="text-center py-20 text-muted-foreground">
