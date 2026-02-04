@@ -6,12 +6,12 @@ import { Link } from "react-router-dom";
 import { getThumbnailUrl } from "@/utils/imageOptimization";
 
 const CATEGORIES = [
+  { id: "Featured", label: "Featured Work 精選作品", short_tw: "精選作品" },
   { id: "American Horizons", label: "American Horizons 美洲遠征", short_tw: "美洲遠征" },
   { id: "Echoes of Formosa", label: "Echoes of Formosa 福爾摩沙之歌", short_tw: "福爾摩沙之歌" },
   { id: "Global Chronicles", label: "Global Chronicles 環球旅誌", short_tw: "環球旅誌" },
   { id: "Fragments of Life", label: "Fragments of Life 生命瞬間", short_tw: "生命瞬間" },
   { id: "Master Studies", label: "Master Studies 致敬經典", short_tw: "致敬經典" },
-  { id: "Featured", label: "Featured Work 精選作品", short_tw: "精選作品" },
 ];
 
 const Index = () => {
@@ -39,22 +39,22 @@ const Index = () => {
     <MainLayout>
       <div className="max-w-7xl mx-auto px-4 animate-fade-in space-y-12">
 
-        {/* Category Filter */}
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
+        {/* Category Filter - single row with smaller text */}
+        <div className="flex flex-wrap justify-center gap-2 md:gap-3 mb-12">
           <button
             onClick={() => setSelectedCategory(null)}
-            className={`px-4 py-2 text-sm uppercase tracking-widest transition-colors ${selectedCategory === null
+            className={`px-3 py-1.5 text-xs md:text-sm uppercase tracking-wider transition-colors ${selectedCategory === null
               ? "bg-foreground text-background"
               : "bg-transparent text-muted-foreground hover:text-foreground border border-transparent hover:border-foreground"
               }`}
           >
-            All
+            {lang === 'tw' ? '全部作品' : 'All'}
           </button>
           {CATEGORIES.map((cat) => (
             <button
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
-              className={`px-4 py-2 text-sm uppercase tracking-widest transition-colors ${selectedCategory === cat.id
+              className={`px-3 py-1.5 text-xs md:text-sm uppercase tracking-wider transition-colors ${selectedCategory === cat.id
                 ? "bg-foreground text-background"
                 : "bg-transparent text-muted-foreground hover:text-foreground border border-transparent hover:border-foreground"
                 }`}
