@@ -10,6 +10,7 @@ export interface Painting {
   medium: string | null;
   medium_tw: string | null;
   dimensions: string | null;
+  category: string | null;
   year: number | null;
   image_url: string;
   created_at: string;

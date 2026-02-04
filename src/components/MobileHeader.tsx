@@ -58,7 +58,7 @@ const MobileHeader = () => {
                   FC Lo
                 </h2>
                 <p className="text-muted-foreground text-sm tracking-wide">
-                  Oil Painter
+                  {lang === 'tw' ? '油畫家羅鳳貞' : 'Oil Painter'}
                 </p>
               </div>
 

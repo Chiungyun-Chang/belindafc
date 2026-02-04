@@ -23,6 +23,7 @@ export interface PaintingFormData {
     dimensions: string;
     year: number | null;
     image_url: string;
+    category: string;
 }
 
 const PaintingForm = ({
@@ -41,6 +42,7 @@ const PaintingForm = ({
         dimensions: "",
         year: null,
         image_url: "",
+        category: "",
     });
 
     useEffect(() => {
@@ -55,6 +57,7 @@ const PaintingForm = ({
                 dimensions: painting.dimensions || "",
                 year: painting.year,
                 image_url: painting.image_url,
+                category: painting.category || "",
             });
         }
     }, [painting]);
@@ -179,18 +182,38 @@ const PaintingForm = ({
                     </p>
                 </div>
 
-                <div className="space-y-2">
-                    <Label htmlFor="year">Year</Label>
-                    <Input
-                        id="year"
-                        name="year"
-                        type="number"
-                        value={formData.year || ""}
-                        onChange={handleChange}
-                        placeholder="e.g., 2024"
-                        min={1900}
-                        max={2100}
-                    />
+                <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                        <Label htmlFor="category">Category</Label>
+                        <select
+                            id="category"
+                            name="category"
+                            value={formData.category}
+                            onChange={(e) => setFormData(prev => ({ ...prev, category: e.target.value }))}
+                            className="w-full h-10 px-3 py-2 border rounded-md bg-background text-foreground"
+                        >
+                            <option value="">Select Category</option>
+                            <option value="American Horizons">American Horizons (美洲遠征)</option>
+                            <option value="Echoes of Formosa">Echoes of Formosa (福爾摩沙之歌)</option>
+                            <option value="Global Chronicles">Global Chronicles (環球旅誌)</option>
+                            <option value="Fragments of Life">Fragments of Life (生命瞬間)</option>
+                            <option value="Master Studies">Master Studies (致敬經典)</option>
+                        </select>
+                    </div>
+
+                    <div className="space-y-2">
+                        <Label htmlFor="year">Year</Label>
+                        <Input
+                            id="year"
+                            name="year"
+                            type="number"
+                            value={formData.year || ""}
+                            onChange={handleChange}
+                            placeholder="e.g., 2024"
+                            min={1900}
+                            max={2100}
+                        />
+                    </div>
                 </div>
             </div>
 

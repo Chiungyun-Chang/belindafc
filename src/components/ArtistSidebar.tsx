@@ -33,7 +33,7 @@ const ArtistSidebar = () => {
           </h1>
         </LocalizedLink>
         <p className="text-muted-foreground text-sm tracking-wide">
-          Oil Painter
+          {lang === 'tw' ? '油畫家羅鳳貞' : 'Oil Painter'}
         </p>
       </div>
 

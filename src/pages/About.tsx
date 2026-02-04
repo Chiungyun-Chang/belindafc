@@ -52,7 +52,12 @@ resulting in paintings that feel both timeless and intimately personal.`;
   return (
     <MainLayout>
       <div className="max-w-3xl animate-fade-in">
-        <h1 className="artwork-title text-5xl mb-8">{t('about.title')}</h1>
+        <h1
+          className="artwork-title text-5xl mb-8"
+          style={lang === 'tw' ? { fontFamily: '"Songti TC", "Noto Serif TC", serif' } : undefined}
+        >
+          {t('about.title')}
+        </h1>
 
         <div className="space-y-8">
           {profileImage && (
@@ -73,7 +78,12 @@ resulting in paintings that feel both timeless and intimately personal.`;
 
           {artistStatement && (
             <div className="mt-12 pt-8 border-t border-border">
-              <h2 className="artwork-title text-3xl mb-6">{t('about.artistStatement')}</h2>
+              <h2
+                className="artwork-title text-3xl mb-6"
+                style={lang === 'tw' ? { fontFamily: '"Songti TC", "Noto Serif TC", serif' } : undefined}
+              >
+                {t('about.artistStatement')}
+              </h2>
               <div className="space-y-4 text-lg leading-relaxed text-muted-foreground italic">
                 {artistStatement.split('\n\n').map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
