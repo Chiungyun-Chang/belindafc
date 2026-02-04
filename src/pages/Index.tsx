@@ -30,8 +30,8 @@ const Index = () => {
   // Initialize colCount based on window width to avoid "1 col" flash
   const [colCount, setColCount] = useState(() => {
     if (typeof window !== 'undefined') {
-      if (window.innerWidth >= 1024) return 3; // lg: 3 cols
-      if (window.innerWidth >= 768) return 2;  // md: 2 cols
+      if (window.innerWidth >= 1024) return 4; // lg: 4 cols
+      if (window.innerWidth >= 768) return 3;  // md: 3 cols
     }
     return 1;
   });
@@ -63,8 +63,8 @@ const Index = () => {
         const containerWidth = entry.contentRect.width;
 
         let cols = 1;
-        if (containerWidth >= 1024) cols = 3;     // lg
-        else if (containerWidth >= 768) cols = 2; // md
+        if (containerWidth >= 1024) cols = 4;     // lg: 4 cols
+        else if (containerWidth >= 768) cols = 3; // md: 3 cols
 
         setColCount(cols);
 
@@ -76,13 +76,12 @@ const Index = () => {
 
           let colSpan = 1;
           // Logic primarily for calculating row spans to match CSS grid spans
-          // 3-Col Asymmetric Grid:
+          // 4-Col Grid:
           // Featured: 2 cols
           // Others: 1 col
-          if (cols >= 3) {
+          if (cols >= 4) {
             colSpan = painting.is_featured ? 2 : 1;
-          } else if (cols >= 2) {
-            // Tablet: 2 Cols. Featured takes 2 (full width) for emphasis
+          } else if (cols >= 3) {
             colSpan = painting.is_featured ? 2 : 1;
           }
           // Mobile is always 1
@@ -180,10 +179,10 @@ const Index = () => {
               ))}
             </div>
           ) : (
-            /* 3-Column Asymmetric Grid using Tailwind Classes */
+            /* 4-Column Asymmetric Grid using Tailwind Classes */
             <div
               ref={gridRef}
-              className="grid gap-4 grid-flow-dense grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+              className="grid gap-4 grid-flow-dense grid-cols-1 md:grid-cols-3 lg:grid-cols-4"
               style={{
                 gridAutoRows: `${ROW_HEIGHT}px`
               }}
@@ -193,7 +192,7 @@ const Index = () => {
 
                 // Responsive Classes mappings:
                 // Desktop (lg): Feat=2, Norm=1
-                // Tablet (md): Feat=2 (Full), Norm=1
+                // Tablet (md): Feat=2, Norm=1
                 // Mobile: 1
 
                 // Construct class string
