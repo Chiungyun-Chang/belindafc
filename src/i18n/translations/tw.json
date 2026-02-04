@@ -26,7 +26,8 @@
         "artistStatement": "創作理念"
     },
     "work": {
-        "backToWork": "返回作品"
+        "backToWork": "返回作品",
+        "contactMessage": "歡迎來信分享藝術靈感或詢問特定作品。我們期待收到您的消息。"
     },
     "common": {
         "loading": "載入中...",
