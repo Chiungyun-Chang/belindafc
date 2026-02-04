@@ -35,8 +35,8 @@ const Index = () => {
   // Initialize colCount based on window width
   const [colCount, setColCount] = useState(() => {
     if (typeof window !== 'undefined') {
-      if (window.innerWidth >= 1024) return 12; // lg: 12 cols
-      if (window.innerWidth >= 768) return 6;   // md: 6 cols
+      if (window.innerWidth >= 1024) return 6; // lg: 6 cols
+      if (window.innerWidth >= 768) return 3;  // md: 3 cols
     }
     return 1;
   });
