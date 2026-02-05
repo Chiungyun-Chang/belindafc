@@ -93,32 +93,32 @@ const ExhibitionDetail = () => {
           {t('exhibitions.backToExhibitions')}
         </LocalizedLink>
 
-        {/* Poster Image */}
-        <div className="gallery-card mb-12">
-          <img
-            src={exhibition.poster_url}
-            alt={getTitle() || ''}
-            className="w-full h-auto max-h-[80vh] object-contain mx-auto"
-          />
-        </div>
+        {/* Two-Column Layout: Poster Left, Info Right */}
+        <div className="grid md:grid-cols-2 gap-8 mb-16">
+          {/* Left Column - Poster */}
+          <div className="gallery-card">
+            <img
+              src={exhibition.poster_url}
+              alt={getTitle() || ''}
+              className="w-full h-auto"
+            />
+          </div>
 
-        {/* Exhibition Details */}
-        <div className="grid md:grid-cols-2 gap-12 mb-16">
-          <div>
+          {/* Right Column - Exhibition Info */}
+          <div className="flex flex-col justify-center space-y-6">
             <h1
-              className="artwork-title text-4xl md:text-5xl mb-6 leading-tight text-[#36454F]"
+              className="artwork-title text-3xl md:text-4xl leading-tight text-[#36454F]"
               style={lang === 'tw' ? { fontFamily: '"Songti TC", "Noto Serif TC", serif' } : undefined}
             >
               {getTitle()}
             </h1>
+
             {getDescription() && (
-              <p className="text-muted-foreground leading-relaxed text-lg whitespace-pre-line">
+              <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
                 {getDescription()}
               </p>
             )}
-          </div>
 
-          <div className="space-y-6">
             <div className="p-6 bg-muted/30 rounded-lg space-y-4">
               {(exhibition.artworks_count || sortedPhotos.length > 0) && (
                 <div className="flex items-center gap-3">
@@ -134,7 +134,7 @@ const ExhibitionDetail = () => {
                 <div className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 mt-1 text-muted-foreground flex-shrink-0" />
                   <div>
-                    <p className="font-medium text-foreground text-lg">{getVenue()}</p>
+                    <p className="font-medium text-foreground">{getVenue()}</p>
                     {getLocation() && <p className="text-muted-foreground">{getLocation()}</p>}
                   </div>
                 </div>
