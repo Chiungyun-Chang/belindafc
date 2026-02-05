@@ -69,7 +69,12 @@ const WorkDetail = () => {
         {/* Artwork Details */}
         <div className="grid md:grid-cols-2 gap-8">
           <div>
-            <h1 className="artwork-title text-5xl mb-6">{getTitle()}</h1>
+            <h1
+              className="artwork-title text-5xl mb-6"
+              style={lang === 'tw' ? { fontFamily: '"Songti TC", "Noto Serif TC", serif' } : undefined}
+            >
+              {getTitle()}
+            </h1>
             {getDescription() && (
               <p className="text-muted-foreground leading-relaxed text-lg">
                 {getDescription()}
