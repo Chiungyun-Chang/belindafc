@@ -95,41 +95,18 @@ const ExhibitionDetail = () => {
 
         {/* Two-Column Layout: Poster Left, Info Right */}
         <div className="grid md:grid-cols-2 gap-8 mb-16">
-          {/* Left Column - Poster */}
-          <div className="gallery-card">
-            <img
-              src={exhibition.poster_url}
-              alt={getTitle() || ''}
-              className="w-full h-auto"
-            />
-          </div>
+          {/* Left Column - Poster + Venue/Date */}
+          <div className="space-y-4">
+            <div className="gallery-card">
+              <img
+                src={exhibition.poster_url}
+                alt={getTitle() || ''}
+                className="w-full h-auto"
+              />
+            </div>
 
-          {/* Right Column - Exhibition Info */}
-          <div className="flex flex-col justify-center space-y-6">
-            <h1
-              className="artwork-title text-3xl md:text-4xl leading-tight text-[#36454F]"
-              style={lang === 'tw' ? { fontFamily: '"Songti TC", "Noto Serif TC", serif' } : undefined}
-            >
-              {getTitle()}
-            </h1>
-
-            {getDescription() && (
-              <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
-                {getDescription()}
-              </p>
-            )}
-
-            <div className="p-6 bg-muted/30 rounded-lg space-y-4">
-              {(exhibition.artworks_count || sortedPhotos.length > 0) && (
-                <div className="flex items-center gap-3">
-                  <Palette className="w-5 h-5 text-muted-foreground flex-shrink-0" />
-                  <p className="text-muted-foreground">
-                    {lang === 'tw'
-                      ? `精選展出畫作 ${exhibition.artworks_count || sortedPhotos.length} 幅`
-                      : `Featured Works: ${exhibition.artworks_count || sortedPhotos.length}`}
-                  </p>
-                </div>
-              )}
+            {/* Venue and Date below poster */}
+            <div className="space-y-3 pt-2">
               {getVenue() && (
                 <div className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 mt-1 text-muted-foreground flex-shrink-0" />
@@ -147,6 +124,33 @@ const ExhibitionDetail = () => {
                 </div>
               )}
             </div>
+          </div>
+
+          {/* Right Column - Title, Description, Artworks Count */}
+          <div className="flex flex-col justify-center space-y-6">
+            <h1
+              className="artwork-title text-3xl md:text-4xl leading-tight text-[#36454F]"
+              style={lang === 'tw' ? { fontFamily: '"Songti TC", "Noto Serif TC", serif' } : undefined}
+            >
+              {getTitle()}
+            </h1>
+
+            {getDescription() && (
+              <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
+                {getDescription()}
+              </p>
+            )}
+
+            {(exhibition.artworks_count || sortedPhotos.length > 0) && (
+              <div className="flex items-center gap-3">
+                <Palette className="w-5 h-5 text-muted-foreground flex-shrink-0" />
+                <p className="text-muted-foreground">
+                  {lang === 'tw'
+                    ? `精選展出畫作 ${exhibition.artworks_count || sortedPhotos.length} 幅`
+                    : `Featured Works: ${exhibition.artworks_count || sortedPhotos.length}`}
+                </p>
+              </div>
+            )}
 
             {exhibition.external_link && (
               <Button asChild className="w-full md:w-auto rounded-full px-8 py-6 text-base">
