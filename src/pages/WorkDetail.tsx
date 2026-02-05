@@ -91,10 +91,13 @@ const WorkDetail = () => {
         </div>
 
         {/* Contact Message */}
-        <div className="mt-16 pt-8 border-t border-border">
-          <p className="text-muted-foreground text-center text-lg leading-relaxed max-w-2xl mx-auto">
+        <div className="mt-16 pt-8 border-t border-border text-center">
+          <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl mx-auto font-serif mb-6">
             {t('work.contactMessage')}
           </p>
+          <Button className="rounded-full px-8 py-6 text-base">
+            Inquire about this work
+          </Button>
         </div>
       </div>
     </MainLayout>
