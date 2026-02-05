@@ -105,8 +105,19 @@ const ExhibitionDetail = () => {
               />
             </div>
 
-            {/* Venue and Date below poster */}
+            {/* Artworks Count, Venue and Date below poster */}
             <div className="space-y-3 pt-2">
+              {(exhibition.artworks_count || sortedPhotos.length > 0) && (
+                <div className="flex items-center gap-3">
+                  <Palette className="w-5 h-5 text-muted-foreground flex-shrink-0" />
+                  <p className="text-muted-foreground">
+                    {lang === 'tw'
+                      ? `精選展出畫作 ${exhibition.artworks_count || sortedPhotos.length} 幅`
+                      : `Featured Works: ${exhibition.artworks_count || sortedPhotos.length}`}
+                  </p>
+                </div>
+              )}
+
               {getVenue() && (
                 <div className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 mt-1 text-muted-foreground flex-shrink-0" />
@@ -139,17 +150,6 @@ const ExhibitionDetail = () => {
               <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
                 {getDescription()}
               </p>
-            )}
-
-            {(exhibition.artworks_count || sortedPhotos.length > 0) && (
-              <div className="flex items-center gap-3">
-                <Palette className="w-5 h-5 text-muted-foreground flex-shrink-0" />
-                <p className="text-muted-foreground">
-                  {lang === 'tw'
-                    ? `精選展出畫作 ${exhibition.artworks_count || sortedPhotos.length} 幅`
-                    : `Featured Works: ${exhibition.artworks_count || sortedPhotos.length}`}
-                </p>
-              </div>
             )}
 
             {exhibition.external_link && (
