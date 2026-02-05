@@ -87,17 +87,18 @@ const WorkDetail = () => {
             {painting.year && (
               <p className="text-muted-foreground">{painting.year}</p>
             )}
+
+            <Button className="mt-6 rounded-full px-8 py-6 text-base">
+              Inquire about this work
+            </Button>
           </div>
         </div>
 
         {/* Contact Message */}
         <div className="mt-16 pt-8 border-t border-border text-center">
-          <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl mx-auto font-serif mb-6">
+          <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl mx-auto font-serif">
             {t('work.contactMessage')}
           </p>
-          <Button className="rounded-full px-8 py-6 text-base">
-            Inquire about this work
-          </Button>
         </div>
       </div>
     </MainLayout>
