@@ -9,7 +9,7 @@ import { useLanguage } from "@/i18n/LanguageContext";
 
 const Contact = () => {
   const { toast } = useToast();
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -57,7 +57,12 @@ const Contact = () => {
   return (
     <MainLayout>
       <div className="max-w-xl animate-fade-in">
-        <h1 className="artwork-title text-5xl mb-8">{t("contact.title")}</h1>
+        <h1 
+          className="artwork-title text-5xl mb-8"
+          style={lang === 'tw' ? { fontFamily: '"Songti TC", "Noto Serif TC", serif' } : undefined}
+        >
+          {t("contact.title")}
+        </h1>
         
         <p className="text-muted-foreground mb-8 text-lg">
           {t("contact.subtitle")}
