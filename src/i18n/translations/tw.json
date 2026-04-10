@@ -3,6 +3,7 @@
         "work": "作品",
         "exhibitions": "展覽",
         "about": "作者介紹",
+        "contact": "聯絡我們",
         "admin": "管理"
     },
     "home": {
@@ -27,7 +28,8 @@
     },
     "work": {
         "backToWork": "返回作品",
-        "contactMessage": "歡迎來信分享藝術靈感或詢問特定作品。我們期待收到您的消息。"
+        "contactMessage": "歡迎來信分享藝術靈感或詢問特定作品。我們期待收到您的消息。",
+        "inquire": "詢問此作品"
     },
     "common": {
         "loading": "載入中...",
@@ -35,5 +37,19 @@
     },
     "footer": {
         "copyright": "© {year} 羅鳳貞 版權所有"
+    },
+    "contact": {
+        "title": "聯絡我們",
+        "subtitle": "歡迎來信，無論您是對某件作品感興趣、或是只想打聲招呼，我們都非常期待您的消息。",
+        "name": "姓名",
+        "namePlaceholder": "您的姓名",
+        "email": "信箱",
+        "emailPlaceholder": "您的電子信箱",
+        "question": "問題",
+        "questionPlaceholder": "您的問題...",
+        "submit": "發送訊息",
+        "submitting": "發送中...",
+        "successTitle": "訊息已發送",
+        "successDescription": "感謝您的來信，我們會盡快回覆您。"
     }
 }

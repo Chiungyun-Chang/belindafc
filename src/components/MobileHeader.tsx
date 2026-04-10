@@ -19,6 +19,7 @@ const MobileHeader = () => {
     { labelKey: "nav.work", path: "/" },
     { labelKey: "nav.exhibitions", path: "/exhibitions" },
     { labelKey: "nav.about", path: "/about" },
+    { labelKey: "nav.contact", path: "/contact" },
   ];
 
   const handleNavClick = () => {

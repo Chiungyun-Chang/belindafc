@@ -93,9 +93,11 @@ const WorkDetail = () => {
               <p className="text-muted-foreground">{painting.year}</p>
             )}
 
-            <Button className="mt-6 rounded-full px-8 py-6 text-base">
-              Inquire about this work
-            </Button>
+            <LocalizedLink to="/contact">
+              <Button className="mt-6 rounded-full px-8 py-6 text-base">
+                {t('work.inquire')}
+              </Button>
+            </LocalizedLink>
           </div>
         </div>
 

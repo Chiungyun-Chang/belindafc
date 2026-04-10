@@ -5,70 +5,97 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const Contact = () => {
   const { toast } = useToast();
+  const { t } = useLanguage();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    const formData = new FormData(e.currentTarget);
+    const formProps = Object.fromEntries(formData);
     
-    toast({
-      title: "Message sent",
-      description: "Thank you for your inquiry. I'll get back to you soon.",
-    });
-    
-    setIsSubmitting(false);
-    (e.target as HTMLFormElement).reset();
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/mountainwatercome@gmail.com", {
+        method: "POST",
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          Name: formProps.name,
+          Email: formProps.email,
+          Question: formProps.message,
+          _subject: "New Question from Belinda FC Portfolio"
+        })
+      });
+      
+      if (response.ok) {
+        toast({
+          title: t("contact.successTitle"),
+          description: t("contact.successDescription"),
+        });
+        (e.target as HTMLFormElement).reset();
+      } else {
+        throw new Error("Failed to send message");
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to send message. Please try again later.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <MainLayout>
       <div className="max-w-xl animate-fade-in">
-        <h1 className="artwork-title text-5xl mb-8">Say Hello</h1>
+        <h1 className="artwork-title text-5xl mb-8">{t("contact.title")}</h1>
         
         <p className="text-muted-foreground mb-8 text-lg">
-          I'd love to hear from you. Whether you're interested in a piece, 
-          have a commission inquiry, or just want to say hello.
+          {t("contact.subtitle")}
         </p>
         
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-2">
-            <Label htmlFor="name" className="text-base">Name</Label>
+            <Label htmlFor="name" className="text-base">{t("contact.name")}</Label>
             <Input
               id="name"
               name="name"
               required
               className="rounded-lg border-border bg-background py-6"
-              placeholder="Your name"
+              placeholder={t("contact.namePlaceholder")}
             />
           </div>
           
           <div className="space-y-2">
-            <Label htmlFor="email" className="text-base">Email</Label>
+            <Label htmlFor="email" className="text-base">{t("contact.email")}</Label>
             <Input
               id="email"
               name="email"
               type="email"
               required
               className="rounded-lg border-border bg-background py-6"
-              placeholder="your@email.com"
+              placeholder={t("contact.emailPlaceholder")}
             />
           </div>
           
           <div className="space-y-2">
-            <Label htmlFor="message" className="text-base">Message</Label>
+            <Label htmlFor="message" className="text-base">{t("contact.question")}</Label>
             <Textarea
               id="message"
               name="message"
               required
               rows={5}
               className="rounded-lg border-border bg-background resize-none"
-              placeholder="Your message..."
+              placeholder={t("contact.questionPlaceholder")}
             />
           </div>
           
@@ -77,7 +104,7 @@ const Contact = () => {
             disabled={isSubmitting}
             className="rounded-full px-8 py-6 text-base"
           >
-            {isSubmitting ? "Sending..." : "Send Message"}
+            {isSubmitting ? t("contact.submitting") : t("contact.submit")}
           </Button>
         </form>
       </div>

@@ -3,6 +3,7 @@
         "work": "Work",
         "exhibitions": "Exhibitions",
         "about": "About",
+        "contact": "Contact",
         "admin": "Admin"
     },
     "home": {
@@ -27,7 +28,8 @@
     },
     "work": {
         "backToWork": "Back to work",
-        "contactMessage": "Feel free to write to us for artistic inspiration or to inquire about specific pieces. We look forward to hearing from you."
+        "contactMessage": "Feel free to write to us for artistic inspiration or to inquire about specific pieces. We look forward to hearing from you.",
+        "inquire": "Inquire about this work"
     },
     "common": {
         "loading": "Loading...",
@@ -35,5 +37,19 @@
     },
     "footer": {
         "copyright": "© {year} Belinda FC Lo. All rights reserved."
+    },
+    "contact": {
+        "title": "Say Hello",
+        "subtitle": "I'd love to hear from you. Whether you're interested in a piece, have a commission inquiry, or just want to say hello.",
+        "name": "Name",
+        "namePlaceholder": "Your name",
+        "email": "Email",
+        "emailPlaceholder": "your@email.com",
+        "question": "Question",
+        "questionPlaceholder": "Your question...",
+        "submit": "Send Message",
+        "submitting": "Sending...",
+        "successTitle": "Message sent",
+        "successDescription": "Thank you for your inquiry. I'll get back to you soon."
     }
 }

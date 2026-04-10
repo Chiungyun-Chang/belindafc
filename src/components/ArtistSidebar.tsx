@@ -10,6 +10,7 @@ const ArtistSidebar = () => {
     { labelKey: "nav.work", path: "/" },
     { labelKey: "nav.exhibitions", path: "/exhibitions" },
     { labelKey: "nav.about", path: "/about" },
+    { labelKey: "nav.contact", path: "/contact" },
   ];
 
   // Check if current path matches the nav item
