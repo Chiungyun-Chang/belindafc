@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Plus, Pencil, Trash2, Image as ImageIcon, Languages, LogOut } from "lucide-react";
+import { Plus, Pencil, Trash2, Image as ImageIcon, LogOut } from "lucide-react";
 import MainLayout from "@/components/MainLayout";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -29,8 +29,6 @@ import PaintingForm, { PaintingFormData } from "@/components/admin/PaintingForm"
 import ExhibitionForm, { ExhibitionFormData } from "@/components/admin/ExhibitionForm";
 import AboutForm, { AboutFormData } from "@/components/admin/AboutForm";
 import AdminLogin from "@/components/admin/AdminLogin";
-import TranslationEditor, { type TranslationTarget } from "@/components/admin/TranslationEditor";
-import { tursoEnabled } from "@/lib/gallery";
 import { useAbout } from "@/hooks/useAbout";
 import type { User } from "@supabase/supabase-js";
 
@@ -65,7 +63,6 @@ const Admin = () => {
     const [selectedPainting, setSelectedPainting] = useState<Painting | null>(null);
     const [selectedExhibition, setSelectedExhibition] = useState<Exhibition | null>(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [translationTarget, setTranslationTarget] = useState<TranslationTarget | null>(null);
 
     // Delete confirmation states
     const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
@@ -238,11 +235,10 @@ const Admin = () => {
                 </div>
 
                 <Tabs defaultValue="paintings" className="w-full">
-                    <TabsList className="mb-6 h-auto flex-wrap">
+                    <TabsList className="mb-6">
                         <TabsTrigger value="paintings">Paintings</TabsTrigger>
                         <TabsTrigger value="exhibitions">Exhibitions</TabsTrigger>
                         <TabsTrigger value="about">About</TabsTrigger>
-                        {tursoEnabled && <TabsTrigger value="interface">網站介面</TabsTrigger>}
                     </TabsList>
 
                     {/* Paintings Tab */}
@@ -288,12 +284,6 @@ const Admin = () => {
                                             <p className="text-xs text-muted-foreground mt-1">
                                                 {[painting.category, painting.year].filter(Boolean).join(" • ")}
                                             </p>
-                                            {tursoEnabled && (
-                                                <Button type="button" variant="outline" size="sm" className="mt-3"
-                                                    onClick={() => setTranslationTarget({ resource: "paintings", id: String(painting.id), title: painting.title_tw || painting.title })}>
-                                                    <Languages aria-hidden="true" /> 編輯譯文
-                                                </Button>
-                                            )}
                                         </div>
 
                                         <div className="absolute top-2 right-2 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity bg-black/50 p-1 rounded">
@@ -364,12 +354,6 @@ const Admin = () => {
                                                 {exhibition.venue || "No venue"}
                                                 {exhibition.start_date && ` • ${exhibition.start_date}`}
                                             </p>
-                                            {tursoEnabled && (
-                                                <Button type="button" variant="outline" size="sm" className="mt-2"
-                                                    onClick={() => setTranslationTarget({ resource: "exhibitions", id: String(exhibition.id), title: exhibition.title_tw || exhibition.title })}>
-                                                    <Languages aria-hidden="true" /> 編輯譯文
-                                                </Button>
-                                            )}
                                         </div>
                                         <div className="flex gap-2">
                                             <Button
@@ -400,12 +384,6 @@ const Admin = () => {
                         <div className="mb-6">
                             <h2 className="text-2xl font-semibold">Edit About Page</h2>
                             <p className="text-muted-foreground mt-2">Update your biography and artist statement</p>
-                            {tursoEnabled && about && (
-                                <Button type="button" variant="outline" size="sm" className="mt-3"
-                                    onClick={() => setTranslationTarget({ resource: "about", id: String(about.id), title: "藝術家簡介與創作理念" })}>
-                                    <Languages aria-hidden="true" /> 編輯譯文
-                                </Button>
-                            )}
                         </div>
 
                         {aboutLoading ? (
@@ -418,21 +396,7 @@ const Admin = () => {
                             />
                         )}
                     </TabsContent>
-                    {tursoEnabled && (
-                        <TabsContent value="interface" className="space-y-4">
-                            <h2 className="text-2xl font-semibold">網站介面文字</h2>
-                            <p className="text-muted-foreground">編輯選單、作品分類、聯絡表單與其他頁面文字。</p>
-                            <Button type="button" variant="outline"
-                                onClick={() => setTranslationTarget({ resource: "interface", id: "1", title: "網站介面文字" })}>
-                                <Languages aria-hidden="true" /> 編輯譯文
-                            </Button>
-                        </TabsContent>
-                    )}
                 </Tabs>
-
-                {translationTarget && (
-                    <TranslationEditor target={translationTarget} onClose={() => setTranslationTarget(null)} />
-                )}
 
                 {/* Painting Dialog */}
                 <Dialog open={paintingDialogOpen} onOpenChange={setPaintingDialogOpen}>

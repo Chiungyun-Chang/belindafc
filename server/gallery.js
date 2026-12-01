@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { assertInput, dataObject, jsonObject, RequestError } from "./request.js";
-import { publicRecord, readInterface, readTranslation, saveTranslation, selectRecords, translationLanguages } from "./translations.js";
+import { publicRecord, readInterface, selectRecords, translationLanguages } from "./translations.js";
 
 const writable = {
   paintings: ["title", "title_tw", "description", "description_tw", "medium", "medium_tw", "dimensions", "year", "image_url", "category", "is_featured"],
@@ -130,36 +130,22 @@ export function galleryHandler(getDatabase, verifySession) {
       const isInterface = resource === "interface";
       assertInput(typeof resource === "string" && (isInterface || Object.hasOwn(writable, resource)), "Unknown gallery resource");
       assertInput(id === undefined || (typeof id === "string" && id.length > 0), "Invalid id");
-      assertInput(edit === undefined || edit === "translation", "Unknown edit operation");
+      if (edit !== undefined) throw new RequestError(404, "Unknown gallery operation");
       assertInput(lang === undefined || lang === "en" || lang === "tw" || translationLanguages.includes(lang), "Unknown language");
       if (isInterface) {
         assertInput(lang !== undefined && (id === undefined || id === "1"), "Invalid interface language or id");
-        if (!edit && req.method !== "GET") {
-          res.setHeader("Allow", "GET");
-          throw new RequestError(405, "Method not allowed");
-        }
       }
-      if (edit === "translation") {
-        assertInput(Boolean(id) && translationLanguages.includes(lang), "Translation editing requires a record and translation language");
-      } else if (req.method === "GET") {
+      if (req.method === "GET") {
         if (isInterface) return res.status(200).json(await readInterface(getDatabase(), lang));
         return res.status(200).json(await readResource(getDatabase(), resource, id, lang));
-      } else {
-        assertInput(lang === undefined, "Use the translation edit operation to change translated text");
       }
-      const methods = edit ? ["GET", "PUT"] : resource === "about" ? ["POST", "PUT"] : ["POST", "PUT", "DELETE"];
+      const methods = lang !== undefined ? [] : resource === "about" ? ["POST", "PUT"] : ["POST", "PUT", "DELETE"];
       if (!methods.includes(req.method)) {
-        res.setHeader("Allow", (edit ? methods : ["GET", ...methods]).join(", "));
+        res.setHeader("Allow", ["GET", ...methods].join(", "));
         throw new RequestError(405, "Method not allowed");
       }
       const match = /^Bearer (\S+)$/i.exec(req.headers.authorization || "");
       if (!match || !(await verifySession(match[1]))) throw new RequestError(401, "Sign in to make changes");
-      if (edit) {
-        const result = req.method === "GET"
-          ? await readTranslation(getDatabase(), resource, lang, id)
-          : await saveTranslation(getDatabase(), resource, lang, id, req.body);
-        return res.status(200).json(result);
-      }
       assertInput(req.method === "POST" ? id === undefined : Boolean(id), "Invalid id for operation");
       const result = await writeResource(getDatabase(), req.method, resource, id, req.body);
       return res.status(req.method === "POST" ? 201 : 200).json(result);

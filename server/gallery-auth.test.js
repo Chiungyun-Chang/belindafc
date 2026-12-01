@@ -38,7 +38,6 @@ test("gallery edits require an editor grant in the verified Supabase user record
     { ...account, role: "anon", app_metadata: editor },
   ]) {
     assert.deepEqual(await request("PUT", { resource: "paintings" }), denied);
-    assert.deepEqual(await request("GET", { resource: "paintings", id: "1", lang: "es", edit: "translation" }), denied);
   }
 
   user = { ...account, app_metadata: editor };

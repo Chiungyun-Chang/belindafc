@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { createClient } from "@libsql/client";
 import { galleryHandler } from "./gallery.js";
 
-test("gallery returns one language and edits translations independently of the original", async t => {
+test("published gallery translations are read-only and fall back when source texts change", async t => {
   const db = createClient({ url: "file::memory:" });
   t.after(() => db.close());
   await db.executeMultiple(`
@@ -27,34 +27,40 @@ test("gallery returns one language and edits translations independently of the o
     await handle({ method, query, body, headers: signedIn ? { authorization: "Bearer test" } : {} }, response);
     return response;
   }
-  const edit = { resource: "paintings", lang: "es", id: "1", edit: "translation" };
-  const publicEs = { resource: "paintings", lang: "es", id: "1" };
-  const editor = async (query = edit) => {
-    const response = await request(query, "GET", undefined, true);
-    assert.equal(response.code, 200);
-    return response.value;
-  };
-  const save = (query, draft, changes) => request(query, "PUT", { version: draft.version, source: draft.source, changes }, true);
+  const painting = { resource: "paintings", lang: "es", id: "1" };
+  const show = { resource: "exhibitions", lang: "ja", id: "seaside" };
+  const bio = { resource: "about", lang: "ar", id: "artist" };
+  const fixtures = [
+    [painting, { title: "Cielo", description: "Una nube" }, { title: ["Sky","天空"], description: ["A cloud","一朵雲"] }],
+    [show, { country: "台湾" }, { country: ["Taiwan",""] }],
+    [bio, { bio: "السيرة" }, { bio: ["Biography","簡介"] }],
+  ];
+  for (const [record, content, source] of fixtures) {
+    await db.execute({ sql: `INSERT INTO ${record.resource}_translations(record_id, lang, content, source) VALUES (?, ?, ?, ?)`,
+      args: [record.id, record.lang, JSON.stringify(content), JSON.stringify(source)] });
+    const oldRoute = { ...record, edit: "translation" };
+    const field = Object.keys(content)[0];
+    const draft = { changes: { [field]: "Changed" }, source: { [field]: source[field] }, version: 1 };
+    for (const signedIn of [false, true]) {
+      assert.equal((await request(oldRoute, "GET", undefined, signedIn)).code, 404);
+      assert.equal((await request(oldRoute, "PUT", draft, signedIn)).code, 404);
+    }
+    for (const method of ["POST","PUT","DELETE"]) {
+      assert.equal((await request(record, method, draft, true)).code, 405);
+    }
+    const stored = await db.execute({ sql: `SELECT content, source, version FROM ${record.resource}_translations WHERE record_id = ? AND lang = ?`,
+      args: [record.id, record.lang] });
+    assert.deepEqual(JSON.parse(stored.rows[0].content), content);
+    assert.deepEqual(JSON.parse(stored.rows[0].source), source);
+    assert.equal(stored.rows[0].version, 1);
+  }
 
-  assert.equal((await request(edit)).code, 401);
-  assert.equal((await request(edit, "PUT", {})).code, 401);
-  assert.equal((await request({ ...edit, id: "2" }, "GET", undefined, true)).code, 404);
-  assert.equal((await request({ ...edit, edit: "other" })).code, 400);
-  assert.equal((await request({ ...publicEs, lang: ["es","en"] })).code, 400);
-  assert.equal((await request({ ...edit, lang: "tw" }, "GET", undefined, true)).code, 400);
+  assert.equal((await request({ ...painting, lang: ["es","en"] })).code, 400);
   const original = (await request({ resource: "paintings", id: "1" })).value;
   assert.equal(original.title_tw, "天空");
-  assert.equal((await request({ ...publicEs, lang: "tw" })).value.title, "天空");
-  const base = await editor();
-  assert.deepEqual(base, { values: { title: "", description: "", medium: "" },
-    source: { title: ["Sky","天空"], description: ["A cloud","一朵雲"], medium: ["Oil","油畫"] }, version: 0, stale: [] });
-  const written = await save(edit, base, { title: "Cielo", description: "Una nube" });
-  assert.equal(written.code, 200);
-  assert.equal(written.value.version, 1);
-  assert.equal((await save(edit, base, { title: "Outdated" })).code, 409);
-  assert.equal((await save(edit, written.value, { unexpected: "Bad" })).code, 400);
+  assert.equal((await request({ ...painting, lang: "tw" })).value.title, "天空");
   const listing = (await request({ resource: "paintings", lang: "es" })).value;
-  assert.deepEqual(listing, [(await request(publicEs)).value]);
+  assert.deepEqual(listing, [(await request(painting)).value]);
   assert.equal(listing[0].title, "Cielo");
   assert.equal(listing[0].description, "Una nube");
   assert.equal(listing[0].medium, "Oil");
@@ -62,39 +68,17 @@ test("gallery returns one language and edits translations independently of the o
   assert.doesNotMatch(JSON.stringify(listing), /_content|_source|_version|_tw|天空|Sky/);
   assert.deepEqual((await request({ resource: "paintings", id: "1" })).value, original);
   for (const lang of ["ja", "hi", "ar", "fr", "de", "it", "pt"]) {
-    assert.equal((await request({ ...publicEs, lang })).value.title, "Sky");
+    assert.equal((await request({ ...painting, lang })).value.title, "Sky");
   }
-  const japaneseEditor = { ...edit, lang: "ja" };
-  assert.equal((await save(japaneseEditor, await editor(japaneseEditor), { title: "空" })).code, 200);
-  assert.equal((await request({ ...publicEs, lang: "ja" })).value.title, "空");
-  assert.deepEqual(await editor(), written.value);
+
   await db.execute("UPDATE paintings SET title='Blue sky' WHERE id=1");
-  assert.equal((await request(publicEs)).value.title, "Blue sky");
-  assert.equal((await request(publicEs)).value.description, "Una nube");
-  assert.equal((await save(edit, written.value, { title: "Stale" })).code, 409);
-  const stale = await editor();
-  assert.deepEqual(stale.stale, ["title"]);
-  assert.equal(stale.values.title, "Cielo");
-  const refreshed = await save(edit, stale, { title: "Cielo azul", description: "" });
-  assert.equal(refreshed.code, 200);
-  assert.deepEqual(refreshed.value.stale, []);
-  assert.equal((await request(publicEs)).value.title, "Cielo azul");
-  assert.equal((await request(publicEs)).value.description, "A cloud");
-
-  await db.execute("CREATE TRIGGER simulate_failure BEFORE UPDATE ON paintings_translations BEGIN SELECT RAISE(ABORT, 'write failure'); END");
-  assert.equal((await save(edit, refreshed.value, { title: "Failed" })).code, 503);
-  assert.deepEqual(await editor(), refreshed.value);
-
-  const show = { resource: "exhibitions", id: "seaside", lang: "ja" };
-  const showEditor = { ...show, edit: "translation" };
-  assert.equal((await save(showEditor, await editor(showEditor), { country: "台湾" })).code, 200);
+  assert.equal((await request(painting)).value.title, "Blue sky");
+  assert.equal((await request(painting)).value.description, "Una nube");
   assert.equal((await request(show)).value.country, "台湾");
   assert.equal((await request({ ...show, lang: "tw" })).value.country, "台灣");
   assert.equal((await request(show)).value.exhibition_photos[0].id, 7);
-  const bio = { resource: "about", id: "artist", lang: "ar", edit: "translation" };
-  assert.equal((await save(bio, await editor(bio), { bio: "السيرة" })).code, 200);
-  assert.equal((await request({ resource: "about", lang: "ar" })).value.bio, "السيرة");
-  assert.equal((await request({ resource: "about", lang: "ar", id: "missing" })).value, null);
+  assert.equal((await request(bio)).value.bio, "السيرة");
+  assert.equal((await request({ ...bio, id: "missing" })).value, null);
   assert.equal((await request({ resource: "paintings", id: "1" }, "DELETE", undefined, true)).code, 200);
   assert.equal((await db.execute("SELECT count(*) AS n FROM paintings_translations")).rows[0].n, 0);
 });

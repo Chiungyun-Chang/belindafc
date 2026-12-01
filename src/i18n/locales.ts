@@ -12,10 +12,6 @@ export const locales = {
 } as const;
 
 export type Language = keyof typeof locales;
-export type TranslationLanguage = Exclude<Language, "en" | "tw">;
-export const translationLanguages = (Object.keys(locales) as Language[]).filter(
-  (lang): lang is TranslationLanguage => lang !== "en" && lang !== "tw",
-);
 
 export function isLanguage(value: string | undefined): value is Language {
   return value != null && Object.prototype.hasOwnProperty.call(locales, value);
