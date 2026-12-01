@@ -1,6 +1,7 @@
 import MainLayout from "@/components/MainLayout";
 import { useExhibitions, Exhibition } from "@/hooks/useExhibitions";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { localizedText } from "@/i18n/catalog";
 import { Link } from "react-router-dom";
 import { getThumbnailUrl } from "@/utils/imageOptimization";
 import { useMemo } from "react";
@@ -8,16 +9,16 @@ import { parseLocalDate } from "@/utils/dateUtils";
 
 interface ExhibitionCardProps {
   exhibition: Exhibition;
-  lang: string;
-  t: (key: string) => string;
 }
 
-const ExhibitionCard = ({ exhibition, lang, t }: ExhibitionCardProps) => {
-  const title = lang === 'tw' && exhibition.title_tw ? exhibition.title_tw : exhibition.title;
+const ExhibitionCard = ({ exhibition }: ExhibitionCardProps) => {
+  const { lang, t } = useLanguage();
+  const title = localizedText(lang, 'exhibitions', exhibition, 'title');
   const startDate = parseLocalDate(exhibition.start_date);
   const year = startDate ? startDate.getFullYear() : '';
-  const country = exhibition.country || 'Taiwan';
-  const countryDisplay = t(`exhibitions.country.${country}`) || country;
+  const countryDisplay = exhibition.country === 'USA' || exhibition.country === 'Taiwan'
+    ? t(`exhibitions.country.${exhibition.country}`)
+    : localizedText(lang, 'exhibitions', exhibition, 'country');
 
   return (
     <Link
@@ -33,13 +34,11 @@ const ExhibitionCard = ({ exhibition, lang, t }: ExhibitionCardProps) => {
           {title}
         </h3>
         <p className="text-sm text-muted-foreground mt-1">
-          {year} · {countryDisplay}
+          {[year, countryDisplay].filter(Boolean).join(' · ')}
         </p>
         {(exhibition.artworks_count || (exhibition.exhibition_photos?.length || 0) > 0) && (
           <p className="text-xs text-muted-foreground mt-0.5">
-            {lang === 'tw'
-              ? `精選展出畫作 ${exhibition.artworks_count || exhibition.exhibition_photos?.length || 0} 幅`
-              : `Featured Works: ${exhibition.artworks_count || exhibition.exhibition_photos?.length || 0}`}
+            {t('exhibitions.featuredCount', { count: exhibition.artworks_count || exhibition.exhibition_photos?.length || 0 })}
           </p>
         )}
       </div>
@@ -148,8 +147,6 @@ const Exhibitions = () => {
                 <ExhibitionCard
                   key={ex.id}
                   exhibition={ex}
-                  lang={lang}
-                  t={t}
                 />
               ))}
             </div>
@@ -170,8 +167,6 @@ const Exhibitions = () => {
                 <ExhibitionCard
                   key={ex.id}
                   exhibition={ex}
-                  lang={lang}
-                  t={t}
                 />
               ))}
             </div>
@@ -181,7 +176,7 @@ const Exhibitions = () => {
         {/* No exhibitions message */}
         {currentUpcoming.length === 0 && past.length === 0 && (
           <div className="flex items-center justify-center h-64 text-muted-foreground">
-            <p className="text-lg">No exhibitions to display yet.</p>
+            <p className="text-lg">{t('exhibitions.empty')}</p>
           </div>
         )}
       </div>

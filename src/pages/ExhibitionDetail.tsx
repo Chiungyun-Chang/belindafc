@@ -1,14 +1,14 @@
-import { useRef, useMemo } from "react";
 import { useParams } from "react-router-dom";
 import { ArrowLeft, MapPin, Calendar, Palette } from "lucide-react";
 import MainLayout from "@/components/MainLayout";
 import { useExhibition } from "@/hooks/useExhibitions";
 import { Button } from "@/components/ui/button";
-import { format } from "date-fns";
 import { getAspectRatioStyle } from "@/utils/dimensions";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { localizedText } from "@/i18n/catalog";
+import { locales } from "@/i18n/locales";
 import LocalizedLink from "@/components/LocalizedLink";
-import { getOptimizedImageUrl, getThumbnailUrl } from "@/utils/imageOptimization";
+import { getThumbnailUrl } from "@/utils/imageOptimization";
 
 import { parseLocalDate, formatROCDate } from "@/utils/dateUtils";
 
@@ -25,7 +25,7 @@ const ExhibitionDetail = () => {
     if (lang === 'tw') {
       return formatROCDate(date);
     }
-    return format(date, "MMMM d, yyyy");
+    return new Intl.DateTimeFormat(locales[lang].tag, { dateStyle: 'long' }).format(date);
   };
 
   const formatDateRange = () => {
@@ -47,12 +47,6 @@ const ExhibitionDetail = () => {
     return start;
   };
 
-  // Get bilingual content
-  const getTitle = () => lang === 'tw' ? (exhibition?.title_tw || exhibition?.title) : exhibition?.title;
-  const getDescription = () => lang === 'tw' ? (exhibition?.description_tw || exhibition?.description) : exhibition?.description;
-  const getVenue = () => lang === 'tw' ? (exhibition?.venue_tw || exhibition?.venue) : exhibition?.venue;
-  const getLocation = () => lang === 'tw' ? (exhibition?.location_tw || exhibition?.location) : exhibition?.location;
-
   if (isLoading) {
     return (
       <MainLayout>
@@ -73,7 +67,7 @@ const ExhibitionDetail = () => {
             to="/exhibitions"
             className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
             {t('exhibitions.backToExhibitions')}
           </LocalizedLink>
           <p className="text-lg text-muted-foreground">{t('exhibitions.notFound')}</p>
@@ -82,6 +76,12 @@ const ExhibitionDetail = () => {
     );
   }
 
+  const title = localizedText(lang, 'exhibitions', exhibition, 'title');
+  const description = localizedText(lang, 'exhibitions', exhibition, 'description');
+  const venue = localizedText(lang, 'exhibitions', exhibition, 'venue');
+  const location = localizedText(lang, 'exhibitions', exhibition, 'location');
+  const dateRange = formatDateRange();
+
   return (
     <MainLayout>
       <div className="max-w-5xl animate-fade-in">
@@ -89,7 +89,7 @@ const ExhibitionDetail = () => {
           to="/exhibitions"
           className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
           {t('exhibitions.backToExhibitions')}
         </LocalizedLink>
 
@@ -100,7 +100,7 @@ const ExhibitionDetail = () => {
             <div className="gallery-card">
               <img
                 src={exhibition.poster_url}
-                alt={getTitle() || ''}
+                alt={title}
                 className="w-full h-auto"
               />
             </div>
@@ -111,27 +111,25 @@ const ExhibitionDetail = () => {
                 <div className="flex items-center gap-3">
                   <Palette className="w-5 h-5 text-muted-foreground flex-shrink-0" />
                   <p className="text-muted-foreground">
-                    {lang === 'tw'
-                      ? `精選展出畫作 ${exhibition.artworks_count || sortedPhotos.length} 幅`
-                      : `Featured Works: ${exhibition.artworks_count || sortedPhotos.length}`}
+                    {t('exhibitions.featuredCount', { count: exhibition.artworks_count || sortedPhotos.length })}
                   </p>
                 </div>
               )}
 
-              {getVenue() && (
+              {(venue || location) && (
                 <div className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 mt-1 text-muted-foreground flex-shrink-0" />
                   <div>
-                    <p className="font-medium text-foreground">{getVenue()}</p>
-                    {getLocation() && <p className="text-muted-foreground">{getLocation()}</p>}
+                    {venue && <p className="font-medium text-foreground">{venue}</p>}
+                    {location && <p className="text-muted-foreground">{location}</p>}
                   </div>
                 </div>
               )}
 
-              {formatDateRange() && (
+              {dateRange && (
                 <div className="flex items-center gap-3">
                   <Calendar className="w-5 h-5 text-muted-foreground flex-shrink-0" />
-                  <p className="text-muted-foreground">{formatDateRange()}</p>
+                  <p className="text-muted-foreground">{dateRange}</p>
                 </div>
               )}
             </div>
@@ -143,12 +141,12 @@ const ExhibitionDetail = () => {
               className="artwork-title text-3xl md:text-4xl leading-tight text-[#36454F]"
               style={lang === 'tw' ? { fontFamily: '"Songti TC", "Noto Serif TC", serif' } : undefined}
             >
-              {getTitle()}
+              {title}
             </h1>
 
-            {getDescription() && (
+            {description && (
               <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
-                {getDescription()}
+                {description}
               </p>
             )}
 
@@ -167,7 +165,7 @@ const ExhibitionDetail = () => {
           <div className="border-t pt-16">
             <h2 className="artwork-title text-3xl mb-8">{t('exhibitions.installationView')}</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {sortedPhotos.map((photo) => (
+              {sortedPhotos.map((photo, index) => (
                 <div key={photo.id} className="gallery-card group">
                   <div
                     className="relative w-full bg-muted overflow-hidden rounded-gallery"
@@ -175,7 +173,7 @@ const ExhibitionDetail = () => {
                   >
                     <img
                       src={getThumbnailUrl(photo.image_url)}
-                      alt="Exhibition view"
+                      alt={t('exhibitions.photoAlt', { title, number: index + 1 })}
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       loading="lazy"
                     />

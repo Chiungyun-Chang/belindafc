@@ -4,6 +4,7 @@ import MainLayout from "@/components/MainLayout";
 import { usePainting } from "@/hooks/usePaintings";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { localizedText } from "@/i18n/catalog";
 import LocalizedLink from "@/components/LocalizedLink";
 import { getFullSizeUrl } from "@/utils/imageOptimization";
 
@@ -11,11 +12,6 @@ const WorkDetail = () => {
   const { id } = useParams<{ id: string }>();
   const { data: painting, isLoading } = usePainting(id || "");
   const { t, lang } = useLanguage();
-
-  // Get bilingual content
-  const getTitle = () => lang === 'tw' ? (painting?.title_tw || painting?.title) : painting?.title;
-  const getDescription = () => lang === 'tw' ? (painting?.description_tw || painting?.description) : painting?.description;
-  const getMedium = () => lang === 'tw' ? (painting?.medium_tw || painting?.medium) : painting?.medium;
 
   if (isLoading) {
     return (
@@ -37,14 +33,18 @@ const WorkDetail = () => {
             to="/"
             className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
             {t('work.backToWork')}
           </LocalizedLink>
-          <p className="text-lg text-muted-foreground">Painting not found.</p>
+          <p className="text-lg text-muted-foreground">{t('work.notFound')}</p>
         </div>
       </MainLayout>
     );
   }
+
+  const title = localizedText(lang, 'paintings', painting, 'title');
+  const description = localizedText(lang, 'paintings', painting, 'description');
+  const medium = localizedText(lang, 'paintings', painting, 'medium');
 
   return (
     <MainLayout>
@@ -53,7 +53,7 @@ const WorkDetail = () => {
           to="/"
           className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
           {t('work.backToWork')}
         </LocalizedLink>
 
@@ -61,7 +61,7 @@ const WorkDetail = () => {
         <div className="mb-8">
           <img
             src={getFullSizeUrl(painting.image_url)}
-            alt={getTitle() || ''}
+            alt={title}
             className="w-full h-auto"
           />
         </div>
@@ -73,18 +73,18 @@ const WorkDetail = () => {
               className="artwork-title text-5xl mb-6"
               style={lang === 'tw' ? { fontFamily: '"Songti TC", "Noto Serif TC", serif' } : undefined}
             >
-              {getTitle()}
+              {title}
             </h1>
-            {getDescription() && (
+            {description && (
               <p className="text-muted-foreground leading-relaxed text-lg">
-                {getDescription()}
+                {description}
               </p>
             )}
           </div>
 
           <div className="space-y-4">
-            {getMedium() && (
-              <p className="text-muted-foreground">{getMedium()}</p>
+            {medium && (
+              <p className="text-muted-foreground">{medium}</p>
             )}
             {painting.dimensions && (
               <p className="text-muted-foreground">{painting.dimensions}</p>

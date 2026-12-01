@@ -12,7 +12,7 @@ const MainLayout = ({ children }: MainLayoutProps) => {
       <ArtistSidebar />
       <MobileHeader />
       {/* Main content: full width on mobile with top padding for header, offset on desktop */}
-      <main className="min-h-screen p-4 pt-20 md:pt-8 md:ml-80 md:p-8 overflow-y-auto">
+      <main className="min-h-screen p-4 pt-20 md:pt-8 md:ms-80 md:p-8 overflow-y-auto">
         {children}
       </main>
     </div>

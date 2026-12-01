@@ -1,10 +1,12 @@
 import { useLocation } from "react-router-dom";
 import { useLanguage } from "@/i18n/LanguageContext";
 import LocalizedLink from "./LocalizedLink";
+import LanguageSelect from "./LanguageSelect";
+import { pagePath } from "@/i18n/locales";
 
 const ArtistSidebar = () => {
   const location = useLocation();
-  const { lang, t, switchLanguage } = useLanguage();
+  const { t } = useLanguage();
 
   const navItems = [
     { labelKey: "nav.work", path: "/" },
@@ -15,7 +17,7 @@ const ArtistSidebar = () => {
 
   // Check if current path matches the nav item
   const isActive = (path: string) => {
-    const currentPath = location.pathname.replace(/^\/(en|tw)/, '');
+    const currentPath = pagePath(location.pathname);
     if (path === '/') {
       return currentPath === '' || currentPath === '/';
     }
@@ -23,7 +25,7 @@ const ArtistSidebar = () => {
   };
 
   return (
-    <aside className="hidden md:flex fixed left-0 top-0 h-screen w-80 bg-background p-8 flex-col justify-between z-10">
+    <aside className="hidden md:flex fixed start-0 top-0 h-screen overflow-y-auto gap-6 w-80 bg-background p-8 flex-col justify-between z-10">
       {/* Artist Name & Title */}
       <div>
         <LocalizedLink to="/">
@@ -34,7 +36,7 @@ const ArtistSidebar = () => {
           </h1>
         </LocalizedLink>
         <p className="text-muted-foreground text-sm tracking-wide">
-          {lang === 'tw' ? '油畫家羅鳳貞' : 'Oil Painter'}
+          {t("nav.artistRole")}
         </p>
       </div>
 
@@ -44,37 +46,19 @@ const ArtistSidebar = () => {
           <LocalizedLink
             key={item.path}
             to={item.path}
+            aria-current={isActive(item.path) ? "page" : undefined}
             className={`nav-button inline-block w-fit ${isActive(item.path) ? "active" : ""}`}
           >
             {t(item.labelKey)}
           </LocalizedLink>
         ))}
 
-        {/* Language Switcher */}
-        <div className="flex gap-2 mt-4">
-          <button
-            onClick={() => switchLanguage('en')}
-            className={`px-3 py-1 text-sm rounded transition-colors ${lang === 'en'
-              ? 'bg-primary text-primary-foreground'
-              : 'bg-secondary hover:bg-muted'
-              }`}
-          >
-            EN
-          </button>
-          <button
-            onClick={() => switchLanguage('tw')}
-            className={`px-3 py-1 text-sm rounded transition-colors ${lang === 'tw'
-              ? 'bg-primary text-primary-foreground'
-              : 'bg-secondary hover:bg-muted'
-              }`}
-          >
-            中
-          </button>
-        </div>
+        <LanguageSelect />
 
         {/* Social Icons */}
         <div className="flex gap-3 mt-4">
           <a
+            aria-label="LinkedIn"
             href="https://linkedin.com"
             target="_blank"
             rel="noopener noreferrer"
@@ -85,6 +69,7 @@ const ArtistSidebar = () => {
             </svg>
           </a>
           <a
+            aria-label="Instagram"
             href="https://instagram.com"
             target="_blank"
             rel="noopener noreferrer"

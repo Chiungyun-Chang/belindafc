@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useParams } from "react-router-dom";
 import { LanguageProvider } from "@/i18n/LanguageContext";
+import { isLanguage } from "@/i18n/locales";
 import Index from "./pages/Index";
 import WorkDetail from "./pages/WorkDetail";
 import Exhibitions from "./pages/Exhibitions";
@@ -19,8 +20,7 @@ const queryClient = new QueryClient();
 const LanguageGuard = () => {
   const { lang } = useParams<{ lang: string }>();
 
-  // Only allow 'en' and 'tw' as valid languages
-  if (lang !== 'en' && lang !== 'tw') {
+  if (!isLanguage(lang)) {
     return <Navigate to="/en" replace />;
   }
 
@@ -56,7 +56,7 @@ const App = () => (
           <Route path="/:lang/*" element={<LanguageGuard />} />
 
           {/* Catch-all */}
-          <Route path="*" element={<NotFound />} />
+          <Route path="*" element={<LanguageProvider><NotFound /></LanguageProvider>} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>

@@ -3,17 +3,20 @@ import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
+  SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { useLocation } from "react-router-dom";
 import { useState } from "react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import LocalizedLink from "./LocalizedLink";
+import LanguageSelect from "./LanguageSelect";
+import { pagePath } from "@/i18n/locales";
 
 const MobileHeader = () => {
   const [open, setOpen] = useState(false);
   const location = useLocation();
-  const { lang, t, switchLanguage } = useLanguage();
+  const { lang, t } = useLanguage();
 
   const navItems = [
     { labelKey: "nav.work", path: "/" },
@@ -28,7 +31,7 @@ const MobileHeader = () => {
 
   // Check if current path matches the nav item
   const isActive = (path: string) => {
-    const currentPath = location.pathname.replace(/^\/(en|tw)/, '');
+    const currentPath = pagePath(location.pathname);
     if (path === '/') {
       return currentPath === '' || currentPath === '/';
     }
@@ -46,20 +49,20 @@ const MobileHeader = () => {
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon" className="h-10 w-10">
               <Menu className="h-6 w-6" />
-              <span className="sr-only">Toggle menu</span>
+              <span className="sr-only">{t("nav.openMenu")}</span>
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="w-72 bg-background p-6">
+          <SheetContent side={lang === "ar" ? "left" : "right"} closeLabel={t("nav.closeMenu")} aria-describedby={undefined} className="w-72 overflow-y-auto bg-background p-6">
             <div className="flex flex-col h-full">
               {/* Artist Name */}
               <div className="mb-8">
-                <h2 className="artist-name text-4xl leading-tight mb-2">
+                <SheetTitle className="artist-name text-4xl leading-tight mb-2">
                   Belinda
                   <br />
                   FC Lo
-                </h2>
+                </SheetTitle>
                 <p className="text-muted-foreground text-sm tracking-wide">
-                  {lang === 'tw' ? '油畫家羅鳳貞' : 'Oil Painter'}
+                  {t("nav.artistRole")}
                 </p>
               </div>
 
@@ -69,6 +72,7 @@ const MobileHeader = () => {
                   <LocalizedLink
                     key={item.path}
                     to={item.path}
+                    aria-current={isActive(item.path) ? "page" : undefined}
                     onClick={handleNavClick}
                     className={`nav-button inline-block w-fit ${isActive(item.path) ? "active" : ""}`}
                   >
@@ -76,31 +80,12 @@ const MobileHeader = () => {
                   </LocalizedLink>
                 ))}
 
-                {/* Language Switcher */}
-                <div className="flex gap-2 mt-4">
-                  <button
-                    onClick={() => { switchLanguage('en'); handleNavClick(); }}
-                    className={`px-3 py-1 text-sm rounded transition-colors ${lang === 'en'
-                      ? 'bg-primary text-primary-foreground'
-                      : 'bg-secondary hover:bg-muted'
-                      }`}
-                  >
-                    EN
-                  </button>
-                  <button
-                    onClick={() => { switchLanguage('tw'); handleNavClick(); }}
-                    className={`px-3 py-1 text-sm rounded transition-colors ${lang === 'tw'
-                      ? 'bg-primary text-primary-foreground'
-                      : 'bg-secondary hover:bg-muted'
-                      }`}
-                  >
-                    中
-                  </button>
-                </div>
+                <LanguageSelect onChange={handleNavClick} />
 
                 {/* Social Icons */}
                 <div className="flex gap-3 mt-4">
                   <a
+                    aria-label="LinkedIn"
                     href="https://linkedin.com"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -111,6 +96,7 @@ const MobileHeader = () => {
                     </svg>
                   </a>
                   <a
+                    aria-label="Instagram"
                     href="https://instagram.com"
                     target="_blank"
                     rel="noopener noreferrer"

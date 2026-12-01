@@ -7,6 +7,8 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/i18n/LanguageContext";
 
+const contactEmail = "chiungyun.berkeley@gmail.com";
+
 const Contact = () => {
   const { toast } = useToast();
   const { t, lang } = useLanguage();
@@ -16,37 +18,39 @@ const Contact = () => {
     e.preventDefault();
     setIsSubmitting(true);
     
-    const formData = new FormData(e.currentTarget);
-    const formProps = Object.fromEntries(formData);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const replyTo = String(formData.get("email") ?? "").trim();
     
     try {
-      const response = await fetch("https://formsubmit.co/ajax/mountainwatercome@gmail.com", {
+      const response = await fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
         method: "POST",
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
         body: JSON.stringify({
-          Name: formProps.name,
-          Email: formProps.email,
-          Question: formProps.message,
-          _subject: "New Question from Belinda FC Portfolio"
+          name: formData.get("name"),
+          email: replyTo,
+          message: formData.get("message"),
+          _replyto: replyTo,
+          _subject: "Belinda FC Lo Gallery — Visitor Inquiry"
         })
       });
       
-      if (response.ok) {
-        toast({
-          title: t("contact.successTitle"),
-          description: t("contact.successDescription"),
-        });
-        (e.target as HTMLFormElement).reset();
-      } else {
-        throw new Error("Failed to send message");
+      const result = await response.json();
+      if (!response.ok || (result?.success !== true && result?.success !== "true")) {
+        throw new Error("Message was not accepted");
       }
-    } catch (error) {
       toast({
-        title: "Error",
-        description: "Failed to send message. Please try again later.",
+        title: t("contact.successTitle"),
+        description: t("contact.successDescription"),
+      });
+      form.reset();
+    } catch {
+      toast({
+        title: t("common.error"),
+        description: t("contact.sendError"),
         variant: "destructive",
       });
     } finally {
@@ -64,8 +68,14 @@ const Contact = () => {
           {t("contact.title")}
         </h1>
         
-        <p className="text-muted-foreground mb-8 text-lg">
+        <p className="text-muted-foreground mb-4 text-lg">
           {t("contact.subtitle")}
+        </p>
+        <p className="mb-8">
+          {t("contact.directEmail")}{" "}
+          <a href={`mailto:${contactEmail}`} className="underline underline-offset-4">
+            <bdi>{contactEmail}</bdi>
+          </a>
         </p>
         
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -86,6 +96,7 @@ const Contact = () => {
               id="email"
               name="email"
               type="email"
+              dir="auto"
               required
               className="rounded-lg border-border bg-background py-6"
               placeholder={t("contact.emailPlaceholder")}

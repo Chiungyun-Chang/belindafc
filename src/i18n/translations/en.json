@@ -4,10 +4,24 @@
         "exhibitions": "Exhibitions",
         "about": "About",
         "contact": "Contact",
-        "admin": "Admin"
+        "admin": "Admin",
+        "artistRole": "Oil Painter",
+        "language": "Language",
+        "openMenu": "Open menu",
+        "closeMenu": "Close menu"
     },
     "home": {
-        "title": "Gallery"
+        "title": "Gallery",
+        "all": "All",
+        "categories": {
+            "featured": "Featured",
+            "americanHorizons": "American Horizons",
+            "formosa": "Echoes of Formosa",
+            "globalChronicles": "Global Chronicles",
+            "fragmentsOfLife": "Fragments of Life",
+            "masterStudies": "Master Studies"
+        },
+        "empty": "No paintings found in this category."
     },
     "exhibitions": {
         "title": "Exhibitions",
@@ -20,25 +34,35 @@
         "country": {
             "Taiwan": "Taiwan",
             "USA": "USA"
-        }
+        },
+        "featuredCount": "Featured works: {count}",
+        "empty": "No exhibitions to display yet.",
+        "photoAlt": "{title}, exhibition view {number}"
     },
     "about": {
         "title": "About",
-        "artistStatement": "Artist Statement"
+        "artistStatement": "Artist Statement",
+        "portrait": "Portrait of Belinda FC Lo",
+        "unavailable": "The artist’s biography is currently unavailable."
     },
     "work": {
         "backToWork": "Back to work",
         "contactMessage": "Feel free to write to us for artistic inspiration or to inquire about specific pieces. We look forward to hearing from you.",
-        "inquire": "Inquire about this work"
+        "inquire": "Inquire about this work",
+        "notFound": "Painting not found."
     },
     "common": {
         "loading": "Loading...",
-        "error": "Error"
+        "error": "Error",
+        "notFound": "Page not found",
+        "returnHome": "Return to the gallery",
+        "siteDescription": "The official website of Belinda FC Lo, showcasing 25 years of expressive oil paintings and fine art collections."
     },
     "footer": {
         "copyright": "© {year} Belinda FC Lo. All rights reserved."
     },
     "contact": {
+        "directEmail": "Write directly to",
         "title": "Say Hello",
         "subtitle": "I'd love to hear from you. Whether you're interested in a piece, have a commission inquiry, or just want to say hello.",
         "name": "Name",
@@ -50,6 +74,7 @@
         "submit": "Send Message",
         "submitting": "Sending...",
         "successTitle": "Message sent",
-        "successDescription": "Thank you for your inquiry. I'll get back to you soon."
+        "successDescription": "Thank you for your inquiry. I'll get back to you soon.",
+        "sendError": "Your message could not be sent. Please try again later."
     }
 }

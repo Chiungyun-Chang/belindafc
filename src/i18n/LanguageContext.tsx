@@ -1,71 +1,66 @@
-import React, { createContext, useContext, ReactNode } from 'react';
-import { useParams, useNavigate, useLocation } from 'react-router-dom';
-import en from './translations/en.json';
-import tw from './translations/tw.json';
+import { createContext, type ReactNode, useContext, useLayoutEffect } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { isLanguage, languagePath, locales, pagePath, type Language } from "./locales";
+import en from "./translations/en.json";
+import tw from "./translations/tw.json";
+import es from "./translations/es.json";
+import ja from "./translations/ja.json";
+import hi from "./translations/hi.json";
+import ar from "./translations/ar.json";
 
-export type Language = 'en' | 'tw';
+export type { Language } from "./locales";
 
-const translations: Record<Language, typeof en> = { en, tw };
+const dictionaries: Record<Language, typeof en> = { en, tw, es, ja, hi, ar };
 
 interface LanguageContextType {
-    lang: Language;
-    t: (key: string, params?: Record<string, string | number>) => string;
-    switchLanguage: (newLang: Language) => void;
+  lang: Language;
+  t: (key: string, params?: Record<string, string | number>) => string;
+  switchLanguage: (language: Language) => void;
 }
 
 const LanguageContext = createContext<LanguageContextType | null>(null);
 
-export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-    const { lang: langParam } = useParams<{ lang: string }>();
-    const navigate = useNavigate();
-    const location = useLocation();
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const params = useParams();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const lang = isLanguage(params.lang) ? params.lang : "en";
+  const dictionary = dictionaries[lang];
 
-    // Default to 'en' if no valid language in URL
-    const lang: Language = (langParam === 'tw' || langParam === 'en') ? langParam : 'en';
+  useLayoutEffect(() => {
+    document.documentElement.lang = locales[lang].tag;
+    document.documentElement.dir = locales[lang].dir;
+    document.title = `Belinda FC Lo | ${dictionary.nav.artistRole}`;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", dictionary.common.siteDescription);
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", document.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", dictionary.common.siteDescription);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", dictionary.common.siteDescription);
+  }, [lang, dictionary]);
 
-    const t = (key: string, params?: Record<string, string | number>): string => {
-        const keys = key.split('.');
-        let value: any = translations[lang];
-
-        for (const k of keys) {
-            value = value?.[k];
-        }
-
-        if (typeof value !== 'string') {
-            console.warn(`Translation not found for key: ${key}`);
-            return key;
-        }
-
-        // Replace parameters like {year} with actual values
-        if (params) {
-            return value.replace(/\{(\w+)\}/g, (_, paramKey) =>
-                String(params[paramKey] ?? `{${paramKey}}`)
-            );
-        }
-
-        return value;
-    };
-
-    const switchLanguage = (newLang: Language) => {
-        // Replace current language in path with new language
-        const currentPath = location.pathname;
-        const newPath = currentPath.replace(/^\/(en|tw)/, `/${newLang}`);
-        navigate(newPath);
-    };
-
-    return (
-        <LanguageContext.Provider value={{ lang, t, switchLanguage }}>
-            {children}
-        </LanguageContext.Provider>
-    );
-};
-
-export const useLanguage = (): LanguageContextType => {
-    const context = useContext(LanguageContext);
-    if (!context) {
-        throw new Error('useLanguage must be used within a LanguageProvider');
+  function t(key: string, params?: Record<string, string | number>) {
+    let value: unknown = dictionary;
+    for (const segment of key.split(".")) {
+      if (!value || typeof value !== "object") return key;
+      value = (value as Record<string, unknown>)[segment];
     }
-    return context;
-};
+    if (typeof value !== "string") return key;
+    return params ? value.replace(/\{(\w+)\}/g, (original, name) => String(params[name] ?? original)) : value;
+  }
+
+  function switchLanguage(next: Language) {
+    if (next === lang && isLanguage(params.lang)) return;
+    const path = isLanguage(params.lang) ? pagePath(location.pathname) : "/";
+    navigate({ pathname: languagePath(next, path), search: location.search, hash: location.hash });
+  }
+
+  return <LanguageContext.Provider value={{ lang, t, switchLanguage }}>{children}</LanguageContext.Provider>;
+}
+
+export function useLanguage() {
+  const context = useContext(LanguageContext);
+  if (!context) throw new Error("useLanguage must be used within a LanguageProvider");
+  return context;
+}
 
 export default LanguageContext;

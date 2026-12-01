@@ -1,0 +1,80 @@
+{
+    "nav": {
+        "work": "作品",
+        "exhibitions": "展覧会",
+        "about": "作家紹介",
+        "contact": "お問い合わせ",
+        "admin": "管理",
+        "artistRole": "油彩画家",
+        "language": "言語",
+        "openMenu": "メニューを開く",
+        "closeMenu": "メニューを閉じる"
+    },
+    "home": {
+        "title": "作品集",
+        "all": "すべての作品",
+        "categories": {
+            "featured": "代表作品",
+            "americanHorizons": "アメリカの地平線",
+            "formosa": "フォルモサのこだま",
+            "globalChronicles": "世界の旅日記",
+            "fragmentsOfLife": "暮らしの断片",
+            "masterStudies": "巨匠に学ぶ"
+        },
+        "empty": "このカテゴリーにはまだ作品がありません。"
+    },
+    "exhibitions": {
+        "title": "展覧会",
+        "backToExhibitions": "展覧会一覧へ戻る",
+        "notFound": "展覧会が見つかりません。",
+        "learnMore": "詳しく見る",
+        "installationView": "会場風景",
+        "currentUpcoming": "開催中・開催予定の展覧会",
+        "past": "これまでの展覧会",
+        "country": {
+            "Taiwan": "台湾",
+            "USA": "アメリカ合衆国"
+        },
+        "featuredCount": "出展作品 {count} 点",
+        "empty": "現在、掲載されている展覧会はありません。",
+        "photoAlt": "「{title}」の会場風景（{number}枚目）"
+    },
+    "about": {
+        "title": "作家紹介",
+        "artistStatement": "制作について",
+        "portrait": "羅鳳貞（Belinda FC Lo）の肖像",
+        "unavailable": "現在、作家の略歴を表示できません。"
+    },
+    "work": {
+        "backToWork": "作品一覧へ戻る",
+        "contactMessage": "作品についてのご質問や、芸術を通して感じたことなど、どうぞお気軽にお寄せください。ご連絡をお待ちしています。",
+        "inquire": "この作品について問い合わせる",
+        "notFound": "作品が見つかりません。"
+    },
+    "common": {
+        "loading": "読み込み中…",
+        "error": "エラー",
+        "notFound": "ページが見つかりません",
+        "returnHome": "作品集へ戻る",
+        "siteDescription": "油彩画家・羅鳳貞（Belinda FC Lo）の公式サイト。25年にわたって描き続けてきた表情豊かな油彩画や作品集をご覧いただけます。"
+    },
+    "footer": {
+        "copyright": "© {year} Belinda FC Lo. 無断転載を禁じます。"
+    },
+    "contact": {
+        "directEmail": "メールでのお問い合わせ先：",
+        "title": "お問い合わせ",
+        "subtitle": "作品についてのご質問や制作のご依頼、ご感想など、お気軽にお寄せください。",
+        "name": "お名前",
+        "namePlaceholder": "お名前をご入力ください",
+        "email": "メールアドレス",
+        "emailPlaceholder": "メールアドレスをご入力ください",
+        "question": "お問い合わせ内容",
+        "questionPlaceholder": "お問い合わせ内容をご入力ください",
+        "submit": "送信する",
+        "submitting": "送信中…",
+        "successTitle": "送信しました",
+        "successDescription": "ご連絡ありがとうございます。折り返しご返信いたします。",
+        "sendError": "メッセージを送信できませんでした。時間をおいてもう一度お試しください。"
+    }
+}

@@ -4,10 +4,24 @@
         "exhibitions": "展覽",
         "about": "作者介紹",
         "contact": "聯絡我們",
-        "admin": "管理"
+        "admin": "管理",
+        "artistRole": "油畫家羅鳳貞",
+        "language": "語言",
+        "openMenu": "開啟選單",
+        "closeMenu": "關閉選單"
     },
     "home": {
-        "title": "作品集"
+        "title": "作品集",
+        "all": "全部作品",
+        "categories": {
+            "featured": "精選作品",
+            "americanHorizons": "美洲遠征",
+            "formosa": "福爾摩沙之歌",
+            "globalChronicles": "環球旅誌",
+            "fragmentsOfLife": "生命瞬間",
+            "masterStudies": "致敬經典"
+        },
+        "empty": "這個分類目前沒有作品。"
     },
     "exhibitions": {
         "title": "展覽",
@@ -20,25 +34,35 @@
         "country": {
             "Taiwan": "台灣",
             "USA": "美國"
-        }
+        },
+        "featuredCount": "精選展出畫作 {count} 幅",
+        "empty": "目前沒有可顯示的展覽。",
+        "photoAlt": "《{title}》展場實景，第 {number} 張"
     },
     "about": {
         "title": "作者介紹",
-        "artistStatement": "創作理念"
+        "artistStatement": "創作理念",
+        "portrait": "油畫家羅鳳貞的肖像",
+        "unavailable": "目前無法顯示藝術家簡介。"
     },
     "work": {
         "backToWork": "返回作品",
         "contactMessage": "歡迎來信分享藝術靈感或詢問特定作品。我們期待收到您的消息。",
-        "inquire": "詢問此作品"
+        "inquire": "詢問此作品",
+        "notFound": "找不到這件作品。"
     },
     "common": {
         "loading": "載入中...",
-        "error": "錯誤"
+        "error": "錯誤",
+        "notFound": "找不到這個頁面",
+        "returnHome": "返回作品集",
+        "siteDescription": "油畫家羅鳳貞的官方網站，收錄她 25 年來的油畫創作與藝術作品集。"
     },
     "footer": {
         "copyright": "© {year} 羅鳳貞 版權所有"
     },
     "contact": {
+        "directEmail": "也可以直接來信：",
         "title": "聯絡我們",
         "subtitle": "歡迎來信，無論您是對某件作品感興趣、或是只想打聲招呼，我們都非常期待您的消息。",
         "name": "姓名",
@@ -50,6 +74,7 @@
         "submit": "發送訊息",
         "submitting": "發送中...",
         "successTitle": "訊息已發送",
-        "successDescription": "感謝您的來信，我們會盡快回覆您。"
+        "successDescription": "感謝您的來信，我們會盡快回覆您。",
+        "sendError": "訊息未能送出，請稍後再試。"
     }
 }

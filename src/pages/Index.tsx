@@ -2,21 +2,22 @@ import MainLayout from "@/components/MainLayout";
 import { usePaintings, Painting } from "@/hooks/usePaintings";
 import { useMemo, useState, useEffect } from "react";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { localizedText } from "@/i18n/catalog";
 import { Link } from "react-router-dom";
 import { getThumbnailUrl } from "@/utils/imageOptimization";
 
 const CATEGORIES = [
-  { id: "Featured", label: "Featured Work 精選作品", short_tw: "精選作品" },
-  { id: "American Horizons", label: "American Horizons 美洲遠征", short_tw: "美洲遠征" },
-  { id: "Echoes of Formosa", label: "Echoes of Formosa 福爾摩沙之歌", short_tw: "福爾摩沙之歌" },
-  { id: "Global Chronicles", label: "Global Chronicles 環球旅誌", short_tw: "環球旅誌" },
-  { id: "Fragments of Life", label: "Fragments of Life 生命瞬間", short_tw: "生命瞬間" },
-  { id: "Master Studies", label: "Master Studies 致敬經典", short_tw: "致敬經典" },
+  { id: "Featured", key: "home.categories.featured" },
+  { id: "American Horizons", key: "home.categories.americanHorizons" },
+  { id: "Echoes of Formosa", key: "home.categories.formosa" },
+  { id: "Global Chronicles", key: "home.categories.globalChronicles" },
+  { id: "Fragments of Life", key: "home.categories.fragmentsOfLife" },
+  { id: "Master Studies", key: "home.categories.masterStudies" },
 ];
 
 const Index = () => {
   const { data: paintings, isLoading } = usePaintings();
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [shuffledPaintings, setShuffledPaintings] = useState<Painting[]>([]);
 
@@ -60,7 +61,7 @@ const Index = () => {
               : "bg-transparent text-muted-foreground hover:text-foreground border border-transparent hover:border-foreground"
               }`}
           >
-            {lang === 'tw' ? '全部作品' : 'All'}
+            {t('home.all')}
           </button>
           {CATEGORIES.map((cat) => (
             <button
@@ -71,7 +72,7 @@ const Index = () => {
                 : "bg-transparent text-muted-foreground hover:text-foreground border border-transparent hover:border-foreground"
                 }`}
             >
-              {lang === 'tw' ? cat.short_tw : cat.id}
+              {t(cat.key)}
             </button>
           ))}
         </div>
@@ -92,18 +93,17 @@ const Index = () => {
                   <div className="w-full bg-gray-50">
                     <img
                       src={getThumbnailUrl(heroPainting.image_url)}
-                      alt={heroPainting.title}
+                      alt={localizedText(lang, 'paintings', heroPainting, 'title')}
                       className="w-full h-auto transition-transform duration-700 group-hover:scale-105"
                       loading="eager"
                     />
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center text-white p-4 text-center z-10">
-                      {lang === 'en' ? (
-                        <h3 className="text-lg tracking-widest uppercase font-light mb-1">{heroPainting.title}</h3>
-                      ) : (
-                        heroPainting.title_tw && (
-                          <h3 className="text-xl tracking-widest mb-1" style={{ fontFamily: '"Songti TC", "Noto Serif TC", serif' }}>{heroPainting.title_tw}</h3>
-                        )
-                      )}
+                      <h3
+                        className={lang === 'tw' ? "text-xl tracking-widest mb-1" : "text-lg tracking-widest uppercase font-light mb-1"}
+                        style={lang === 'tw' ? { fontFamily: '"Songti TC", "Noto Serif TC", serif' } : undefined}
+                      >
+                        {localizedText(lang, 'paintings', heroPainting, 'title')}
+                      </h3>
                       <p className="text-sm font-light tracking-wide opacity-80">{heroPainting.year}</p>
                     </div>
                   </div>
@@ -119,18 +119,17 @@ const Index = () => {
                     <div className="w-full bg-gray-50">
                       <img
                         src={getThumbnailUrl(painting.image_url)}
-                        alt={painting.title}
+                        alt={localizedText(lang, 'paintings', painting, 'title')}
                         className="w-full h-auto transition-transform duration-700 group-hover:scale-105"
                         loading="lazy"
                       />
                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center text-white p-4 text-center z-10">
-                        {lang === 'en' ? (
-                          <h3 className="text-sm tracking-widest uppercase font-light mb-1">{painting.title}</h3>
-                        ) : (
-                          painting.title_tw && (
-                            <h3 className="text-base tracking-widest mb-1" style={{ fontFamily: '"Songti TC", "Noto Serif TC", serif' }}>{painting.title_tw}</h3>
-                          )
-                        )}
+                        <h3
+                          className={lang === 'tw' ? "text-base tracking-widest mb-1" : "text-sm tracking-widest uppercase font-light mb-1"}
+                          style={lang === 'tw' ? { fontFamily: '"Songti TC", "Noto Serif TC", serif' } : undefined}
+                        >
+                          {localizedText(lang, 'paintings', painting, 'title')}
+                        </h3>
                         <p className="text-xs font-light tracking-wide opacity-80">{painting.year}</p>
                       </div>
                     </div>
@@ -141,7 +140,7 @@ const Index = () => {
           </>
         ) : (
           <div className="text-center py-20 text-muted-foreground">
-            No paintings found in this category.
+            {t('home.empty')}
           </div>
         )}
       </div>
