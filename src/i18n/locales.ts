@@ -25,3 +25,9 @@ export function pagePath(pathname: string) {
 export function languagePath(language: Language, path: string) {
   return path === "/" ? `/${language}` : `/${language}${path}`;
 }
+
+export function languageLocation(language: Language, location: Pick<Location, "pathname" | "search" | "hash">) {
+  const { pathname, search, hash } = location;
+  const path = isLanguage(pathname.split("/")[1]) ? pagePath(pathname) : "/";
+  return { pathname: languagePath(language, path), search, hash };
+}

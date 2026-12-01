@@ -10,7 +10,7 @@ import { useLocation } from "react-router-dom";
 import { useState } from "react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import LocalizedLink from "./LocalizedLink";
-import LanguageSelect from "./LanguageSelect";
+import MobileLanguageMenu, { MobileLanguageLinks } from "./MobileLanguageMenu";
 import { pagePath } from "@/i18n/locales";
 
 const MobileHeader = () => {
@@ -40,20 +40,21 @@ const MobileHeader = () => {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border md:hidden">
-      <div className="flex items-center justify-between px-4 py-3">
-        <LocalizedLink to="/" className="artist-name text-2xl">
+      <div className="flex items-center gap-1 px-3 py-2">
+        <LocalizedLink to="/" className="artist-name me-auto min-w-0 truncate text-2xl">
           Belinda FC Lo
         </LocalizedLink>
 
+        <MobileLanguageMenu />
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="h-10 w-10">
+            <Button variant="ghost" size="icon" className="h-11 w-11 shrink-0">
               <Menu className="h-6 w-6" />
               <span className="sr-only">{t("nav.openMenu")}</span>
             </Button>
           </SheetTrigger>
           <SheetContent side={lang === "ar" ? "left" : "right"} closeLabel={t("nav.closeMenu")} aria-describedby={undefined} className="w-72 overflow-y-auto bg-background p-6">
-            <div className="flex flex-col h-full">
+            <div className="flex min-h-full flex-col">
               {/* Artist Name */}
               <div className="mb-8">
                 <SheetTitle className="artist-name text-4xl leading-tight mb-2">
@@ -80,7 +81,10 @@ const MobileHeader = () => {
                   </LocalizedLink>
                 ))}
 
-                <LanguageSelect onChange={handleNavClick} />
+                <div role="group" aria-label={t("nav.language")} className="mt-3">
+                  <p className="mb-1 text-sm font-medium">{t("nav.language")}</p>
+                  <MobileLanguageLinks onChoose={handleNavClick} />
+                </div>
 
                 {/* Social Icons */}
                 <div className="flex gap-3 mt-4">

@@ -2,7 +2,7 @@ import { createContext, type ReactNode, useContext, useLayoutEffect } from "reac
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { readInterface, tursoEnabled } from "@/lib/gallery";
-import { isLanguage, languagePath, locales, pagePath, type Language } from "./locales";
+import { isLanguage, languageLocation, locales, type Language } from "./locales";
 
 export type { Language } from "./locales";
 
@@ -54,8 +54,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   function switchLanguage(next: Language) {
     if (next === lang && isLanguage(params.lang)) return;
-    const path = isLanguage(params.lang) ? pagePath(location.pathname) : "/";
-    navigate({ pathname: languagePath(next, path), search: location.search, hash: location.hash });
+    navigate(languageLocation(next, location));
   }
 
   return <LanguageContext.Provider value={{ lang, t, switchLanguage }}>{children}</LanguageContext.Provider>;
