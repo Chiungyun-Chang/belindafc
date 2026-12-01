@@ -1,0 +1,80 @@
+{
+  "nav": {
+    "work": "Œuvres",
+    "exhibitions": "Expositions",
+    "about": "L’artiste",
+    "contact": "Contact",
+    "admin": "Administration",
+    "artistRole": "Artiste peintre à l’huile",
+    "language": "Langue",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu"
+  },
+  "home": {
+    "title": "Galerie",
+    "all": "Toutes les œuvres",
+    "categories": {
+      "featured": "À découvrir",
+      "americanHorizons": "Horizons américains",
+      "formosa": "Échos de Formose",
+      "globalChronicles": "Carnets du monde",
+      "fragmentsOfLife": "Fragments de vie",
+      "masterStudies": "D’après les maîtres"
+    },
+    "empty": "Aucune œuvre dans cette catégorie."
+  },
+  "exhibitions": {
+    "title": "Expositions",
+    "backToExhibitions": "Retour aux expositions",
+    "notFound": "Exposition introuvable.",
+    "learnMore": "En savoir plus",
+    "installationView": "Vues de l’exposition",
+    "currentUpcoming": "Expositions en cours et à venir",
+    "past": "Expositions passées",
+    "country": {
+      "Taiwan": "Taïwan",
+      "USA": "États-Unis"
+    },
+    "featuredCount": "Nombre d’œuvres exposées : {count}",
+    "empty": "Aucune exposition à présenter pour le moment.",
+    "photoAlt": "{title}, vue de l’exposition n° {number}"
+  },
+  "about": {
+    "title": "L’artiste",
+    "artistStatement": "Démarche artistique",
+    "portrait": "Portrait de Belinda FC Lo",
+    "unavailable": "La biographie de l’artiste est momentanément indisponible."
+  },
+  "work": {
+    "backToWork": "Retour aux œuvres",
+    "contactMessage": "Vous souhaitez partager une inspiration ou en savoir plus sur une œuvre ? Votre message sera le bienvenu.",
+    "inquire": "Se renseigner sur cette œuvre",
+    "notFound": "Œuvre introuvable."
+  },
+  "common": {
+    "loading": "Chargement…",
+    "error": "Erreur",
+    "notFound": "Page introuvable",
+    "returnHome": "Retour à la galerie",
+    "siteDescription": "Le site officiel de Belinda FC Lo présente ses collections et 25 années de peinture à l’huile."
+  },
+  "footer": {
+    "copyright": "© {year} Belinda FC Lo. Tous droits réservés."
+  },
+  "contact": {
+    "directEmail": "Écrivez-moi directement à",
+    "title": "Écrivez-moi",
+    "subtitle": "Une question sur un tableau, un projet de commande ou simplement un mot à partager ? Je serai heureuse de vous lire.",
+    "name": "Nom",
+    "namePlaceholder": "Votre nom",
+    "email": "E-mail",
+    "emailPlaceholder": "Votre adresse e-mail",
+    "question": "Message",
+    "questionPlaceholder": "Votre message…",
+    "submit": "Envoyer le message",
+    "submitting": "Envoi en cours…",
+    "successTitle": "Message envoyé",
+    "successDescription": "Merci pour votre message. Je vous répondrai prochainement.",
+    "sendError": "L’envoi a échoué. Veuillez réessayer dans un moment."
+  }
+}

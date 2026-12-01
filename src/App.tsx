@@ -11,10 +11,11 @@ import Exhibitions from "./pages/Exhibitions";
 import ExhibitionDetail from "./pages/ExhibitionDetail";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
-import Admin from "./pages/Admin";
+import { lazy, Suspense } from "react";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
+const Admin = lazy(() => import("./pages/Admin"));
 
 // Guard component that checks if lang is valid before rendering LanguageProvider
 const LanguageGuard = () => {
@@ -50,7 +51,7 @@ const App = () => (
           <Route path="/" element={<Navigate to="/en" replace />} />
 
           {/* Admin route (wrapped in LanguageProvider for MainLayout components) */}
-          <Route path="/dollars" element={<LanguageProvider><Admin /></LanguageProvider>} />
+          <Route path="/dollars" element={<LanguageProvider><Suspense fallback={<progress />}><Admin /></Suspense></LanguageProvider>} />
 
           {/* Language-prefixed routes with guard */}
           <Route path="/:lang/*" element={<LanguageGuard />} />

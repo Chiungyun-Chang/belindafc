@@ -1,16 +1,10 @@
 import { createContext, type ReactNode, useContext, useLayoutEffect } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { readInterface, tursoEnabled } from "@/lib/gallery";
 import { isLanguage, languagePath, locales, pagePath, type Language } from "./locales";
-import en from "./translations/en.json";
-import tw from "./translations/tw.json";
-import es from "./translations/es.json";
-import ja from "./translations/ja.json";
-import hi from "./translations/hi.json";
-import ar from "./translations/ar.json";
 
 export type { Language } from "./locales";
-
-const dictionaries: Record<Language, typeof en> = { en, tw, es, ja, hi, ar };
 
 interface LanguageContextType {
   lang: Language;
@@ -25,25 +19,35 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   const location = useLocation();
   const lang = isLanguage(params.lang) ? params.lang : "en";
-  const dictionary = dictionaries[lang];
+  const { data: dictionary, isError, refetch } = useQuery({
+    queryKey: ["interface", lang],
+    queryFn: () => tursoEnabled
+      ? readInterface(lang)
+      : import("./bundledInterface").then(({ readBundledInterface }) => readBundledInterface(lang)),
+    staleTime: 60_000,
+  });
 
   useLayoutEffect(() => {
     document.documentElement.lang = locales[lang].tag;
     document.documentElement.dir = locales[lang].dir;
-    document.title = `Belinda FC Lo | ${dictionary.nav.artistRole}`;
-    document.querySelector('meta[name="description"]')?.setAttribute("content", dictionary.common.siteDescription);
+    if (!dictionary) return;
+    const description = dictionary["common.siteDescription"];
+    document.title = `Belinda FC Lo | ${dictionary["nav.artistRole"]}`;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
     document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
     document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", document.title);
-    document.querySelector('meta[property="og:description"]')?.setAttribute("content", dictionary.common.siteDescription);
-    document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", dictionary.common.siteDescription);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", description);
   }, [lang, dictionary]);
 
+  if (!dictionary) {
+    return <main className="grid min-h-screen place-items-center" aria-busy={!isError}>
+      {isError ? <button onClick={() => void refetch()}>{locales[lang].name} ↻</button> : <progress />}
+    </main>;
+  }
+
   function t(key: string, params?: Record<string, string | number>) {
-    let value: unknown = dictionary;
-    for (const segment of key.split(".")) {
-      if (!value || typeof value !== "object") return key;
-      value = (value as Record<string, unknown>)[segment];
-    }
+    const value = dictionary?.[key];
     if (typeof value !== "string") return key;
     return params ? value.replace(/\{(\w+)\}/g, (original, name) => String(params[name] ?? original)) : value;
   }

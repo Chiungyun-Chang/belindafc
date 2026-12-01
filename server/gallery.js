@@ -1,4 +1,6 @@
 import { randomUUID } from "node:crypto";
+import { assertInput, dataObject, jsonObject, RequestError } from "./request.js";
+import { publicRecord, readInterface, readTranslation, saveTranslation, selectRecords, translationLanguages } from "./translations.js";
 
 const writable = {
   paintings: ["title", "title_tw", "description", "description_tw", "medium", "medium_tw", "dimensions", "year", "image_url", "category", "is_featured"],
@@ -7,26 +9,8 @@ const writable = {
 };
 const required = { paintings: ["title", "image_url"], exhibitions: ["title", "poster_url"], about: ["bio"] };
 
-class RequestError extends Error {
-  constructor(status, message) {
-    super(message);
-    this.status = status;
-  }
-}
-
-function assertInput(condition, message) {
-  if (!condition) throw new RequestError(400, message);
-}
-
-function dataObject(value) {
-  return value !== null && typeof value === "object" && !Array.isArray(value);
-}
-
 function validateBody(resource, body) {
-  if (typeof body === "string") {
-    try { body = JSON.parse(body); } catch { throw new RequestError(400, "Invalid JSON"); }
-  }
-  assertInput(dataObject(body), "A JSON object is required");
+  body = jsonObject(body);
   const fields = writable[resource];
   assertInput(Object.keys(body).every(key => fields.includes(key) || (resource === "exhibitions" && key === "photos")), "Unknown data field");
   for (const key of required[resource]) {
@@ -64,25 +48,23 @@ function validateBody(resource, body) {
 
 const statement = (sql, args = []) => ({ sql, args });
 
-async function readResource(db, resource, id) {
+async function readResource(db, resource, id, lang) {
+  const args = id ? [id] : [];
   if (resource === "about") {
-    const result = await db.execute(id
-      ? statement("SELECT * FROM about WHERE id = ?", [id])
-      : "SELECT * FROM about ORDER BY created_at, id LIMIT 1");
-    return result.rows[0] ?? null;
+    const clause = id ? "WHERE p.id = ?" : "ORDER BY p.created_at, p.id LIMIT 1";
+    const result = await db.execute(selectRecords(resource, lang, clause, args));
+    return result.rows[0] ? publicRecord(resource, lang, result.rows[0]) : null;
   }
   if (resource === "paintings") {
-    const result = await db.execute(id
-      ? statement("SELECT * FROM paintings WHERE id = ?", [id])
-      : "SELECT * FROM paintings WHERE image_url <> '' ORDER BY julianday(created_at) DESC NULLS FIRST, id");
+    const clause = id ? "WHERE p.id = ?" : "WHERE p.image_url <> '' ORDER BY julianday(p.created_at) DESC NULLS FIRST, p.id";
+    const result = await db.execute(selectRecords(resource, lang, clause, args));
     const rows = result.rows.map(row => ({
-      ...row, is_featured: row.is_featured == null ? null : Boolean(row.is_featured),
+      ...publicRecord(resource, lang, row), is_featured: row.is_featured == null ? null : Boolean(row.is_featured),
     }));
     return id ? rows[0] ?? null : rows;
   }
   const [exhibitions, photos] = await db.batch([
-    id ? statement("SELECT * FROM exhibitions WHERE id = ?", [id])
-       : statement("SELECT * FROM exhibitions WHERE poster_url <> '' ORDER BY start_date DESC NULLS FIRST, id"),
+    selectRecords(resource, lang, id ? "WHERE p.id = ?" : "WHERE p.poster_url <> '' ORDER BY p.start_date DESC NULLS FIRST, p.id", args),
     id ? statement("SELECT * FROM exhibition_photos WHERE exhibition_id = ? ORDER BY sort_order ASC NULLS LAST, id", [id])
        : statement("SELECT p.* FROM exhibition_photos p JOIN exhibitions e ON e.id = p.exhibition_id WHERE e.poster_url <> '' ORDER BY p.sort_order ASC NULLS LAST, p.id"),
   ], "read");
@@ -91,7 +73,7 @@ async function readResource(db, resource, id) {
     if (!byExhibition.has(photo.exhibition_id)) byExhibition.set(photo.exhibition_id, []);
     byExhibition.get(photo.exhibition_id).push(photo);
   }
-  const rows = exhibitions.rows.map(row => ({ ...row, exhibition_photos: byExhibition.get(row.id) ?? [] }));
+  const rows = exhibitions.rows.map(row => ({ ...publicRecord(resource, lang, row), exhibition_photos: byExhibition.get(row.id) ?? [] }));
   return id ? rows[0] ?? null : rows;
 }
 
@@ -144,17 +126,40 @@ export function galleryHandler(getDatabase, verifySession) {
   return async function handler(req, res) {
     res.setHeader("Cache-Control", "no-store");
     try {
-      const { resource, id } = req.query;
-      assertInput(typeof resource === "string" && Object.hasOwn(writable, resource), "Unknown gallery resource");
+      const { resource, id, lang, edit } = req.query;
+      const isInterface = resource === "interface";
+      assertInput(typeof resource === "string" && (isInterface || Object.hasOwn(writable, resource)), "Unknown gallery resource");
       assertInput(id === undefined || (typeof id === "string" && id.length > 0), "Invalid id");
-      if (req.method === "GET") return res.status(200).json(await readResource(getDatabase(), resource, id));
-      const methods = resource === "about" ? ["POST", "PUT"] : ["POST", "PUT", "DELETE"];
+      assertInput(edit === undefined || edit === "translation", "Unknown edit operation");
+      assertInput(lang === undefined || lang === "en" || lang === "tw" || translationLanguages.includes(lang), "Unknown language");
+      if (isInterface) {
+        assertInput(lang !== undefined && (id === undefined || id === "1"), "Invalid interface language or id");
+        if (!edit && req.method !== "GET") {
+          res.setHeader("Allow", "GET");
+          throw new RequestError(405, "Method not allowed");
+        }
+      }
+      if (edit === "translation") {
+        assertInput(Boolean(id) && translationLanguages.includes(lang), "Translation editing requires a record and translation language");
+      } else if (req.method === "GET") {
+        if (isInterface) return res.status(200).json(await readInterface(getDatabase(), lang));
+        return res.status(200).json(await readResource(getDatabase(), resource, id, lang));
+      } else {
+        assertInput(lang === undefined, "Use the translation edit operation to change translated text");
+      }
+      const methods = edit ? ["GET", "PUT"] : resource === "about" ? ["POST", "PUT"] : ["POST", "PUT", "DELETE"];
       if (!methods.includes(req.method)) {
-        res.setHeader("Allow", ["GET", ...methods].join(", "));
+        res.setHeader("Allow", (edit ? methods : ["GET", ...methods]).join(", "));
         throw new RequestError(405, "Method not allowed");
       }
       const match = /^Bearer (\S+)$/i.exec(req.headers.authorization || "");
       if (!match || !(await verifySession(match[1]))) throw new RequestError(401, "Sign in to make changes");
+      if (edit) {
+        const result = req.method === "GET"
+          ? await readTranslation(getDatabase(), resource, lang, id)
+          : await saveTranslation(getDatabase(), resource, lang, id, req.body);
+        return res.status(200).json(result);
+      }
       assertInput(req.method === "POST" ? id === undefined : Boolean(id), "Invalid id for operation");
       const result = await writeResource(getDatabase(), req.method, resource, id, req.body);
       return res.status(req.method === "POST" ? 201 : 200).json(result);

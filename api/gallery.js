@@ -26,7 +26,7 @@ async function verifySession(accessToken) {
   if ([401, 403].includes(response.status)) return false;
   if (!response.ok) throw new Error("Authentication provider unavailable");
   const user = await response.json();
-  return Boolean(user.id && user.role === "authenticated");
+  return Boolean(user?.id && user.role === "authenticated" && user.app_metadata?.gallery_editor === true);
 }
 
 const handleGallery = galleryHandler(getDatabase, verifySession);

@@ -1,3 +1,4 @@
+import type { Language } from "@/i18n/locales";
 import { readGallery, tursoEnabled } from "@/lib/gallery";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -13,11 +14,12 @@ export interface AboutContent {
     updated_at: string;
 }
 
-export const useAbout = () => {
+export const useAbout = (lang?: Language, enabled = true) => {
     return useQuery({
-        queryKey: ["about"],
+        enabled,
+        queryKey: ["about", lang ?? "originals"],
         queryFn: async () => {
-            if (tursoEnabled) return readGallery<AboutContent | null>("about");
+            if (tursoEnabled) return readGallery<AboutContent | null>("about", undefined, lang);
             const { data, error } = await supabase
                 .from("about")
                 .select("*")

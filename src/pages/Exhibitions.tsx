@@ -13,12 +13,10 @@ interface ExhibitionCardProps {
 
 const ExhibitionCard = ({ exhibition }: ExhibitionCardProps) => {
   const { lang, t } = useLanguage();
-  const title = localizedText(lang, 'exhibitions', exhibition, 'title');
+  const title = localizedText(lang, exhibition, 'title');
   const startDate = parseLocalDate(exhibition.start_date);
   const year = startDate ? startDate.getFullYear() : '';
-  const countryDisplay = exhibition.country === 'USA' || exhibition.country === 'Taiwan'
-    ? t(`exhibitions.country.${exhibition.country}`)
-    : localizedText(lang, 'exhibitions', exhibition, 'country');
+  const countryDisplay = localizedText(lang, exhibition, 'country');
 
   return (
     <Link
@@ -57,8 +55,8 @@ const ExhibitionCard = ({ exhibition }: ExhibitionCardProps) => {
 };
 
 const Exhibitions = () => {
-  const { data: exhibitions, isLoading } = useExhibitions();
   const { t, lang } = useLanguage();
+  const { data: exhibitions, isLoading } = useExhibitions(lang);
 
   // Separate exhibitions into current/upcoming and past
   const { currentUpcoming, past } = useMemo(() => {

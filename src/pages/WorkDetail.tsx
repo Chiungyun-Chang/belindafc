@@ -10,8 +10,8 @@ import { getFullSizeUrl } from "@/utils/imageOptimization";
 
 const WorkDetail = () => {
   const { id } = useParams<{ id: string }>();
-  const { data: painting, isLoading } = usePainting(id || "");
   const { t, lang } = useLanguage();
+  const { data: painting, isLoading } = usePainting(id || "", lang);
 
   if (isLoading) {
     return (
@@ -42,9 +42,9 @@ const WorkDetail = () => {
     );
   }
 
-  const title = localizedText(lang, 'paintings', painting, 'title');
-  const description = localizedText(lang, 'paintings', painting, 'description');
-  const medium = localizedText(lang, 'paintings', painting, 'medium');
+  const title = localizedText(lang, painting, 'title');
+  const description = localizedText(lang, painting, 'description');
+  const medium = localizedText(lang, painting, 'medium');
 
   return (
     <MainLayout>

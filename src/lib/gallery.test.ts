@@ -26,6 +26,17 @@ describe("Turso gallery transport", () => {
     expect(getSession).not.toHaveBeenCalled();
   });
 
+  it("loads the selected language for both gallery content and interface text", async () => {
+    const { readGallery, readInterface } = await import("./gallery");
+    await readGallery("paintings", "12", "de");
+    fetchMock.mockResolvedValue(Response.json({ data: { "nav.work": "Werk" } }));
+    await expect(readInterface("de")).resolves.toEqual({ "nav.work": "Werk" });
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
+      "/api/gallery?resource=paintings&id=12&lang=de", "/api/gallery?resource=interface&lang=de",
+    ]);
+    expect(getSession).not.toHaveBeenCalled();
+  });
+
   it("sends the exhibition and its ordered photos in a single authenticated request", async () => {
     getSession.mockResolvedValue({ data: { session: { access_token: "test-session" } } });
     const { saveExhibition } = await import("./galleryMutations");

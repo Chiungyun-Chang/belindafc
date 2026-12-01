@@ -1,0 +1,428 @@
+{
+  "paintings": {
+    "1": {
+      "title": "Der Schatz von Yellowstone",
+      "description": "Blaue Thermalbecken liegen zwischen farbigen Felsen und Wäldern. Das leuchtende Wasser gibt den Blick auf die ungewöhnlichen Formen der Yellowstone-Landschaft frei.",
+      "medium": "Öl auf Leinwand"
+    },
+    "2": {
+      "title": "Rendezvous auf dem Weingut",
+      "description": "Satte Farben und ein pastoser Pinselstrich geben dem Weingut Monte Bello eine warme, romantische Atmosphäre. Sie erinnern an einen gemächlichen Spaziergang zwischen den Reben.",
+      "medium": "Öl auf Leinwand"
+    },
+    "3": {
+      "title": "San Francisco im Herzen",
+      "description": "Im Abendlicht leuchtet die Golden Gate Bridge orangerot über dem goldenen Wasser. Am Ufer steht ein Paar eng beieinander und schaut hinaus.",
+      "medium": "Öl auf Leinwand"
+    },
+    "4": {
+      "title": "Verabredung an der Steilküste",
+      "description": "Am Kap bei der Lone Cypress am kalifornischen 17-Mile Drive trifft sich ein Liebespaar. Leuchtende Farben und kräftige Pinselstriche geben der Begegnung Leben.",
+      "medium": "Öl auf Leinwand"
+    },
+    "5": {
+      "title": "Bunte Häuser am Hafen von Keelung",
+      "description": "Die bunten Häuser am Kai spiegeln sich im blauen Hafenwasser. Zwischen ihren Spiegelbildern ruhen weiße Boote.",
+      "medium": "Öl auf Leinwand"
+    },
+    "6": {
+      "title": "Am Königssee",
+      "description": "Hohe Berge spiegeln sich im stillen Wasser des Königssees. Ein kleines Boot zieht gemächlich über den See.",
+      "medium": "Öl auf Leinwand"
+    },
+    "7": {
+      "title": "Goldene Küste bei Sonnenaufgang",
+      "description": "Im Morgenlicht leuchtet das Meer azurblau. Dick aufgetragene Ölfarbe lässt die zerklüfteten Küstenfelsen vor dem stillen Wasser hervortreten.",
+      "medium": "Öl auf Leinwand"
+    },
+    "8": {
+      "title": "Morgenlicht an den Klippen",
+      "description": "Die Steilküste ragt aus dem Meer. Leuchtend rote Blüten auf den Felsen setzen kleine, lebendige Akzente vor den mächtigen Klippen.",
+      "medium": "Öl auf Leinwand"
+    },
+    "9": {
+      "title": "Spaziergang am See",
+      "description": "Sonnenlicht fällt durch die Blätter und zeichnet wandernde Schatten auf den Uferweg. Neben ihm glitzert das Wasser in der stillen, duftenden Luft.",
+      "medium": "Öl auf Leinwand"
+    },
+    "10": {
+      "title": "Unbeschwerte Stunden",
+      "description": "Zwei Menschen rudern im Schatten grüner Bäume über den ruhigen See. Freie Pinselzüge und frische Farben halten die Leichtigkeit des Augenblicks fest.",
+      "medium": "Öl auf Leinwand"
+    },
+    "11": {
+      "title": "Mittelmeertraum",
+      "description": "In Antalya an der türkischen Mittelmeerküste treffen weiße Häuser und Olivenbäume auf tiefblaues Wasser. Berge und Meer bilden eine einzige weite Landschaft.",
+      "medium": "Öl auf Leinwand"
+    },
+    "12": {
+      "title": "Glück mit Blick aufs Meer",
+      "description": "Auf einer Klippe spielt eine Mutter mit ihren Kindern. In der Ferne ziehen weiße Segel vorbei, während die Familie den Augenblick miteinander teilt.",
+      "medium": "Öl auf Leinwand"
+    },
+    "13": {
+      "title": "Stille am Seeufer",
+      "description": "Von einem kleinen Boot aus beobachten Mutter und Kind die Schwäne. Sanfte Farbtöne unterstreichen die Vertrautheit zwischen den beiden.",
+      "medium": "Öl auf Leinwand"
+    },
+    "14": {
+      "title": "Verträumtes Städtchen am Fluss",
+      "description": "Die Sonne wärmt die roten Dächer und glitzert auf dem Fluss. Satte Farben und dicke Pinselstriche erzählen von der Ruhe eines langen Nachmittags.",
+      "medium": "Öl auf Leinwand"
+    },
+    "15": {
+      "title": "Zwischen Traum und Wirklichkeit",
+      "description": "Vor tiefblauem Grund blicken zwei Gestalten einander an. Die symmetrische Komposition macht ihre Begegnung zu einem inneren Zwiegespräch, in dem Traum und Wirklichkeit verschwimmen.",
+      "medium": "Öl auf Leinwand"
+    },
+    "16": {
+      "title": "Elefanten in der Masai Mara",
+      "description": "Eine Elefantenfamilie zieht durch die goldene Savanne zur Wasserstelle. Das Junge bleibt dicht bei seiner Mutter. Kräftige Pinselzüge verleihen dem Grasland Weite und Leben.",
+      "medium": "Öl auf Leinwand"
+    },
+    "17": {
+      "title": "Ein stilles Tal am Nachmittag",
+      "description": "Ein Bach windet sich durch das einsame Bergtal und spiegelt den Himmel. Trotz der satten Farben liegt tiefe Ruhe über der Landschaft.",
+      "medium": "Öl auf Leinwand"
+    },
+    "18": {
+      "title": "Frühlingsausflug nach Alishan",
+      "description": "Ein roter Zug fährt durch einen Hain blühender Kirschbäume. Die klaren Frühlingsfarben begleiten ihn wie ein Versprechen von Aufbruch und Hoffnung.",
+      "medium": "Öl auf Leinwand"
+    },
+    "19": {
+      "title": "Wo Träume beginnen",
+      "description": "Drei Kinder sitzen im Grünen auf Stühlen und erzählen einander von ihren Träumen. Einfache Linien fangen die ungezwungene Stimmung ein.",
+      "medium": "Öl auf Leinwand"
+    },
+    "20": {
+      "title": "Zeit der Litschiernte",
+      "description": "Unter den Obstbäumen ernten die Menschen Litschis. Die lebendige Szene erzählt von der Freude über die reiche Ernte und der Verbundenheit mit dem Landleben.",
+      "medium": "Öl auf Leinwand"
+    },
+    "21": {
+      "title": "Morgenrot im Bergwald",
+      "description": "Das erste Sonnenlicht streift die Bäume und die roten Blüten im Bergwald. Leuchtende Farben lassen die stille Landschaft erwachen.",
+      "medium": "Öl auf Leinwand"
+    },
+    "22": {
+      "title": "Morgendämmerung im Bergdorf",
+      "description": "Warmes Morgenlicht fällt auf die Häuser. Der Rauch der Herdfeuer steigt in dünnen Schwaden auf und kündigt den neuen Tag im Bergdorf an.",
+      "medium": "Öl auf Leinwand"
+    },
+    "23": {
+      "title": "Kaffee an der Straßenecke",
+      "description": "Sattes Blau bestimmt diese europäische Straßenecke. An den verwitterten Mauern gehen Menschen vorüber, und die Spuren der Jahre gehören ebenso zur Szene wie der gemächliche Schritt der Passanten.",
+      "medium": "Öl auf Leinwand"
+    },
+    "24": {
+      "title": "Der Feldweg nach Hause",
+      "description": "Ein Weg schlängelt sich durchs Grün zum Dorf. Der Wechsel von Licht und Schatten erinnert an die vertraute Ruhe auf dem Heimweg.",
+      "medium": "Öl auf Leinwand"
+    },
+    "25": {
+      "title": "Im glücklichen Traumland",
+      "description": "Hügel, Tiere und Blumen versammeln sich zu einer farbenfrohen Fantasielandschaft. Ihre verspielten Formen erinnern an einen Ort, an dem Kinder frei umherstreifen können.",
+      "medium": "Öl auf Leinwand"
+    },
+    "26": {
+      "title": "Gipfel in der Sonne",
+      "description": "Vor blauem Himmel und weißen Wolken ragen mächtige Berggipfel auf. Das Licht auf ihren Flanken lässt die Landschaft vor Leben strahlen.",
+      "medium": "Öl auf Leinwand"
+    },
+    "27": {
+      "title": "Herbstgeflüster",
+      "description": "Kräftige Herbstfarben durchziehen den Garten. Zwischen den gefallenen Blättern spazieren Menschen am Zaun entlang und teilen die Stille des Tages.",
+      "medium": "Öl auf Leinwand"
+    },
+    "28": {
+      "title": "Sinfonie der Stadt",
+      "description": "Schon früh am Morgen herrscht am Bahnhof reges Treiben. Gelbtöne vor violetten Gebäuden geben der erwachenden Stadt ihren Rhythmus.",
+      "medium": "Öl auf Leinwand"
+    },
+    "29": {
+      "title": "Sommernachmittag",
+      "description": "Ein Liebespaar auf einem Hügel, darüber traumhaft bunte Wolken. Eine scheint wie ein Hut über dem Kopf der Frau zu schweben und verleiht der stillen Szene etwas Geheimnisvolles.",
+      "medium": "Öl auf Leinwand"
+    },
+    "30": {
+      "title": "Das geheime Versteck",
+      "description": "Hand in Hand folgen Kinder einem bunten Weg. Die kräftigen Farben lassen den verwunschenen Garten der Kindheit wieder aufleben.",
+      "medium": "Öl auf Leinwand"
+    },
+    "31": {
+      "title": "Spiele am Ufer",
+      "description": "Zwischen den Booten am Strand angeln und spielen Kinder. In ihrem unbeschwerten Treiben liegt die Freude eines Sommernachmittags.",
+      "medium": "Öl auf Leinwand"
+    },
+    "32": {
+      "title": "Freude am Thermalbad",
+      "description": "Von Bergen umschlossen liegen die heißen Quellen des Spring City Resort in Beitou. Im warmen Wasser lässt die Anspannung nach, und neue Kraft kehrt zurück.",
+      "medium": "Öl auf Leinwand"
+    },
+    "33": {
+      "title": "Ein Nachmittag im Thermalbad",
+      "description": "Eine badende Gestalt, von hinten gesehen, blickt in die Ferne. Sanfte Farben und verschwimmende Umrisse geben ihrer Ruhe Raum.",
+      "medium": "Öl auf Leinwand"
+    },
+    "34": {
+      "title": "Auf dem Land in Deutschland",
+      "description": "Häuser schmiegen sich an die Hänge einer lebendigen kleinen Bergstadt. Vor ihnen leuchtet der gelbe Raps in satten Farben.",
+      "medium": "Öl auf Leinwand"
+    },
+    "35": {
+      "title": "Der geheime Garten",
+      "description": "Frauen schlendern durch den Garten und flüstern miteinander. Tee und Gebäck warten in aller Stille auf die Gäste.",
+      "medium": "Öl auf Leinwand"
+    },
+    "36": {
+      "title": "Konzert im Wald",
+      "description": "Unter grünen Baumkronen spielen kostümierte Musiker. Fließende, lebhafte Pinselstriche greifen den Schwung ihrer Musik auf.",
+      "medium": "Öl auf Leinwand"
+    },
+    "37": {
+      "title": "Sommergarten",
+      "description": "Frauen mit Hüten spazieren durch einen versteckten Sommergarten. Ihre Gesichter bleiben verborgen, doch im kräftigen Farbauftrag wird die Freude ihres Zusammenseins spürbar.",
+      "medium": "Öl auf Leinwand"
+    },
+    "38": {
+      "title": "Eine Erscheinung aus dem Nahen Osten",
+      "description": "Ein Mädchen in Seide zieht mit seinem tiefen Blick die Aufmerksamkeit auf sich. In seiner kunstvollen Kleidung wirkt es geheimnisvoll wie eine Wüstenrose.",
+      "medium": "Öl auf Leinwand"
+    },
+    "39": {
+      "title": "Der Ölzweig des Friedens",
+      "description": "Unter blauem Himmel und weißen Wolken hält ein Mädchen einen leuchtend grünen Ölzweig. Im weichen Sonnenlicht wird er zum Wunsch nach Frieden in der Welt.",
+      "medium": "Öl auf Leinwand"
+    },
+    "40": {
+      "title": "Das tägliche Ritual",
+      "description": "Kaffee, Brot, Zeitungen und ein Gespräch gehören zu diesem Morgen. Der warme, realistische Blick verleiht den vertrauten Gesten ihren eigenen Reiz.",
+      "medium": "Öl auf Leinwand"
+    },
+    "41": {
+      "title": "Gedanken auf dem Land",
+      "description": "Ein Mann ist inmitten einer grünen Landschaft in Gedanken versunken. Hinter ihm ziehen sich Dorfwege entlang, als fänden seine Gedanken draußen ihre Fortsetzung.",
+      "medium": "Öl auf Leinwand"
+    },
+    "42": {
+      "title": "Die Torera",
+      "description": "Im gelben Staub der Arena steht eine Torera mit dem Degen in der Hand. Ihr ruhiger, fester Blick vor dem Kampf verrät Mut und Kraft.",
+      "medium": "Öl auf Leinwand"
+    },
+    "43": {
+      "title": "Der elegante Torero",
+      "description": "Der schwarz gekleidete Torero schwingt ein Tuch, dessen kräftiges Rot wie Feuer leuchtet. Seine Haltung verrät Konzentration und Siegeswillen.",
+      "medium": "Öl auf Leinwand"
+    },
+    "44": {
+      "title": "La Grande Jatte",
+      "description": "Eine Studie nach Seurats pointillistischer Inselszene. Das grüne Ufer, die bunten Kleider und die Boote fügen sich aus einzelnen Farbtupfen zusammen.",
+      "medium": "Öl auf Leinwand"
+    },
+    "45": {
+      "title": "Dame mit Sonnenschirm",
+      "description": "Eine Dame mit blumengeschmücktem Hut hält einen gelben Sonnenschirm. Wie ein schützender Arm über einer Familie verleiht er der Szene ihre Zärtlichkeit.",
+      "medium": "Öl auf Leinwand"
+    },
+    "46": {
+      "title": "Der Herr beim Obstschälen",
+      "description": "Vor einer violetten Wand schält ein Herr in Weste Obst. Seine konzentrierte, gelassene Haltung strahlt eine ungezwungene Eleganz aus.",
+      "medium": "Öl auf Leinwand"
+    },
+    "47": {
+      "title": "Dame mit Fächer",
+      "description": "In dieser Studie nach Matisse sitzt eine Dame mit Fächer im Hof. Leuchtende Farben und raue Pinselstriche verleihen der entspannten Szene eine leidenschaftliche Note.",
+      "medium": "Öl auf Leinwand"
+    },
+    "48": {
+      "title": "Die Ballettklasse",
+      "description": "Eine Hommage an Degas. Im Sonnenlicht unterrichtet ein älterer Ballettmeister weiß gekleidete Mädchen in roten Schuhen. Ihre Bewegungen erzählen von Anmut und Träumen.",
+      "medium": "Öl auf Leinwand"
+    },
+    "49": {
+      "title": "Fröhliche Sinfonie",
+      "description": "Lockere Pinselstriche halten einen schwungvollen Augenblick im Spiel des Orchesters fest. Fast scheint es, als tanzten die Noten durch den Raum.",
+      "medium": "Öl auf Leinwand"
+    },
+    "50": {
+      "title": "Der Ball der Natur",
+      "description": "Blüten und Schmetterlinge scheinen im Frühling miteinander zu tanzen. Farbkontraste und bewegte Pinselzüge geben ihrem Tanz den Takt.",
+      "medium": "Öl auf Leinwand"
+    },
+    "51": {
+      "title": "Sonnenlicht vor dem Fenster",
+      "description": "Der Blick aus dem Fenster wird zu einem fast abstrakten Bild der Sommerhitze. Warme Farben und vereinfachte Formen geben dem Raum Tiefe und Spannung.",
+      "medium": "Öl auf Leinwand"
+    },
+    "52": {
+      "title": "Idylle auf dem Bauernhof",
+      "description": "Im Sommer liegen die Bauernhäuser zwischen goldenen Weizenfeldern. Kleine Tiere beleben die friedliche Landschaft.",
+      "medium": "Öl auf Leinwand"
+    },
+    "53": {
+      "title": "Traum vom Großstadtdschungel",
+      "description": "Die Formen von Gebäuden und Pflanzen greifen ineinander. Kontrastreiche Farben machen den Rhythmus der geschäftigen Stadt sichtbar.",
+      "medium": "Öl auf Leinwand"
+    },
+    "54": {
+      "title": "Ein Fest der Farben",
+      "description": "Die farbenfrohen Früchte wirken wie Gäste auf einem Fest. Die in Grundfarben gegliederte Komposition feiert die Freude am Leben.",
+      "medium": "Öl auf Leinwand"
+    },
+    "55": {
+      "title": "Pulsschlag der Seele",
+      "description": "Gelb und Blau bilden einen energiegeladenen Wirbel. Rote Kurven verstärken die Bewegung und verleihen ihr etwas Rätselhaftes.",
+      "medium": "Öl auf Leinwand"
+    },
+    "56": {
+      "title": "Improvisation an der Seine",
+      "description": "Aus tiefem Blau treten die weißen Umrisse der Pariser Häuser hervor. In der fast abstrakten, impressionistisch aufgefassten Straßenszene meint man den Nachmittagswind zu spüren.",
+      "medium": "Öl auf Leinwand"
+    },
+    "57": {
+      "title": "Ein stiller Augenblick",
+      "description": "Porzellan und gelbe Äpfel heben sich vor einem tiefblauen Hintergrund ab. Die sparsame Anordnung lässt den Blick bei den einzelnen Dingen verweilen.",
+      "medium": "Öl auf Leinwand"
+    },
+    "58": {
+      "title": "Nachmittagsstunden",
+      "description": "Früchte und eine Vase stehen in einem sonnendurchfluteten Zimmer. Warme Farben lassen die gemächliche Stimmung des Nachmittags spürbar werden.",
+      "medium": "Öl auf Leinwand"
+    },
+    "59": {
+      "title": "Früchte in Fülle",
+      "description": "Rote Äpfel und Orangen liegen auf dem Holztisch. Die greifbare Textur der Ölfarbe vermittelt Wärme und die Fülle der Ernte.",
+      "medium": "Öl auf Leinwand"
+    },
+    "60": {
+      "title": "Farben des Lebens",
+      "description": "Grüne Äpfel und leuchtende Blüten stehen einander in kräftigen Farbkontrasten gegenüber. Das Stillleben ist voller Energie.",
+      "medium": "Öl auf Leinwand"
+    },
+    "61": {
+      "title": "Gespräch im Stillleben",
+      "description": "Ein Tongefäß und Äpfel teilen sich die Tischfläche. Ihre Farben klingen ineinander und vermitteln Ruhe und das stetige Fortdauern des Lebens.",
+      "medium": "Öl auf Leinwand"
+    },
+    "62": {
+      "title": "Sommerrhapsodie",
+      "description": "Rote Blüten und intensive Farben lassen die Hitze des Sommers spüren. In ihnen entfaltet sich eine jugendliche Lebenskraft.",
+      "medium": "Öl auf Leinwand"
+    },
+    "63": {
+      "title": "Ein Fest der Blüten",
+      "description": "Zwischen grünen Blättern leuchten Blüten und Früchte im Licht des Hochsommers. Fast scheint ihr Duft aus dem Bild zu strömen.",
+      "medium": "Öl auf Leinwand"
+    },
+    "64": {
+      "title": "Blühendes Leben",
+      "description": "Rosen und Tulpen füllen eine blaue Vase. Der kräftige Auftrag der Ölfarbe macht ihre Blüten greifbar und lässt Wärme und Hoffnung aufscheinen.",
+      "medium": "Öl auf Leinwand"
+    },
+    "65": {
+      "title": "Stille am Fenster",
+      "description": "Sonnenlicht fällt auf Pflanzen in einer Vase und auf Bücher am Fenster. Wenige Pinselstriche genügen, um die Ruhe des Zimmers einzufangen.",
+      "medium": "Öl auf Leinwand"
+    },
+    "66": {
+      "title": "Sommernachmittag",
+      "description": "Leuchtende Blüten stehen neben einer kräftig geformten Flasche. Im trägen Nachmittagslicht verbreiten die sonnigen Farben heitere Gelassenheit.",
+      "medium": "Öl auf Leinwand"
+    },
+    "67": {
+      "title": "Nachmittagsmuße",
+      "description": "Vor blauem Hintergrund teilen sich Blumen und eine ruhende Gestalt das Bild. Die Szene vermittelt die angenehme Ruhe eines gemächlichen Nachmittags.",
+      "medium": "Öl auf Leinwand"
+    },
+    "68": {
+      "title": "In voller Blüte",
+      "description": "Ein Korb ist mit leuchtenden Sommerblumen gefüllt. Üppige Pinselstriche und große Farbflächen geben den Blüten ihre Fülle.",
+      "medium": "Öl auf Leinwand"
+    },
+    "69": {
+      "title": "Ein blühender Winkel",
+      "description": "In einem stillen Winkel beherrschen kräftige Rottöne das Bild, durchsetzt mit grünen Akzenten. In den alltäglichen Dingen wird Freude sichtbar.",
+      "medium": "Öl auf Leinwand"
+    },
+    "70": {
+      "title": "Über Generationen hinweg",
+      "description": "Das Bild erzählt von der tiefen Verbundenheit zwischen den Generationen.",
+      "medium": "Öl auf Leinwand"
+    },
+    "71": {
+      "title": "Das Glück im Netz",
+      "description": "Das Netz fängt sinnbildlich das Glück eines ganzen Jahres ein.",
+      "medium": "Öl auf Leinwand"
+    },
+    "72": {
+      "title": "Die Lesende",
+      "description": "Eine Frau ist in ihre Lektüre vertieft. Das Bild hält diesen stillen Augenblick der Konzentration fest.",
+      "medium": "Öl auf Leinwand"
+    },
+    "73": {
+      "title": "Gespräch der Früchte",
+      "description": "Orangen und Äpfel treten in diesem Stillleben miteinander in Dialog.",
+      "medium": "Öl auf Leinwand"
+    },
+    "100": {
+      "title": "Angeln am stillen Fluss",
+      "description": "Ein friedlicher Nachmittag am Wasser. Das kräftige Gelb der Brücke trifft auf die wirbelnden Blautöne des Flusses. Inmitten dieses Farbenspiels wartet geduldig ein einzelner Angler.",
+      "medium": "Öl auf Leinwand"
+    },
+    "101": {
+      "title": "Flüstern auf dem Feldweg",
+      "description": "Pastose, ausdrucksvolle Pinselstriche lassen die goldenen Felder und ein spazieren gehendes Paar in der sonnendurchfluteten Landschaft lebendig werden. Die Szene weckt die Sehnsucht nach Freiheit und nach der schlichten Schönheit eines Spaziergangs auf dem Land.",
+      "medium": "Öl auf Leinwand"
+    }
+  },
+  "exhibitions": {
+    "24b97916-c394-422f-bdea-626a6fb9f3b6": {
+      "title": "Schimmernde Jahre – Einzelausstellung der Ölmalerin Belinda FC Lo",
+      "description": "2024 zeigte die Ölmalerin Belinda FC Lo in der Rinconada Library in Palo Alto eine Auswahl ihrer Werke. Die Bilder verbinden ihre Erfahrungen in Taiwan und in den Vereinigten Staaten. Die eindrucksvolle Schönheit der Thermalquellen von Yellowstone findet darin ebenso Platz wie die stille Zärtlichkeit mütterlicher Liebe. In Öl auf Leinwand fängt Belinda ein, wie Licht und Erinnerung aufschimmern. Die Ausstellung lädt dazu ein, neben der Größe der Natur auch die leise, beständige Schönheit des menschlichen Geistes zu entdecken.",
+      "venue": "Rinconada Library",
+      "location": "1213 Newell Rd, Palo Alto, Kalifornien 94303",
+      "country": "Vereinigte Staaten"
+    },
+    "2bc9a0f4-aa8e-4ba2-a52f-ea327fc5da19": {
+      "title": "Eine romantische Reise – Ölgemälde von Belinda FC Lo",
+      "description": "Die Einzelausstellung „Eine romantische Reise“ versammelte 2024 Ölgemälde, die Belinda FC Lo in jenem Jahr und in den Jahren zuvor geschaffen hatte. Wie ein gemaltes Reisetagebuch folgen die Bilder ihrem romantischen Blick auf die Welt und ihrer eigenen impressionistischen Handschrift.\n\nDie Auswahl aus ihren produktiven frühen Jahren führt von den stillen Bergen Taiwans zu den Landschaften ihrer Reisen durch die Vereinigten Staaten. Auf einem sonnigen Feldweg oder in einem stillen Augenblick in einem Küstenort findet Belinda Poesie im Alltäglichen wie im Außergewöhnlichen. Die Ausstellung markiert einen wichtigen Punkt ihres Werdegangs. Sie zeigt, wie die Künstlerin mit Licht umgeht und flüchtigen Eindrücken auf der Leinwand Dauer verleiht.",
+      "venue": "Bezirksamt Taichung-Mitte",
+      "location": "Kunstzentrum im Bezirksamt Taichung-Mitte, Taichung, Taiwan",
+      "country": "Taiwan"
+    },
+    "5343f45e-87f9-4460-b51a-8076d28db1b9": {
+      "title": "Im Dialog mit der Natur – Ölgemälde von Belinda FC Lo",
+      "description": "Den ganzen Februar 2026 war in der Los Altos Library eine Einzelausstellung von Belinda FC Lo zu sehen. In den farbenreichen Werken geht die Künstlerin der Verbindung zwischen Landschaft und Erinnerung nach. Vom üppigen Grün der nebelverhangenen Berggipfel Taiwans bis zu den weiten, golden leuchtenden Landschaften der amerikanischen Nationalparks hält ihr lebhafter Pinselstrich die flüchtige Schönheit der Natur fest. Die Bilder laden zu einer Reise zwischen zwei Kulturen ein, vom stillen ländlichen Erbe ihrer Heimat bis zu den Naturwundern, denen sie in den Vereinigten Staaten begegnet ist.",
+      "venue": "Los Altos Library (Santa Clara County)",
+      "location": "13 S San Antonio Rd, Los Altos, Kalifornien 94022",
+      "country": "Vereinigte Staaten"
+    },
+    "69036fc8-66be-4667-aaa8-a173c75288ef": {
+      "title": "Schimmern im Sonnenlicht – Ausstellung in der Saratoga Library",
+      "description": "2025 verwandelte Belinda FC Lo die Saratoga Library mit der Einzelausstellung „Schimmern im Sonnenlicht“ in einen Ort voller Licht und Farbe. Fünfzehn ausgewählte Ölgemälde schlagen eine Brücke zwischen den beiden Heimaten der Künstlerin, den sattgrünen Landschaften Taiwans und den sonnenvergoldeten Weiten Kaliforniens.\n\nDas Morgenlicht tanzt auf dem ruhigen Wasser eines Hafens, Sonnenstrahlen fallen durch das Laub an einem Feldweg. Mit impressionistischen Pinselstrichen fängt Belinda diese flüchtigen Augenblicke ein und lädt dazu ein, innezuhalten und sich an der schlichten Schönheit der Natur zu freuen. Ob es um die Geduld eines Anglers geht oder um die Wärme einer familiären Umarmung, die fünfzehn Werke zeugen von innerem Frieden und einer tiefen Liebe zum Leben.",
+      "venue": "Saratoga Library (Santa Clara County)",
+      "location": "13650 Saratoga Avenue, Saratoga, Kalifornien 95070",
+      "country": "Vereinigte Staaten"
+    },
+    "7cccd4b2-6349-48a8-b229-a0503473ab2d": {
+      "title": "In stiller Gelassenheit – Belinda FC Los erste Einzelausstellung",
+      "description": "Mit ihrer ersten Einzelausstellung trat die Ölmalerin Belinda FC Lo 2023 mit einem umfassenden Rückblick auf ihre prägenden Jahre an die Öffentlichkeit. Alle gezeigten Werke entstanden 2022 oder früher.\n\nAn den frühen Arbeiten lassen sich ihre Erkundung der Natur und ihre zunehmende Vertrautheit mit der Ölmalerei ablesen. Von ruhigen Stillleben bis zu ausdrucksvollen Landschaften Taiwans zeigt sich ihr frühes Interesse an Licht und Gefühl. Die Ausstellung würdigt ihre künstlerischen Anfänge und die Jahre beharrlicher Arbeit und stiller Beobachtung, aus denen ihre unverwechselbare impressionistische Handschrift hervorging.",
+      "venue": "Bezirksamt Taichung-Mitte",
+      "location": "Kunstzentrum im Bezirksamt Taichung-Mitte, Taichung, Taiwan",
+      "country": "Taiwan"
+    },
+    "be4bca82-ec81-4196-8375-9c914e6b24a5": {
+      "title": "Schimmernde Wellen – dem Ursprung treu",
+      "description": "Mit 73 Ölgemälden zieht Belinda FC Lo in dieser großen Einzelausstellung Bilanz ihres künstlerischen Weges. „Schimmernde Wellen“ steht für das wechselnde Lichtspiel, das ihre impressionistische Malerei prägt. „Dem Ursprung treu“ beschreibt ihren bleibenden Wunsch, das Wesen ihrer Bildmotive zu erfassen.\n\nDie Werke erzählen von ihrem Leben in Taiwan und von Reisen durch die Vereinigten Staaten. Sie führen von den stillen, nebelverhangenen Gipfeln ihrer Heimat bis zu den berühmten, in goldenes Licht getauchten Landschaften amerikanischer Nationalparks. Die 73 Bilder lassen sich wie ein farbenreiches Tagebuch durchwandern, das aus Jahren aufmerksamer Beobachtung hervorgegangen ist. Ob intime Blumenstudie oder weite Landschaft, jedes Bild lässt im Alltag einen Augenblick der Schönheit aufschimmern.",
+      "venue": "Tun District Art Center, Galerie A",
+      "location": "201 Daxing Rd, Bezirk Taiping, Taichung 411012",
+      "country": "Taiwan"
+    }
+  },
+  "about": {
+    "19e283de-b9a6-4f3f-89d0-3affd97ac3f0": {
+      "bio": "Belinda FC Lo lebt und arbeitet als Ölmalerin in Taiwan. In ihren Bildern erkundet sie das Zusammenspiel von Licht, Farbe und Gefühl. Inspiration findet sie in der Natur, in den üppig grünen Berglandschaften und den stillen ländlichen Gegenden ihrer Heimat ebenso wie in den vielfältigen Landschaften, die sie auf ausgedehnten Reisen durch die Vereinigten Staaten kennengelernt hat.\n\nBelinda verbindet klassische Maltechnik mit einem zeitgenössischen Blick für Komposition. Ihre Bilder laden dazu ein, innezuhalten und einen persönlichen Zugang zum Gesehenen zu finden. Die Sorgfalt, mit der sie jedes Detail behandelt, verleiht den Werken etwas Zeitloses und zugleich sehr Intimes.\n\nAusgebildet in traditioneller Ölmalerei hat Belinda eine eigene Handschrift entwickelt, die Realismus mit einem feinen impressionistischen Zug verbindet. Vom Nebel über den Bergen Taiwans bis zu den goldenen Horizonten des amerikanischen Westens spiegelt ihre Palette den lebendigen Charakter der Orte wider, die sie besucht.\n\nIhre Werke wurden in Galerien in Taiwan und in Bibliotheken und Ausstellungsräumen im Großraum San Francisco gezeigt. Sie befinden sich weltweit in Privatsammlungen."
+    }
+  }
+}

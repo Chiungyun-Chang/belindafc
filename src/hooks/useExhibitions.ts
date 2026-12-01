@@ -1,3 +1,4 @@
+import type { Language } from "@/i18n/locales";
 import { readGallery, tursoEnabled } from "@/lib/gallery";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -31,11 +32,12 @@ export interface Exhibition {
   exhibition_photos: ExhibitionPhoto[];
 }
 
-export const useExhibitions = () => {
+export const useExhibitions = (lang?: Language, enabled = true) => {
   return useQuery({
-    queryKey: ["exhibitions"],
+    enabled,
+    queryKey: ["exhibitions", lang ?? "originals"],
     queryFn: async () => {
-      if (tursoEnabled) return readGallery<Exhibition[]>("exhibitions");
+      if (tursoEnabled) return readGallery<Exhibition[]>("exhibitions", undefined, lang);
       const { data, error } = await supabase
         .from("exhibitions")
         .select("*, exhibition_photos(*)")
@@ -50,11 +52,11 @@ export const useExhibitions = () => {
   });
 };
 
-export const useExhibition = (id: string) => {
+export const useExhibition = (id: string, lang?: Language) => {
   return useQuery({
-    queryKey: ["exhibition", id],
+    queryKey: ["exhibition", id, lang ?? "originals"],
     queryFn: async () => {
-      if (tursoEnabled) return readGallery<Exhibition | null>("exhibitions", id);
+      if (tursoEnabled) return readGallery<Exhibition | null>("exhibitions", id, lang);
       const { data, error } = await supabase
         .from("exhibitions")
         .select("*, exhibition_photos(*)")

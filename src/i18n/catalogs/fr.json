@@ -1,0 +1,428 @@
+{
+  "paintings": {
+    "1": {
+      "title": "Le trésor de Yellowstone",
+      "description": "Le bleu du lac thermal contraste avec les roches multicolores et la forêt de Yellowstone.",
+      "medium": "Huile sur toile"
+    },
+    "2": {
+      "title": "Rendez-vous au domaine viticole",
+      "description": "Les touches épaisses et les couleurs chaudes du domaine Monte Bello évoquent une promenade en amoureux dans les vignes.",
+      "medium": "Huile sur toile"
+    },
+    "3": {
+      "title": "Un souvenir de San Francisco",
+      "description": "Au coucher du soleil, le rouge orangé du Golden Gate se reflète dans la mer dorée. Sur la rive, deux amoureux contemplent la baie.",
+      "medium": "Huile sur toile"
+    },
+    "4": {
+      "title": "Rendez-vous au bord de la falaise",
+      "description": "Sur la côte californienne, deux amoureux se retrouvent près du Lone Cypress de la 17-Mile Drive. Les couleurs vives et les empâtements donnent vie à la scène.",
+      "medium": "Huile sur toile"
+    },
+    "5": {
+      "title": "Les maisons colorées du port de Keelung",
+      "description": "Les façades du quai se reflètent dans l’eau bleue. Des bateaux blancs attendent dans le calme du port.",
+      "medium": "Huile sur toile"
+    },
+    "6": {
+      "title": "Paysage du Königssee",
+      "description": "Les montagnes se reflètent dans le lac immobile qu’une petite embarcation traverse lentement.",
+      "medium": "Huile sur toile"
+    },
+    "7": {
+      "title": "Côte dorée au soleil levant",
+      "description": "La lumière du matin éclaire la mer d’azur et les rochers du rivage, dont l’huile épaisse restitue la rudesse.",
+      "medium": "Huile sur toile"
+    },
+    "8": {
+      "title": "Aube sur les falaises",
+      "description": "Des fleurs d’un rouge vif ponctuent les rochers de la falaise qui se dresse au-dessus de la mer.",
+      "medium": "Huile sur toile"
+    },
+    "9": {
+      "title": "Promenade au bord du lac",
+      "description": "Le soleil filtre entre les feuilles et parsème le sentier d’ombres tandis que la surface du lac scintille.",
+      "medium": "Huile sur toile"
+    },
+    "10": {
+      "title": "Heures paisibles",
+      "description": "Deux personnes rament sur un lac tranquille à l’ombre des arbres. Les couleurs vives et les touches libres traduisent la douceur de cet instant.",
+      "medium": "Huile sur toile"
+    },
+    "11": {
+      "title": "Rêve méditerranéen",
+      "description": "À Antalya, en Turquie, les maisons blanches et les oliviers se dessinent entre les montagnes et la mer d’azur.",
+      "medium": "Huile sur toile"
+    },
+    "12": {
+      "title": "Le bonheur face à la mer",
+      "description": "Une mère et ses enfants jouent sur une falaise et regardent au loin les voiles blanches.",
+      "medium": "Huile sur toile"
+    },
+    "13": {
+      "title": "Au calme au bord du lac",
+      "description": "Dans une barque, une mère et son enfant observent des cygnes. Les tons doux soulignent la tendresse de ce moment partagé.",
+      "medium": "Huile sur toile"
+    },
+    "14": {
+      "title": "Village de rêve au bord de l’eau",
+      "description": "Les toits rouges prennent le soleil et la rivière accroche la lumière. Les couleurs et les touches épaisses évoquent la douceur de l’après-midi.",
+      "medium": "Huile sur toile"
+    },
+    "15": {
+      "title": "Entre rêve et réalité",
+      "description": "Deux silhouettes se font face sur un fond bleu profond. Leur disposition symétrique évoque un dialogue intérieur à la lisière du rêve.",
+      "medium": "Huile sur toile"
+    },
+    "16": {
+      "title": "Les éléphants du Masai Mara",
+      "description": "Une famille d’éléphants traverse la savane dorée pour aller boire. Le petit suit sa mère de près.",
+      "medium": "Huile sur toile"
+    },
+    "17": {
+      "title": "Un après-midi dans la vallée silencieuse",
+      "description": "Un ruisseau serpente entre les montagnes et reflète le ciel. Les couleurs soutenues accompagnent la sérénité de la vallée.",
+      "medium": "Huile sur toile"
+    },
+    "18": {
+      "title": "Au printemps à Alishan",
+      "description": "Un train rouge traverse les cerisiers en fleurs. Sa course porte la promesse du voyage et la joie du printemps.",
+      "medium": "Huile sur toile"
+    },
+    "19": {
+      "title": "Là où naissent les rêves",
+      "description": "Trois enfants assis parlent de leurs rêves. Quelques lignes simples les inscrivent dans le calme de la nature.",
+      "medium": "Huile sur toile"
+    },
+    "20": {
+      "title": "La récolte des litchis",
+      "description": "Sous les arbres fruitiers, une famille de cultivateurs rentre la récolte. La scène dit la joie de cueillir le fruit de son travail.",
+      "medium": "Huile sur toile"
+    },
+    "21": {
+      "title": "Premières lueurs en forêt",
+      "description": "Dans la forêt de montagne, les premiers rayons éclairent les arbres et les fleurs rouges.",
+      "medium": "Huile sur toile"
+    },
+    "22": {
+      "title": "Aube au village de montagne",
+      "description": "Des filets de fumée de cuisine s’élèvent entre les maisons. Les couleurs chaudes du matin éveillent le village.",
+      "medium": "Huile sur toile"
+    },
+    "23": {
+      "title": "Café au coin de la rue",
+      "description": "Sur des tons de bleu profond, les murs patinés d’une rue européenne laissent deviner le passage du temps. Des passants s’y promènent.",
+      "medium": "Huile sur toile"
+    },
+    "24": {
+      "title": "Le chemin du retour",
+      "description": "Un sentier traverse la verdure et mène au village. Les jeux d’ombre et de lumière évoquent la douceur du retour chez soi.",
+      "medium": "Huile sur toile"
+    },
+    "25": {
+      "title": "Le jardin des rêves heureux",
+      "description": "Des collines, des fleurs et des animaux peuplent un parc imaginaire où les enfants peuvent jouer en liberté.",
+      "medium": "Huile sur toile"
+    },
+    "26": {
+      "title": "Les sommets au soleil",
+      "description": "Les silhouettes puissantes des montagnes se détachent sous le soleil, entre ciel bleu et nuages blancs.",
+      "medium": "Huile sur toile"
+    },
+    "27": {
+      "title": "Murmures d’automne",
+      "description": "Des promeneurs longent une clôture dans le jardin. Les couleurs intenses des feuilles tombées donnent à la scène son calme automnal.",
+      "medium": "Huile sur toile"
+    },
+    "28": {
+      "title": "Symphonie urbaine",
+      "description": "À la gare, la ville s’anime dès le matin. Le jaune contraste avec le violet des bâtiments.",
+      "medium": "Huile sur toile"
+    },
+    "29": {
+      "title": "Après-midi d’été",
+      "description": "Deux amoureux se reposent sur une colline. Les nuages colorés semblent coiffer la jeune femme d’un chapeau de rêve.",
+      "medium": "Huile sur toile"
+    },
+    "30": {
+      "title": "Le refuge secret",
+      "description": "Des enfants avancent main dans la main sur un sentier coloré. Les tons francs font renaître le souvenir des jardins secrets de l’enfance.",
+      "medium": "Huile sur toile"
+    },
+    "31": {
+      "title": "Jeux sur le rivage",
+      "description": "Des enfants pêchent et jouent près d’un bateau, dans la douceur d’un après-midi d’été.",
+      "medium": "Huile sur toile"
+    },
+    "32": {
+      "title": "Les plaisirs des sources chaudes",
+      "description": "Entourées de montagnes, les sources du Spring City Resort de Beitou invitent au repos et redonnent de l’énergie.",
+      "medium": "Huile sur toile"
+    },
+    "33": {
+      "title": "Un après-midi aux sources",
+      "description": "Un personnage vu de dos regarde au loin. Les tons doux et les contours estompés évoquent le calme d’un bain thermal.",
+      "medium": "Huile sur toile"
+    },
+    "34": {
+      "title": "Souvenir d’un village allemand",
+      "description": "Les maisons s’étagent à flanc de montagne. Le jaune vif des champs de colza donne de l’éclat au paysage.",
+      "medium": "Huile sur toile"
+    },
+    "35": {
+      "title": "Le jardin secret",
+      "description": "Des femmes se promènent et se parlent à voix basse. Une théière et des douceurs attendent les visiteurs.",
+      "medium": "Huile sur toile"
+    },
+    "36": {
+      "title": "Concert sous les arbres",
+      "description": "Des musiciens en costume jouent sous les feuillages. Les couleurs vives et le mouvement du pinceau restituent la joie du concert.",
+      "medium": "Huile sur toile"
+    },
+    "37": {
+      "title": "Le jardin secret en été",
+      "description": "Des femmes aux visages abrités par des chapeaux se promènent dans le jardin. L’épaisseur de la peinture donne vie à cette scène d’amitié.",
+      "medium": "Huile sur toile"
+    },
+    "38": {
+      "title": "Une apparition au Moyen-Orient",
+      "description": "Le regard profond d’une jeune fille vêtue de soie et la finesse de sa tenue évoquent une rose qui s’ouvre dans le désert.",
+      "medium": "Huile sur toile"
+    },
+    "39": {
+      "title": "Le rameau de la paix",
+      "description": "Dans la lumière du soleil, une jeune fille tient un rameau d’olivier. Son geste porte un souhait de paix.",
+      "medium": "Huile sur toile"
+    },
+    "40": {
+      "title": "Rituel du matin",
+      "description": "Le café, le pain, les journaux et la conversation composent une scène matinale aux couleurs chaudes.",
+      "medium": "Huile sur toile"
+    },
+    "41": {
+      "title": "Méditation à la campagne",
+      "description": "Un homme songe au milieu de la verdure. Le chemin qui mène au village prolonge la tranquillité de ses pensées.",
+      "medium": "Huile sur toile"
+    },
+    "42": {
+      "title": "La torera à l’épée",
+      "description": "Dans la poussière jaune de l’arène, une torera attend, immobile et le regard ferme.",
+      "medium": "Huile sur toile"
+    },
+    "43": {
+      "title": "Le torero à la cape rouge",
+      "description": "La cape rouge flamboie sur l’habit noir du torero. Son attitude traduit sa détermination.",
+      "medium": "Huile sur toile"
+    },
+    "44": {
+      "title": "Un après-midi à la Grande Jatte",
+      "description": "Dans cette étude d’après Seurat, la touche pointilliste anime l’herbe de la berge, les costumes colorés et les barques.",
+      "medium": "Huile sur toile"
+    },
+    "45": {
+      "title": "La dame à l’ombrelle",
+      "description": "Coiffée d’un chapeau fleuri, une femme tient une ombrelle jaune dont la courbe évoque un bras protecteur.",
+      "medium": "Huile sur toile"
+    },
+    "46": {
+      "title": "Le gentleman qui pèle un fruit",
+      "description": "Sur un fond de mur violet, un homme en gilet se concentre sur le fruit qu’il pèle, avec des gestes tranquilles.",
+      "medium": "Huile sur toile"
+    },
+    "47": {
+      "title": "La dame à l’éventail",
+      "description": "Dans cette étude d’après Matisse, des couleurs éclatantes et des touches vigoureuses donnent à la cour une atmosphère à la fois vive et détendue.",
+      "medium": "Huile sur toile"
+    },
+    "48": {
+      "title": "La classe de ballet",
+      "description": "Dans cette étude d’après Degas, un vieux professeur guide des jeunes danseuses en robe blanche et chaussons rouges dans une salle ensoleillée.",
+      "medium": "Huile sur toile"
+    },
+    "49": {
+      "title": "Symphonie joyeuse",
+      "description": "Des touches amples saisissent l’orchestre en pleine exécution. Les notes semblent danser avec le mouvement des musiciens.",
+      "medium": "Huile sur toile"
+    },
+    "50": {
+      "title": "Le bal de la nature",
+      "description": "Fleurs et papillons dansent ensemble. Les contrastes de couleurs et la mobilité des touches traduisent l’élan du printemps.",
+      "medium": "Huile sur toile"
+    },
+    "51": {
+      "title": "Par la fenêtre en plein soleil",
+      "description": "Une composition épurée et des couleurs chaudes donnent du relief à cette vue presque abstraite, baignée de chaleur estivale.",
+      "medium": "Huile sur toile"
+    },
+    "52": {
+      "title": "La ferme heureuse",
+      "description": "Des maisons de ferme, des animaux et des champs de blé doré composent un paisible paysage d’été.",
+      "medium": "Huile sur toile"
+    },
+    "53": {
+      "title": "Rêve de jungle urbaine",
+      "description": "Des couleurs contrastées font dialoguer les bâtiments et la végétation et donnent son rythme à la vie citadine.",
+      "medium": "Huile sur toile"
+    },
+    "54": {
+      "title": "La fête des couleurs",
+      "description": "Les couleurs primaires découpent l’espace. Les fruits semblent réunis pour une fête.",
+      "medium": "Huile sur toile"
+    },
+    "55": {
+      "title": "Le frémissement de l’âme",
+      "description": "Le jaune et le bleu tourbillonnent tandis qu’un arc rouge accentue le mouvement de cet espace mystérieux.",
+      "medium": "Huile sur toile"
+    },
+    "56": {
+      "title": "Improvisation sur la Seine",
+      "description": "Sur un fond bleu, les contours blancs des bâtiments suggèrent un après-midi à Paris. L’abstraction garde ici quelque chose de la touche impressionniste.",
+      "medium": "Huile sur toile"
+    },
+    "57": {
+      "title": "Instant de quiétude",
+      "description": "Des porcelaines et des pommes jaunes se détachent sur un fond bleu profond dans une composition dépouillée.",
+      "medium": "Huile sur toile"
+    },
+    "58": {
+      "title": "Au fil de l’après-midi",
+      "description": "Les fruits et le vase prennent du relief dans la lumière du soleil. Leurs tons chauds évoquent un après-midi lumineux et nonchalant.",
+      "medium": "Huile sur toile"
+    },
+    "59": {
+      "title": "Fruits en abondance",
+      "description": "Des pommes rouges et des oranges couvrent la table de bois. La matière de la peinture donne sa chaleur à cette image d’abondance.",
+      "medium": "Huile sur toile"
+    },
+    "60": {
+      "title": "Les couleurs de la vie",
+      "description": "Les pommes vertes répondent aux fleurs éclatantes. Leurs couleurs contrastées traduisent la vitalité et le goût de vivre.",
+      "medium": "Huile sur toile"
+    },
+    "61": {
+      "title": "Dialogue en nature morte",
+      "description": "Sur la table, les couleurs du pot de terre et des fruits se répondent, évoquant la paix et la continuité de la vie.",
+      "medium": "Huile sur toile"
+    },
+    "62": {
+      "title": "Rhapsodie d’été",
+      "description": "Les fleurs d’un rouge ardent et les couleurs intenses retiennent la chaleur de l’été et l’énergie de la jeunesse.",
+      "medium": "Huile sur toile"
+    },
+    "63": {
+      "title": "Festin de fleurs",
+      "description": "Feuillages, fleurs et fruits se mêlent dans les couleurs du plein été, évoquant la chaleur du soleil et le parfum des floraisons.",
+      "medium": "Huile sur toile"
+    },
+    "64": {
+      "title": "La vie en fleurs",
+      "description": "Les roses et les tulipes se détachent sur le vase bleu. Les empâtements donnent du relief aux fleurs et une impression de chaleur et d’espoir.",
+      "medium": "Huile sur toile"
+    },
+    "65": {
+      "title": "Le calme près de la fenêtre",
+      "description": "Une lumière douce tombe sur les plantes et les livres près de la fenêtre. Quelques touches simples suffisent à rendre le calme de la pièce.",
+      "medium": "Huile sur toile"
+    },
+    "66": {
+      "title": "Après-midi d’été",
+      "description": "Les fleurs et une bouteille immobile partagent la lumière vive d’un après-midi tranquille.",
+      "medium": "Huile sur toile"
+    },
+    "67": {
+      "title": "La langueur de l’après-midi",
+      "description": "Des fleurs et un personnage au repos se détachent sur un fond bleu, dans une atmosphère intime et paisible.",
+      "medium": "Huile sur toile"
+    },
+    "68": {
+      "title": "Fleurs d’été épanouies",
+      "description": "De larges plages de couleur et des touches épaisses font surgir un panier de fleurs dans toute la vigueur de l’été.",
+      "medium": "Huile sur toile"
+    },
+    "69": {
+      "title": "Un coin fleuri",
+      "description": "Quelques touches de vert ponctuent un rouge dominant. Leur contraste exprime le plaisir de découvrir la beauté du quotidien.",
+      "medium": "Huile sur toile"
+    },
+    "70": {
+      "title": "D’une génération à l’autre",
+      "description": "L’œuvre évoque la tendresse entre grands-parents et petits-enfants.",
+      "medium": "Huile sur toile"
+    },
+    "71": {
+      "title": "Prendre la chance dans ses filets",
+      "description": "Le filet symbolise la chance que l’on espère recueillir pour toute l’année.",
+      "medium": "Huile sur toile"
+    },
+    "72": {
+      "title": "La lectrice",
+      "description": "Un moment de calme et d’attention, saisi pendant la lecture.",
+      "medium": "Huile sur toile"
+    },
+    "73": {
+      "title": "Dialogue de pommes et d’oranges",
+      "description": "La composition fait dialoguer les oranges et les pommes.",
+      "medium": "Huile sur toile"
+    },
+    "100": {
+      "title": "Pêche au bord de l’eau tranquille",
+      "description": "Le jaune vif du pont contraste avec les remous bleus de la rivière. Dans la paix de l’après-midi, un pêcheur solitaire attend au rythme de l’eau.",
+      "medium": "Huile sur toile"
+    },
+    "101": {
+      "title": "Murmures du chemin de campagne",
+      "description": "Les touches épaisses donnent vie aux champs de blé dorés et au couple qui s’y promène. La lumière rappelle la liberté et la beauté simple d’une marche à travers la campagne.",
+      "medium": "Huile sur toile"
+    }
+  },
+  "exhibitions": {
+    "24b97916-c394-422f-bdea-626a6fb9f3b6": {
+      "title": "Au fil des ans, la lumière — exposition personnelle de Belinda FC Lo",
+      "description": "En 2024, la peintre Belinda FC Lo a exposé à la bibliothèque Rinconada de Palo Alto une sélection d’œuvres nourries de sa vie à Taïwan et aux États-Unis. Des merveilles géothermiques de Yellowstone à la tendresse d’une mère pour son enfant, elle saisit à l’huile sur toile ce qui scintille dans la lumière et dans le souvenir. Les tableaux invitent à parcourir aussi bien la grandeur de la nature que la beauté discrète et durable de l’esprit humain.",
+      "venue": "Bibliothèque Rinconada",
+      "location": "1213 Newell Rd, Palo Alto, CA 94303",
+      "country": "États-Unis"
+    },
+    "2bc9a0f4-aa8e-4ba2-a52f-ea327fc5da19": {
+      "title": "Voyage romantique — exposition personnelle de Belinda FC Lo",
+      "description": "Voyage romantique\n\nCette exposition personnelle de 2024 réunit des huiles que Belinda FC Lo a peintes jusqu’en 2024 inclus. À la manière d’un carnet de voyage, elles font découvrir le regard romantique que l’artiste porte sur le monde à travers sa touche impressionniste.\n\nLa sélection puise dans ses premières années, particulièrement fécondes. Aux paysages paisibles des montagnes taïwanaises répondent des scènes rapportées de ses voyages aux États-Unis. Un chemin de campagne inondé de soleil, un instant de calme dans une ville côtière : dans l’ordinaire comme dans l’exceptionnel, l’artiste trouve matière à s’émerveiller. Étape importante de son parcours, cette exposition témoigne de sa maîtrise de la lumière et de sa façon de faire durer sur la toile la beauté fugitive d’un lieu.",
+      "venue": "Mairie du district central de Taichung",
+      "location": "Centre d’art de la mairie du district central, Taichung, Taïwan",
+      "country": "Taïwan"
+    },
+    "5343f45e-87f9-4460-b51a-8076d28db1b9": {
+      "title": "Dialogue avec la nature — les huiles de Belinda FC Lo",
+      "description": "En février 2026, la bibliothèque de Los Altos accueille une exposition personnelle de Belinda FC Lo. Les œuvres choisies explorent le lien entre les lieux et la mémoire. Des sommets verdoyants de Taïwan enveloppés de brume aux paysages dorés des parcs nationaux américains, la touche vive de l’artiste retient la beauté fugitive de la nature. Ce voyage entre deux cultures rapproche les paysages ruraux de son pays natal des sites grandioses découverts au fil de ses séjours aux États-Unis.",
+      "venue": "Bibliothèque de Los Altos (comté de Santa Clara)",
+      "location": "13 S San Antonio Rd, Los Altos, CA 94022",
+      "country": "États-Unis"
+    },
+    "69036fc8-66be-4667-aaa8-a173c75288ef": {
+      "title": "Scintillements au soleil — exposition à la bibliothèque de Saratoga",
+      "description": "En 2025, Belinda FC Lo a fait entrer la lumière et la couleur à la bibliothèque de Saratoga avec son exposition personnelle « Scintillements au soleil ». Les 15 huiles choisies relient les deux terres où l’artiste se sent chez elle : les paysages verdoyants de Taïwan et les étendues dorées de la Californie.\n\nChacune de ces œuvres célèbre un éclat passager, de la lumière matinale qui danse sur les eaux calmes d’un port aux rayons qui filtrent à travers les feuilles d’un chemin de campagne. La touche impressionniste de Belinda invite à ralentir pour goûter la beauté simple de ces scènes. La patience d’un pêcheur au bord de l’eau comme la chaleur d’une étreinte familiale témoignent du même sentiment de paix et d’un profond amour de la vie.",
+      "venue": "Bibliothèque de Saratoga (comté de Santa Clara)",
+      "location": "13650 Saratoga Avenue, Saratoga, CA 95070",
+      "country": "États-Unis"
+    },
+    "7cccd4b2-6349-48a8-b229-a0503473ab2d": {
+      "title": "La quiétude retrouvée — première exposition personnelle de Belinda FC Lo",
+      "description": "Cette première exposition personnelle, présentée en 2023, marque les débuts publics de la peintre Belinda FC Lo. Entièrement consacrée aux œuvres achevées en 2022 et avant cette date, elle permet de suivre ses années de formation.\n\nDes études de natures mortes aux paysages de Taïwan chargés d’émotion, on y découvre ses premières explorations du monde naturel et sa maîtrise grandissante de l’huile. Dès ces tableaux, lumière et émotion occupent une place centrale. Cette première exposition retrace les années de travail et d’observation silencieuse qui ont façonné sa manière impressionniste.",
+      "venue": "Mairie du district central de Taichung",
+      "location": "Centre d’art de la mairie du district central, Taichung, Taïwan",
+      "country": "Taïwan"
+    },
+    "be4bca82-ec81-4196-8375-9c914e6b24a5": {
+      "title": "Reflets sur l’eau — fidèle à l’élan des débuts",
+      "description": "Dans cette exposition personnelle qui marque une étape importante de son parcours, Belinda FC Lo réunit 73 peintures à l’huile. Les « reflets sur l’eau » évoquent les jeux changeants de la lumière qui caractérisent sa peinture impressionniste. La seconde partie du titre traduit une fidélité à son désir premier de saisir l’âme de chaque sujet.\n\nLes tableaux sont nés de sa vie à Taïwan et de ses voyages aux États-Unis, depuis les sommets brumeux de son pays natal jusqu’aux paysages dorés des parcs nationaux américains. Les 73 œuvres forment un carnet visuel nourri par des années d’observation attentive. Des études de fleurs les plus intimes aux vastes paysages, l’artiste cherche dans le quotidien ces instants où la beauté affleure.",
+      "venue": "Centre artistique des districts de Tun, Taichung, galerie A",
+      "location": "201 Daxing Rd, district de Taiping, Taichung 411012",
+      "country": "Taïwan"
+    }
+  },
+  "about": {
+    "19e283de-b9a6-4f3f-89d0-3affd97ac3f0": {
+      "bio": "Belinda FC Lo est une artiste peintre qui explore à l’huile les liens entre lumière, couleur et émotion. Installée à Taïwan, elle puise son inspiration dans la nature, dans les montagnes verdoyantes et les paysages ruraux paisibles de son île, ainsi que dans les sites très divers qu’elle a découverts au cours de ses nombreux voyages aux États-Unis.\n\nÀ une technique classique, Belinda associe un regard contemporain sur la composition. Ses tableaux invitent le regard à s’attarder et à nouer un lien personnel avec le sujet. L’attention qu’elle porte aux détails donne à chaque toile un caractère à la fois intime et intemporel.\n\nFormée à la peinture à l’huile traditionnelle, elle a développé une manière personnelle où le réalisme s’allie à une délicate sensibilité impressionniste. Sa palette traduit le caractère des lieux traversés, des sommets brumeux de Taïwan aux horizons dorés de l’Ouest américain.\n\nSes œuvres ont été exposées dans des galeries à Taïwan et dans la région de la baie de San Francisco, notamment dans ses bibliothèques. Elles figurent dans des collections privées à travers le monde."
+    }
+  }
+}

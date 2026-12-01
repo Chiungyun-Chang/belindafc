@@ -1,0 +1,80 @@
+{
+    "nav": {
+        "work": "Obras",
+        "exhibitions": "Exposições",
+        "about": "A artista",
+        "contact": "Contacto",
+        "admin": "Administração",
+        "artistRole": "Pintora a óleo",
+        "language": "Idioma",
+        "openMenu": "Abrir menu",
+        "closeMenu": "Fechar menu"
+    },
+    "home": {
+        "title": "Galeria",
+        "all": "Todas as obras",
+        "categories": {
+            "featured": "Obras em destaque",
+            "americanHorizons": "Horizontes da América",
+            "formosa": "Ecos de Formosa",
+            "globalChronicles": "Crónicas do mundo",
+            "fragmentsOfLife": "Fragmentos de vida",
+            "masterStudies": "Estudos dos mestres"
+        },
+        "empty": "Não há obras nesta categoria."
+    },
+    "exhibitions": {
+        "title": "Exposições",
+        "backToExhibitions": "Voltar às exposições",
+        "notFound": "Exposição não encontrada.",
+        "learnMore": "Saber mais",
+        "installationView": "Vistas da exposição",
+        "currentUpcoming": "Exposições atuais e futuras",
+        "past": "Exposições anteriores",
+        "country": {
+            "Taiwan": "Taiwan",
+            "USA": "Estados Unidos"
+        },
+        "featuredCount": "Obras em destaque: {count}",
+        "empty": "Ainda não há exposições disponíveis.",
+        "photoAlt": "{title}, vista da exposição {number}"
+    },
+    "about": {
+        "title": "A artista",
+        "artistStatement": "Palavras da artista",
+        "portrait": "Retrato de Belinda FC Lo",
+        "unavailable": "A biografia da artista está de momento indisponível."
+    },
+    "work": {
+        "backToWork": "Voltar às obras",
+        "contactMessage": "Escreva-nos para partilhar as suas inspirações artísticas ou para saber mais sobre uma obra em particular. Teremos todo o gosto em receber a sua mensagem.",
+        "inquire": "Pedir informações sobre esta obra",
+        "notFound": "Obra não encontrada."
+    },
+    "common": {
+        "loading": "A carregar…",
+        "error": "Erro",
+        "notFound": "Página não encontrada",
+        "returnHome": "Voltar à galeria",
+        "siteDescription": "Sítio oficial de Belinda FC Lo. Conheça as suas coleções e um percurso de 25 anos de pintura expressiva a óleo."
+    },
+    "footer": {
+        "copyright": "© {year} Belinda FC Lo. Todos os direitos reservados."
+    },
+    "contact": {
+        "directEmail": "Também pode escrever diretamente para",
+        "title": "Contacto",
+        "subtitle": "Terei todo o gosto em receber a sua mensagem, seja para conversar sobre uma obra, fazer uma encomenda ou simplesmente dizer olá.",
+        "name": "Nome",
+        "namePlaceholder": "O seu nome",
+        "email": "E-mail",
+        "emailPlaceholder": "O seu endereço de e-mail",
+        "question": "Mensagem",
+        "questionPlaceholder": "Escreva a sua mensagem…",
+        "submit": "Enviar mensagem",
+        "submitting": "A enviar…",
+        "successTitle": "Mensagem enviada",
+        "successDescription": "Agradeço a sua mensagem. Responderei em breve.",
+        "sendError": "Não foi possível enviar a mensagem. Tente novamente mais tarde."
+    }
+}

@@ -16,8 +16,8 @@ const CATEGORIES = [
 ];
 
 const Index = () => {
-  const { data: paintings, isLoading } = usePaintings();
   const { lang, t } = useLanguage();
+  const { data: paintings, isLoading } = usePaintings(lang);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [shuffledPaintings, setShuffledPaintings] = useState<Painting[]>([]);
 
@@ -93,7 +93,7 @@ const Index = () => {
                   <div className="w-full bg-gray-50">
                     <img
                       src={getThumbnailUrl(heroPainting.image_url)}
-                      alt={localizedText(lang, 'paintings', heroPainting, 'title')}
+                      alt={localizedText(lang, heroPainting, 'title')}
                       className="w-full h-auto transition-transform duration-700 group-hover:scale-105"
                       loading="eager"
                     />
@@ -102,7 +102,7 @@ const Index = () => {
                         className={lang === 'tw' ? "text-xl tracking-widest mb-1" : "text-lg tracking-widest uppercase font-light mb-1"}
                         style={lang === 'tw' ? { fontFamily: '"Songti TC", "Noto Serif TC", serif' } : undefined}
                       >
-                        {localizedText(lang, 'paintings', heroPainting, 'title')}
+                        {localizedText(lang, heroPainting, 'title')}
                       </h3>
                       <p className="text-sm font-light tracking-wide opacity-80">{heroPainting.year}</p>
                     </div>
@@ -119,7 +119,7 @@ const Index = () => {
                     <div className="w-full bg-gray-50">
                       <img
                         src={getThumbnailUrl(painting.image_url)}
-                        alt={localizedText(lang, 'paintings', painting, 'title')}
+                        alt={localizedText(lang, painting, 'title')}
                         className="w-full h-auto transition-transform duration-700 group-hover:scale-105"
                         loading="lazy"
                       />
@@ -128,7 +128,7 @@ const Index = () => {
                           className={lang === 'tw' ? "text-base tracking-widest mb-1" : "text-sm tracking-widest uppercase font-light mb-1"}
                           style={lang === 'tw' ? { fontFamily: '"Songti TC", "Noto Serif TC", serif' } : undefined}
                         >
-                          {localizedText(lang, 'paintings', painting, 'title')}
+                          {localizedText(lang, painting, 'title')}
                         </h3>
                         <p className="text-xs font-light tracking-wide opacity-80">{painting.year}</p>
                       </div>

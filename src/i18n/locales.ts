@@ -5,9 +5,17 @@ export const locales = {
   ja: { name: "日本語", tag: "ja", dir: "ltr" },
   hi: { name: "हिन्दी", tag: "hi", dir: "ltr" },
   ar: { name: "العربية", tag: "ar", dir: "rtl" },
+  fr: { name: "Français", tag: "fr", dir: "ltr" },
+  de: { name: "Deutsch", tag: "de", dir: "ltr" },
+  it: { name: "Italiano", tag: "it", dir: "ltr" },
+  pt: { name: "Português", tag: "pt-PT", dir: "ltr" },
 } as const;
 
 export type Language = keyof typeof locales;
+export type TranslationLanguage = Exclude<Language, "en" | "tw">;
+export const translationLanguages = (Object.keys(locales) as Language[]).filter(
+  (lang): lang is TranslationLanguage => lang !== "en" && lang !== "tw",
+);
 
 export function isLanguage(value: string | undefined): value is Language {
   return value != null && Object.prototype.hasOwnProperty.call(locales, value);

@@ -4,8 +4,8 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import { localizedText } from "@/i18n/catalog";
 
 const About = () => {
-  const { data: about, isLoading } = useAbout();
   const { t, lang } = useLanguage();
+  const { data: about, isLoading } = useAbout(lang);
 
   if (isLoading) {
     return (
@@ -22,8 +22,8 @@ const About = () => {
     );
   }
 
-  const bio = about && localizedText(lang, 'about', about, 'bio');
-  const artistStatement = about && localizedText(lang, 'about', about, 'artist_statement');
+  const bio = about && localizedText(lang, about, 'bio');
+  const artistStatement = about && localizedText(lang, about, 'artist_statement');
 
   const profileImage = about?.profile_image_url;
 

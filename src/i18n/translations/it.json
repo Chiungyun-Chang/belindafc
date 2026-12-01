@@ -1,0 +1,80 @@
+{
+  "nav": {
+    "work": "Opere",
+    "exhibitions": "Mostre",
+    "about": "L’artista",
+    "contact": "Contatti",
+    "admin": "Amministrazione",
+    "artistRole": "Pittrice a olio",
+    "language": "Lingua",
+    "openMenu": "Apri il menu",
+    "closeMenu": "Chiudi il menu"
+  },
+  "home": {
+    "title": "Galleria",
+    "all": "Tutte",
+    "categories": {
+      "featured": "In evidenza",
+      "americanHorizons": "Orizzonti americani",
+      "formosa": "Echi di Formosa",
+      "globalChronicles": "Cronache dal mondo",
+      "fragmentsOfLife": "Frammenti di vita",
+      "masterStudies": "Studi dai maestri"
+    },
+    "empty": "Nessun dipinto in questa categoria."
+  },
+  "exhibitions": {
+    "title": "Mostre",
+    "backToExhibitions": "Torna alle mostre",
+    "notFound": "Mostra non trovata.",
+    "learnMore": "Scopri di più",
+    "installationView": "Veduta dell’allestimento",
+    "currentUpcoming": "Mostre in corso e in programma",
+    "past": "Mostre passate",
+    "country": {
+      "Taiwan": "Taiwan",
+      "USA": "Stati Uniti"
+    },
+    "featuredCount": "Opere in evidenza: {count}",
+    "empty": "Al momento non ci sono mostre da visualizzare.",
+    "photoAlt": "{title}, veduta della mostra {number}"
+  },
+  "about": {
+    "title": "L’artista",
+    "artistStatement": "La mia ricerca artistica",
+    "portrait": "Ritratto di Belinda FC Lo",
+    "unavailable": "La biografia dell’artista non è al momento disponibile."
+  },
+  "work": {
+    "backToWork": "Torna alle opere",
+    "contactMessage": "Scrivici per condividere uno spunto artistico o per chiedere informazioni su un’opera. Saremo felici di ricevere il tuo messaggio.",
+    "inquire": "Chiedi informazioni su quest’opera",
+    "notFound": "Dipinto non trovato."
+  },
+  "common": {
+    "loading": "Caricamento…",
+    "error": "Errore",
+    "notFound": "Pagina non trovata",
+    "returnHome": "Torna alla galleria",
+    "siteDescription": "Il sito ufficiale di Belinda FC Lo presenta dipinti a olio e raccolte di opere che raccontano 25 anni di ricerca espressiva."
+  },
+  "footer": {
+    "copyright": "© {year} Belinda FC Lo. Tutti i diritti riservati."
+  },
+  "contact": {
+    "directEmail": "Scrivi direttamente a",
+    "title": "Scrivimi",
+    "subtitle": "Mi fa piacere avere tue notizie. Puoi scrivermi se ti interessa un’opera, vuoi commissionare un dipinto o semplicemente farmi un saluto.",
+    "name": "Nome",
+    "namePlaceholder": "Il tuo nome",
+    "email": "Email",
+    "emailPlaceholder": "nome@esempio.it",
+    "question": "Domanda",
+    "questionPlaceholder": "Che cosa vorresti sapere?",
+    "submit": "Invia messaggio",
+    "submitting": "Invio in corso…",
+    "successTitle": "Messaggio inviato",
+    "successDescription": "Grazie per avermi scritto. Ti risponderò presto.",
+    "sendError": "Non è stato possibile inviare il messaggio. Riprova più tardi."
+  }
+}

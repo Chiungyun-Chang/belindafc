@@ -1,3 +1,4 @@
+import type { Language } from "@/i18n/locales";
 import { readGallery, tursoEnabled } from "@/lib/gallery";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -19,11 +20,12 @@ export interface Painting {
   updated_at: string;
 }
 
-export const usePaintings = () => {
+export const usePaintings = (lang?: Language, enabled = true) => {
   return useQuery({
-    queryKey: ["paintings"],
+    enabled,
+    queryKey: ["paintings", lang ?? "originals"],
     queryFn: async () => {
-      if (tursoEnabled) return readGallery<Painting[]>("paintings");
+      if (tursoEnabled) return readGallery<Painting[]>("paintings", undefined, lang);
       const { data, error } = await supabase
         .from("paintings")
         .select("*")
@@ -37,11 +39,11 @@ export const usePaintings = () => {
   });
 };
 
-export const usePainting = (id: string) => {
+export const usePainting = (id: string, lang?: Language) => {
   return useQuery({
-    queryKey: ["painting", id],
+    queryKey: ["painting", id, lang ?? "originals"],
     queryFn: async () => {
-      if (tursoEnabled) return readGallery<Painting | null>("paintings", id);
+      if (tursoEnabled) return readGallery<Painting | null>("paintings", id, lang);
       const { data, error } = await supabase
         .from("paintings")
         .select("*")

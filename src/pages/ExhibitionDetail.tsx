@@ -14,8 +14,8 @@ import { parseLocalDate, formatROCDate } from "@/utils/dateUtils";
 
 const ExhibitionDetail = () => {
   const { id } = useParams<{ id: string }>();
-  const { data: exhibition, isLoading } = useExhibition(id || "");
   const { t, lang } = useLanguage();
+  const { data: exhibition, isLoading } = useExhibition(id || "", lang);
 
   // Use photos directly from the hook which handles sorting
   const sortedPhotos = exhibition?.exhibition_photos || [];
@@ -76,10 +76,10 @@ const ExhibitionDetail = () => {
     );
   }
 
-  const title = localizedText(lang, 'exhibitions', exhibition, 'title');
-  const description = localizedText(lang, 'exhibitions', exhibition, 'description');
-  const venue = localizedText(lang, 'exhibitions', exhibition, 'venue');
-  const location = localizedText(lang, 'exhibitions', exhibition, 'location');
+  const title = localizedText(lang, exhibition, 'title');
+  const description = localizedText(lang, exhibition, 'description');
+  const venue = localizedText(lang, exhibition, 'venue');
+  const location = localizedText(lang, exhibition, 'location');
   const dateRange = formatDateRange();
 
   return (

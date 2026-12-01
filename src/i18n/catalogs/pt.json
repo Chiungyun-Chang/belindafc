@@ -1,0 +1,428 @@
+{
+  "paintings": {
+    "1": {
+      "title": "O tesouro de Yellowstone",
+      "description": "O azul vivo das nascentes termais de Yellowstone contrasta com os tons da rocha e da floresta em redor.",
+      "medium": "Óleo sobre tela"
+    },
+    "2": {
+      "title": "Um encontro na adega",
+      "description": "Na adega de Monte Bello, as pinceladas espessas e as cores intensas evocam o calor de um passeio a dois, sem pressa.",
+      "medium": "Óleo sobre tela"
+    },
+    "3": {
+      "title": "Recordações de São Francisco",
+      "description": "Ao pôr do sol, o vermelho alaranjado da ponte Golden Gate destaca-se contra o mar dourado. Na margem, um casal abraçado contempla a paisagem.",
+      "medium": "Óleo sobre tela"
+    },
+    "4": {
+      "title": "Um encontro à beira da falésia",
+      "description": "Na estrada costeira 17-Mile Drive, na Califórnia, dois namorados encontram-se junto do cipreste solitário conhecido como Lone Cypress. A cor viva e a espessura da tinta dão à paisagem a intensidade do encontro.",
+      "medium": "Óleo sobre tela"
+    },
+    "5": {
+      "title": "As casas coloridas do porto de Keelung",
+      "description": "As fachadas de várias cores refletem-se nas águas do porto. O azul do mar e o branco das embarcações atracadas acentuam a quietude da cena.",
+      "medium": "Óleo sobre tela"
+    },
+    "6": {
+      "title": "Paisagem do Königssee",
+      "description": "Os montes refletem-se na superfície do lago Königssee. Uma pequena embarcação desliza devagar pela água tranquila.",
+      "medium": "Óleo sobre tela"
+    },
+    "7": {
+      "title": "Costa dourada ao nascer do sol",
+      "description": "A primeira luz da manhã tinge o mar de azul. Camadas espessas de tinta dão relevo às rochas da costa e acentuam a serenidade da hora.",
+      "medium": "Óleo sobre tela"
+    },
+    "8": {
+      "title": "Clarão da manhã nas falésias",
+      "description": "Flores de um vermelho intenso brotam entre as rochas de uma alta falésia. A sua presença dá vida à paisagem e realça a força da costa.",
+      "medium": "Óleo sobre tela"
+    },
+    "9": {
+      "title": "Passeio à beira do lago",
+      "description": "O sol espreita por entre as folhas e desenha sombras no caminho. A água cintila junto ao trilho, no ar perfumado da margem.",
+      "medium": "Óleo sobre tela"
+    },
+    "10": {
+      "title": "Horas serenas",
+      "description": "Duas pessoas remam à sombra das árvores. As cores vivas e as pinceladas soltas acompanham o ritmo tranquilo do barco no lago.",
+      "medium": "Óleo sobre tela"
+    },
+    "11": {
+      "title": "Sonho mediterrânico",
+      "description": "Em Antália, na Turquia, o azul do mar, as oliveiras e as casas brancas unem a montanha e a costa numa paisagem mediterrânica.",
+      "medium": "Óleo sobre tela"
+    },
+    "12": {
+      "title": "A alegria de contemplar o mar",
+      "description": "Numa falésia, uma mãe brinca com as filhas diante das velas brancas no horizonte. A brincadeira deixa ver o afeto que as une.",
+      "medium": "Óleo sobre tela"
+    },
+    "13": {
+      "title": "Quietude à beira do lago",
+      "description": "De um barco, uma mãe e a criança observam os cisnes na água. Os tons suaves dão intimidade a esse momento.",
+      "medium": "Óleo sobre tela"
+    },
+    "14": {
+      "title": "Uma vila de sonho junto ao rio",
+      "description": "O sol ilumina os telhados vermelhos e faz cintilar o rio. A tinta espessa e as cores intensas envolvem a vila no calor de uma tarde tranquila.",
+      "medium": "Óleo sobre tela"
+    },
+    "15": {
+      "title": "No limiar do sonho",
+      "description": "Duas figuras olham uma para a outra contra um fundo azul-escuro. A simetria sugere um diálogo interior em que se esbate a fronteira entre realidade e ilusão.",
+      "medium": "Óleo sobre tela"
+    },
+    "16": {
+      "title": "Elefantes no Masai Mara",
+      "description": "Uma família de elefantes atravessa a savana dourada em busca de água. A cria segue de perto a mãe, por entre as pinceladas vigorosas que desenham a pradaria africana.",
+      "medium": "Óleo sobre tela"
+    },
+    "17": {
+      "title": "Uma tarde no vale silencioso",
+      "description": "Uma ribeira serpenteia pelo vale e reflete o céu. As cores saturadas dão profundidade à serenidade da paisagem de montanha.",
+      "medium": "Óleo sobre tela"
+    },
+    "18": {
+      "title": "Passeio de primavera em Alishan",
+      "description": "Um comboio vermelho atravessa as cerejeiras em flor. As cores frescas e luminosas associam a viagem à esperança e à alegria da primavera.",
+      "medium": "Óleo sobre tela"
+    },
+    "19": {
+      "title": "Onde nascem os sonhos",
+      "description": "Três crianças, sentadas ao ar livre, conversam sobre os seus sonhos. As linhas simples mostram como estão à vontade naquela paisagem.",
+      "medium": "Óleo sobre tela"
+    },
+    "20": {
+      "title": "A colheita das líchias",
+      "description": "Sob as árvores de fruto, uma família de agricultores apanha as líchias. O trabalho partilhado transmite a alegria da abundância e o apego à vida no campo.",
+      "medium": "Óleo sobre tela"
+    },
+    "21": {
+      "title": "Alvorada na floresta",
+      "description": "A primeira luz alcança as árvores e as flores vermelhas da floresta de montanha. A intensidade da cor preserva a calma do amanhecer.",
+      "medium": "Óleo sobre tela"
+    },
+    "22": {
+      "title": "Amanhecer na aldeia de montanha",
+      "description": "A luz quente da aurora chega à aldeia. O fumo das cozinhas eleva-se por entre as casas, sinal de um dia que começa.",
+      "medium": "Óleo sobre tela"
+    },
+    "23": {
+      "title": "Café na esquina",
+      "description": "Numa esquina europeia, o azul intenso une os muros marcados pelo tempo e os transeuntes que passeiam sem pressa.",
+      "medium": "Óleo sobre tela"
+    },
+    "24": {
+      "title": "O caminho de casa",
+      "description": "Um trilho serpenteia por entre o verde até à aldeia. O jogo de luz e sombra evoca a tranquilidade familiar do regresso a casa.",
+      "medium": "Óleo sobre tela"
+    },
+    "25": {
+      "title": "Um parque de sonho",
+      "description": "Colinas, animais e flores compõem um parque imaginário. As cores luminosas e a composição lúdica evocam a liberdade da infância.",
+      "medium": "Óleo sobre tela"
+    },
+    "26": {
+      "title": "Cumes ao sol",
+      "description": "A luz do sol recorta os cumes elevados. Sob um céu azul com nuvens brancas, as montanhas mostram toda a grandeza e vitalidade da natureza.",
+      "medium": "Óleo sobre tela"
+    },
+    "27": {
+      "title": "Sussurros de outono",
+      "description": "Algumas pessoas passeiam junto à vedação de um jardim. A cor intensa das folhas caídas dá conta da chegada do outono num ambiente de sossego.",
+      "medium": "Óleo sobre tela"
+    },
+    "28": {
+      "title": "Sinfonia urbana",
+      "description": "Ao amanhecer, a estação de comboios ganha vida. Os tons amarelos, junto aos edifícios em violeta, dão à cena o pulso da cidade que desperta.",
+      "medium": "Óleo sobre tela"
+    },
+    "29": {
+      "title": "Tarde de verão",
+      "description": "Dois namorados descansam numa colina. Uma nuvem colorida parece pousar sobre a cabeça da mulher como um chapéu e dá à tarde um ar de sonho.",
+      "medium": "Óleo sobre tela"
+    },
+    "30": {
+      "title": "O refúgio secreto",
+      "description": "Umas crianças caminham de mãos dadas por um trilho cheio de cor. O jardim imaginário, pintado em tons ousados, evoca os refúgios secretos da infância.",
+      "medium": "Óleo sobre tela"
+    },
+    "31": {
+      "title": "Brincadeiras à beira-mar",
+      "description": "Na praia, as crianças pescam e brincam junto a um barco. A cena capta o lazer despreocupado de uma tarde de verão.",
+      "medium": "Óleo sobre tela"
+    },
+    "32": {
+      "title": "O prazer das águas termais",
+      "description": "No Spring City Resort de Beitou, as montanhas rodeiam as termas. A paisagem evoca o alívio e a energia que a água quente proporciona.",
+      "medium": "Óleo sobre tela"
+    },
+    "33": {
+      "title": "Banho termal à tarde",
+      "description": "De costas para quem observa, uma figura contempla o horizonte de dentro do banho. Os tons suaves e os contornos difusos traduzem a calma de deixar o pensamento vaguear.",
+      "medium": "Óleo sobre tela"
+    },
+    "34": {
+      "title": "Paisagem rural alemã",
+      "description": "As casas de uma vila de montanha dispõem-se em patamares na encosta. Entre as cores intensas sobressai o amarelo da colza em flor, que ilumina a singeleza da paisagem rural.",
+      "medium": "Óleo sobre tela"
+    },
+    "35": {
+      "title": "O jardim secreto",
+      "description": "As senhoras passeiam pelo jardim e conversam em voz baixa. O serviço de chá e os doces aguardam as visitas no sossego do jardim.",
+      "medium": "Óleo sobre tela"
+    },
+    "36": {
+      "title": "Concerto na floresta",
+      "description": "Sob a copa das árvores, músicos vestidos a rigor tocam em conjunto. A cor viva e a liberdade do traço acompanham o movimento alegre do concerto.",
+      "medium": "Óleo sobre tela"
+    },
+    "37": {
+      "title": "O jardim secreto de verão",
+      "description": "As mulheres passeiam pelo jardim, de rosto resguardado à sombra dos chapéus. A tinta espessa dá corpo à vegetação e ao calor da amizade que partilham.",
+      "medium": "Óleo sobre tela"
+    },
+    "38": {
+      "title": "Aparição do Médio Oriente",
+      "description": "O olhar profundo e as delicadas vestes de seda de uma jovem do Médio Oriente sugerem elegância e mistério, como uma rosa que floresce no deserto.",
+      "medium": "Óleo sobre tela"
+    },
+    "39": {
+      "title": "Um ramo de oliveira pela paz",
+      "description": "Sob um céu azul com nuvens brancas, uma jovem segura um ramo de oliveira. Uma luz suave envolve o seu gesto de paz para o mundo.",
+      "medium": "Óleo sobre tela"
+    },
+    "40": {
+      "title": "Ritual quotidiano",
+      "description": "O café, o pão, o jornal e a conversa dão forma à manhã. O tratamento realista e os tons quentes celebram a beleza deste ritual quotidiano.",
+      "medium": "Óleo sobre tela"
+    },
+    "41": {
+      "title": "Reflexão no campo",
+      "description": "Um homem, rodeado pelo verde do campo, deixa-se absorver pelos seus pensamentos. Ao longe, a aldeia e os caminhos prolongam o silêncio e aproximam a paisagem do seu mundo interior.",
+      "medium": "Óleo sobre tela"
+    },
+    "42": {
+      "title": "A toureira",
+      "description": "Uma toureira aguarda imóvel na arena poeirenta. A firmeza do seu olhar antes do confronto exprime a sua força e coragem.",
+      "medium": "Óleo sobre tela"
+    },
+    "43": {
+      "title": "O elegante toureiro",
+      "description": "Sobre o traje negro, o vermelho da capa parece uma chama. O contraste exprime a determinação do toureiro e a sua vontade de vencer.",
+      "medium": "Óleo sobre tela"
+    },
+    "44": {
+      "title": "Uma tarde na Grande Jatte",
+      "description": "Cópia da cena de Seurat, realizada com a sua técnica pontilhista. A relva junto à água, os vestidos coloridos e os barcos dão leveza e animação à composição.",
+      "medium": "Óleo sobre tela"
+    },
+    "45": {
+      "title": "A dama da sombrinha",
+      "description": "Uma dama de chapéu florido segura uma sombrinha amarela. A curva protetora da sombrinha recorda os braços que acolhem uma família.",
+      "medium": "Óleo sobre tela"
+    },
+    "46": {
+      "title": "Cavalheiro a descascar fruta",
+      "description": "Um cavalheiro de colete descasca uma peça de fruta diante de uma parede violeta. O gesto atento e natural confere à cena uma elegância serena.",
+      "medium": "Óleo sobre tela"
+    },
+    "47": {
+      "title": "A dama do leque",
+      "description": "Cópia de uma obra de Matisse. As cores vivas e os traços vigorosos conjugam a intensidade da cor com a calma de um pátio onde o tempo parece ter parado.",
+      "medium": "Óleo sobre tela"
+    },
+    "48": {
+      "title": "A aula de bailado",
+      "description": "Cópia em homenagem a Degas. A luz entra na sala onde um professor idoso ensina jovens de saias brancas e sapatilhas vermelhas. Os gestos das bailarinas revelam o seu entusiasmo.",
+      "medium": "Óleo sobre tela"
+    },
+    "49": {
+      "title": "Sinfonia alegre",
+      "description": "Pinceladas livres captam a orquestra em plena atuação. Na animação do conjunto, as notas parecem dançar ao ritmo da música.",
+      "medium": "Óleo sobre tela"
+    },
+    "50": {
+      "title": "O baile da natureza",
+      "description": "Flores e borboletas parecem dançar juntas. Os contrastes de cor e as pinceladas em movimento dão forma ao vigor da primavera.",
+      "medium": "Óleo sobre tela"
+    },
+    "51": {
+      "title": "Da janela, em pleno sol",
+      "description": "Uma vista de verão, observada da janela, reduz-se às suas formas essenciais. Os tons quentes dão volume à paisagem e fazem sentir a intensidade do sol.",
+      "medium": "Óleo sobre tela"
+    },
+    "52": {
+      "title": "A quinta feliz",
+      "description": "Casas de lavoura, animais e searas douradas compõem uma cena tranquila do campo em pleno verão.",
+      "medium": "Óleo sobre tela"
+    },
+    "53": {
+      "title": "Sonho da selva urbana",
+      "description": "O contraste de cores liga a arquitetura à vegetação. Entre ambas desenha-se uma melodia que acompanha o ritmo da vida urbana.",
+      "medium": "Óleo sobre tela"
+    },
+    "54": {
+      "title": "Uma festa de cores",
+      "description": "As cores primárias dividem o quadro em áreas vibrantes. Os frutos parecem reunidos para uma grande festa que exprime o entusiasmo da artista pela vida.",
+      "medium": "Óleo sobre tela"
+    },
+    "55": {
+      "title": "O pulsar da alma",
+      "description": "Amarelos e azuis entrelaçam-se num turbilhão de energia. Curvas vermelhas acentuam o movimento e a profundidade misteriosa do espaço.",
+      "medium": "Óleo sobre tela"
+    },
+    "56": {
+      "title": "Improviso junto ao Sena",
+      "description": "Um fundo azul profundo e os contornos brancos dos edifícios evocam uma tarde de brisa em Paris. Sob o olhar impressionista, a rua torna-se quase abstrata.",
+      "medium": "Óleo sobre tela"
+    },
+    "57": {
+      "title": "Um instante de quietude",
+      "description": "A porcelana e uma maçã amarela sobressaem contra um fundo azul profundo. A simplicidade da composição exprime o gosto pela beleza e pelo sossego.",
+      "medium": "Óleo sobre tela"
+    },
+    "58": {
+      "title": "Horas da tarde",
+      "description": "A luz do sol dá volume e vivacidade aos frutos e à jarra. Os tons quentes desta natureza-morta captam tanto o calor como a languidez da tarde.",
+      "medium": "Óleo sobre tela"
+    },
+    "59": {
+      "title": "Frutos em abundância",
+      "description": "Sobre a mesa de madeira acumulam-se maçãs vermelhas e laranjas. A textura da tinta dá calor e quietude a esta imagem da colheita.",
+      "medium": "Óleo sobre tela"
+    },
+    "60": {
+      "title": "As cores da vida",
+      "description": "As maçãs verdes destacam-se junto das flores de cores vivas. O contraste ousado transmite energia e amor pela vida.",
+      "medium": "Óleo sobre tela"
+    },
+    "61": {
+      "title": "Diálogo numa natureza-morta",
+      "description": "Uma bilha de barro e várias maçãs partilham a mesa. Entre as cores intensas, parecem contar umas às outras uma história de paz e de continuidade da vida.",
+      "medium": "Óleo sobre tela"
+    },
+    "62": {
+      "title": "Rapsódia de verão",
+      "description": "Flores de um vermelho ardente e tons intensos captam o verão no auge do calor, pleno de paixão e de energia juvenil.",
+      "medium": "Óleo sobre tela"
+    },
+    "63": {
+      "title": "Um festim de flores",
+      "description": "Flores, folhagem e frutos compõem um hino à vida. A intensidade da cor evoca o sol de verão e o perfume das flores abertas.",
+      "medium": "Óleo sobre tela"
+    },
+    "64": {
+      "title": "A vida em flor",
+      "description": "Rosas e tulipas sobressaem numa jarra azul. As camadas espessas de tinta dão relevo às flores e transmitem calor, esperança e vitalidade.",
+      "medium": "Óleo sobre tela"
+    },
+    "65": {
+      "title": "Quietude junto à janela",
+      "description": "Uma luz suave entra pela janela e incide sobre as plantas e os livros. Os traços simples dão ao quarto uma calma acolhedora.",
+      "medium": "Óleo sobre tela"
+    },
+    "66": {
+      "title": "Tarde de verão",
+      "description": "A vivacidade das flores contrasta com a imobilidade de uma garrafa. A luz reúne-as numa tarde de sol que convida ao descanso.",
+      "medium": "Óleo sobre tela"
+    },
+    "67": {
+      "title": "A languidez da tarde",
+      "description": "Flores e uma figura em repouso destacam-se contra o fundo azul. O encontro destes motivos dá à cena uma intimidade calorosa e serena.",
+      "medium": "Óleo sobre tela"
+    },
+    "68": {
+      "title": "Flores em todo o seu esplendor",
+      "description": "Pinceladas espessas delineiam um cesto de flores. Grandes manchas de cor dão-lhe força e exprimem a vitalidade do verão.",
+      "medium": "Óleo sobre tela"
+    },
+    "69": {
+      "title": "Um recanto em flor",
+      "description": "O vermelho domina este recanto tranquilo, pontuado de verde. O contraste exprime a alegria de descobrir a beleza no quotidiano.",
+      "medium": "Óleo sobre tela"
+    },
+    "70": {
+      "title": "O afeto entre avós e netos",
+      "description": "A obra retrata a profunda ligação que une avós e netos.",
+      "medium": "Óleo sobre tela"
+    },
+    "71": {
+      "title": "Uma rede de boa sorte",
+      "description": "A rede simboliza o desejo de colher boa sorte ao longo do ano.",
+      "medium": "Óleo sobre tela"
+    },
+    "72": {
+      "title": "Mulher absorta na leitura",
+      "description": "O quadro capta um instante silencioso de concentração.",
+      "medium": "Óleo sobre tela"
+    },
+    "73": {
+      "title": "Conversa entre laranjas e maçãs",
+      "description": "As laranjas e as maçãs parecem dialogar entre si.",
+      "medium": "Óleo sobre tela"
+    },
+    "100": {
+      "title": "À pesca junto à ribeira tranquila",
+      "description": "Uma tarde sossegada ganha vida junto à água. O amarelo intenso da ponte contrasta com os azuis revoltos da ribeira. Entre essas cores, um pescador solitário aguarda, ao ritmo paciente da pesca.",
+      "medium": "Óleo sobre tela"
+    },
+    "101": {
+      "title": "Sussurros do caminho rural",
+      "description": "Um caminho convida a entrar pelos campos banhados de sol. As pinceladas espessas e expressivas dão vida às searas douradas e ao casal que passeia. A cena evoca a liberdade e a beleza simples de um passeio pelo campo, recordado com nostalgia.",
+      "medium": "Óleo sobre tela"
+    }
+  },
+  "exhibitions": {
+    "24b97916-c394-422f-bdea-626a6fb9f3b6": {
+      "title": "Anos de luz e sombra · Exposição individual de pintura a óleo de Belinda FC Lo",
+      "description": "Em 2024, Belinda FC Lo apresentou na Biblioteca Rinconada, em Palo Alto, uma seleção de óleos que cruza as suas vivências em Taiwan e nos Estados Unidos. Os quadros vão da imponência das paisagens geotérmicas de Yellowstone à ternura dos momentos partilhados entre mãe e filho. Através do óleo sobre tela, a artista capta os reflexos fugazes da luz e da memória. O conjunto convida a contemplar a grandeza da natureza e a beleza discreta e duradoura do espírito humano.",
+      "venue": "Biblioteca Rinconada de Palo Alto",
+      "location": "1213 Newell Rd, Palo Alto, CA 94303",
+      "country": "Estados Unidos"
+    },
+    "2bc9a0f4-aa8e-4ba2-a52f-ea327fc5da19": {
+      "title": "Uma viagem romântica · Exposição individual de pintura a óleo de Belinda FC Lo",
+      "description": "A exposição individual «Uma viagem romântica», de 2024, reuniu óleos que Belinda FC Lo pintou nesse ano e nos anos que o precederam. A seleção funciona como um caderno de viagem em imagens e dá a conhecer o olhar romântico da artista através da sua pincelada impressionista.\n\nAs obras evocam os seus primeiros anos de intensa produção, das montanhas tranquilas de Taiwan às paisagens que descobriu nas viagens pelos Estados Unidos. Seja num caminho rural banhado de sol ou na quietude de uma vila costeira, cada quadro revela o encanto que encontra no quotidiano e no extraordinário. Esta exposição assinalou um marco no seu percurso, pelo domínio da luz e pela capacidade de conservar sobre a tela uma beleza fugaz.",
+      "venue": "Sede administrativa do Distrito Central de Taichung",
+      "location": "Sala de exposições da sede do Distrito Central, Taichung, Taiwan",
+      "country": "Taiwan"
+    },
+    "5343f45e-87f9-4460-b51a-8076d28db1b9": {
+      "title": "Diálogo com a natureza · Pintura a óleo de Belinda FC Lo",
+      "description": "Ao longo de fevereiro de 2026, a Biblioteca de Los Altos acolheu uma exposição individual de Belinda FC Lo. A seleção explora, em cores vivas, a relação entre a terra e a memória. Dos cumes verdes e enevoados de Taiwan às paisagens douradas dos parques nacionais norte-americanos, a pincelada vigorosa da artista capta a beleza fugaz da natureza. A exposição aproxima duas culturas, entre o sossego dos campos da sua terra natal e as paisagens que a maravilharam nas viagens pelos Estados Unidos.",
+      "venue": "Biblioteca de Los Altos (condado de Santa Clara)",
+      "location": "13 S San Antonio Rd, Los Altos, CA 94022",
+      "country": "Estados Unidos"
+    },
+    "69036fc8-66be-4667-aaa8-a173c75288ef": {
+      "title": "Reflexos ao sol · Exposição individual de Belinda FC Lo na Biblioteca de Saratoga",
+      "description": "Em 2025, a exposição individual «Reflexos ao sol» encheu de luz e cor a Biblioteca de Saratoga. Os quinze óleos que a compunham ligavam os dois lugares a que Belinda FC Lo chama casa, entre o verde das paisagens de Taiwan e as vistas douradas da Califórnia banhada de sol.\n\nCada quadro detinha-se num brilho passageiro, da luz da manhã a dançar sobre um porto tranquilo aos raios de sol que atravessam as folhas num caminho rural. Pela sua pincelada impressionista, a artista convida a abrandar o passo e a encontrar alegria na beleza simples da natureza. Na espera paciente de um pescador ou no calor de um abraço em família, estas quinze obras transmitem serenidade e um profundo amor pela vida.",
+      "venue": "Biblioteca de Saratoga (condado de Santa Clara)",
+      "location": "13650 Saratoga Avenue, Saratoga, CA 95070",
+      "country": "Estados Unidos"
+    },
+    "7cccd4b2-6349-48a8-b229-a0503473ab2d": {
+      "title": "Em serena liberdade · Primeira exposição individual de Belinda FC Lo",
+      "description": "Esta primeira exposição individual, realizada em 2023, assinalou a estreia pública de Belinda FC Lo como pintora a óleo. Reuniu exclusivamente obras concluídas até ao final de 2022 e ofereceu uma visão de conjunto dos seus anos de formação.\n\nDos estudos de natureza-morta às paisagens evocativas de Taiwan, as primeiras obras permitem acompanhar a descoberta da natureza, o domínio crescente da pintura a óleo e o interesse da artista pela luz e pela emoção. A exposição celebrou as suas origens e os anos de dedicação e observação silenciosa que deram forma ao seu estilo impressionista.",
+      "venue": "Sede administrativa do Distrito Central de Taichung",
+      "location": "Sala de exposições da sede do Distrito Central, Taichung, Taiwan",
+      "country": "Taiwan"
+    },
+    "be4bca82-ec81-4196-8375-9c914e6b24a5": {
+      "title": "Ondas cintilantes · Fiel ao primeiro impulso",
+      "description": "Nesta exposição individual, Belinda FC Lo apresenta um conjunto de 73 óleos que assinala um marco no seu percurso. «Ondas cintilantes» alude ao jogo sempre mutável da luz que distingue a sua pintura impressionista. «Fiel ao primeiro impulso» exprime a dedicação com que procura captar a alma dos seus temas.\n\nAs obras nasceram da sua vida em Taiwan e das suas viagens pelos Estados Unidos, dos cumes enevoados da terra natal às vistas douradas dos parques nacionais norte-americanos. Os 73 quadros compõem um diário visual de anos de observação atenta. Em delicados estudos de flores como em paisagens amplas, a artista descobre no quotidiano momentos de uma beleza cintilante.",
+      "venue": "Centro de Artes do Distrito de Tun, Taichung, Galeria A",
+      "location": "N.º 201, Daxing Rd., distrito de Taiping, Taichung 411012, Taiwan",
+      "country": "Taiwan"
+    }
+  },
+  "about": {
+    "19e283de-b9a6-4f3f-89d0-3affd97ac3f0": {
+      "bio": "Belinda FC Lo (羅鳳貞) é uma pintora cuja obra a óleo explora a relação entre a luz, a cor e a emoção. Vive em Taiwan e encontra na natureza grande parte da sua inspiração. Pinta as montanhas verdes e as paisagens rurais tranquilas da sua terra, bem como os lugares que conheceu nas suas numerosas viagens pelos Estados Unidos.\n\nAlia uma técnica de raiz clássica a um olhar contemporâneo sobre a composição. Os seus quadros convidam a demorar o olhar e a estabelecer uma relação pessoal com o que se vê. A atenção minuciosa ao pormenor confere a cada obra um carácter simultaneamente íntimo e intemporal.\n\nFormada na tradição da pintura a óleo, desenvolveu um estilo próprio que concilia o realismo com subtis traços impressionistas. A sua paleta reflete o carácter de cada lugar, dos cumes enevoados de Taiwan aos horizontes dourados do Oeste americano.\n\nA sua obra tem sido exposta em Taiwan e em galerias, salas de exposições e bibliotecas da região da baía de São Francisco. Integra coleções privadas em vários países."
+    }
+  }
+}
