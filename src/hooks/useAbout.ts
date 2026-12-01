@@ -1,3 +1,4 @@
+import { readGallery, tursoEnabled } from "@/lib/gallery";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -16,6 +17,7 @@ export const useAbout = () => {
     return useQuery({
         queryKey: ["about"],
         queryFn: async () => {
+            if (tursoEnabled) return readGallery<AboutContent | null>("about");
             const { data, error } = await supabase
                 .from("about")
                 .select("*")

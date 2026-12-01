@@ -19,6 +19,7 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { deleteGalleryItem, saveAbout, saveExhibition, savePainting } from "@/lib/galleryMutations";
 import { useToast } from "@/hooks/use-toast";
 import { usePaintings, Painting } from "@/hooks/usePaintings";
 import { useExhibitions, Exhibition } from "@/hooks/useExhibitions";
@@ -105,46 +106,10 @@ const Admin = () => {
     const handlePaintingSubmit = async (data: PaintingFormData) => {
         setIsSubmitting(true);
         try {
+            await savePainting(data, selectedPainting?.id);
+            toast({ title: selectedPainting ? "Painting updated successfully" : "Painting added successfully" });
             if (selectedPainting) {
-                // Update existing painting
-                const { error } = await supabase
-                    .from("paintings")
-                    .update({
-                        title: data.title,
-                        title_tw: data.title_tw || null,
-                        description: data.description || null,
-                        description_tw: data.description_tw || null,
-                        medium: data.medium || null,
-                        medium_tw: data.medium_tw || null,
-                        dimensions: data.dimensions || null,
-                        year: data.year,
-                        image_url: data.image_url,
-                        category: data.category || null,
-                        is_featured: data.is_featured,
-                        updated_at: new Date().toISOString(),
-                    })
-                    .eq("id", selectedPainting.id);
-
-                if (error) throw error;
-                toast({ title: "Painting updated successfully" });
-            } else {
-                // Create new painting
-                const { error } = await supabase.from("paintings").insert({
-                    title: data.title,
-                    title_tw: data.title_tw || null,
-                    description: data.description || null,
-                    description_tw: data.description_tw || null,
-                    medium: data.medium || null,
-                    medium_tw: data.medium_tw || null,
-                    dimensions: data.dimensions || null,
-                    year: data.year,
-                    image_url: data.image_url,
-                    category: data.category || null,
-                    is_featured: data.is_featured,
-                });
-
-                if (error) throw error;
-                toast({ title: "Painting added successfully" });
+                queryClient.invalidateQueries({ queryKey: ["painting", String(selectedPainting.id)] });
             }
 
             queryClient.invalidateQueries({ queryKey: ["paintings"] });
@@ -176,86 +141,9 @@ const Admin = () => {
     const handleExhibitionSubmit = async (data: ExhibitionFormData) => {
         setIsSubmitting(true);
         try {
-            let exhibitionId = selectedExhibition?.id;
-
+            await saveExhibition(data, selectedExhibition?.id);
             if (selectedExhibition) {
-                // Update existing exhibition
-                const { error } = await supabase
-                    .from("exhibitions")
-                    .update({
-                        title: data.title,
-                        title_tw: data.title_tw || null,
-                        description: data.description || null,
-                        description_tw: data.description_tw || null,
-                        venue: data.venue || null,
-                        venue_tw: data.venue_tw || null,
-                        location: data.location || null,
-                        location_tw: data.location_tw || null,
-                        start_date: data.start_date || null,
-                        end_date: data.end_date || null,
-                        poster_url: data.poster_url,
-                        external_link: data.external_link || null,
-                        country: data.country || "USA",
-                        artworks_count: data.artworks_count || null,
-                        updated_at: new Date().toISOString(),
-                    })
-                    .eq("id", selectedExhibition.id);
-
-                if (error) throw error;
-                toast({ title: "Exhibition details updated" });
-            } else {
-                // Create new exhibition
-                const { data: newExhibition, error } = await supabase
-                    .from("exhibitions")
-                    .insert({
-                        title: data.title,
-                        title_tw: data.title_tw || null,
-                        description: data.description || null,
-                        description_tw: data.description_tw || null,
-                        venue: data.venue || null,
-                        venue_tw: data.venue_tw || null,
-                        location: data.location || null,
-                        location_tw: data.location_tw || null,
-                        start_date: data.start_date || null,
-                        end_date: data.end_date || null,
-                        poster_url: data.poster_url,
-                        external_link: data.external_link || null,
-                        country: data.country || "USA",
-                        artworks_count: data.artworks_count || null,
-                    })
-                    .select()
-                    .single();
-
-                if (error) throw error;
-                exhibitionId = newExhibition.id;
-                toast({ title: "Exhibition created successfully" });
-            }
-
-            // Sync Photos (Delete all -> Re-insert strategy)
-            if (exhibitionId) {
-                // 1. Delete existing photos
-                const { error: deleteError } = await supabase
-                    .from("exhibition_photos")
-                    .delete()
-                    .eq("exhibition_id", exhibitionId);
-
-                if (deleteError) throw deleteError;
-
-                // 2. Insert new photos
-                if (data.photos.length > 0) {
-                    const photosToInsert = data.photos.map((p, index) => ({
-                        exhibition_id: exhibitionId,
-                        image_url: p.image_url,
-                        dimensions: p.dimensions || null,
-                        sort_order: index
-                    }));
-
-                    const { error: insertError } = await supabase
-                        .from("exhibition_photos")
-                        .insert(photosToInsert);
-
-                    if (insertError) throw insertError;
-                }
+                queryClient.invalidateQueries({ queryKey: ["exhibition", selectedExhibition.id] });
             }
 
             queryClient.invalidateQueries({ queryKey: ["exhibitions"] });
@@ -278,35 +166,8 @@ const Admin = () => {
     const handleAboutSubmit = async (data: AboutFormData) => {
         setIsSubmitting(true);
         try {
-            if (about) {
-                // Update existing about
-                const { error } = await supabase
-                    .from("about")
-                    .update({
-                        bio: data.bio,
-                        bio_tw: data.bio_tw || null,
-                        artist_statement: data.artist_statement || null,
-                        artist_statement_tw: data.artist_statement_tw || null,
-                        profile_image_url: data.profile_image_url || null,
-                        updated_at: new Date().toISOString(),
-                    })
-                    .eq("id", about.id);
-
-                if (error) throw error;
-                toast({ title: "About page updated successfully" });
-            } else {
-                // Create new about entry
-                const { error } = await supabase.from("about").insert({
-                    bio: data.bio,
-                    bio_tw: data.bio_tw || null,
-                    artist_statement: data.artist_statement || null,
-                    artist_statement_tw: data.artist_statement_tw || null,
-                    profile_image_url: data.profile_image_url || null,
-                });
-
-                if (error) throw error;
-                toast({ title: "About page created successfully" });
-            }
+            await saveAbout(data, about?.id);
+            toast({ title: about ? "About page updated successfully" : "About page created successfully" });
 
             queryClient.invalidateQueries({ queryKey: ["about"] });
         } catch (error: any) {
@@ -336,9 +197,8 @@ const Admin = () => {
 
         try {
             const table = itemToDelete.type === "painting" ? "paintings" : "exhibitions";
-            const { error } = await supabase.from(table).delete().eq("id", itemToDelete.id);
-
-            if (error) throw error;
+            await deleteGalleryItem(table, itemToDelete.id);
+            queryClient.invalidateQueries({ queryKey: [itemToDelete.type, String(itemToDelete.id)] });
 
             toast({
                 title: `${itemToDelete.type === "painting" ? "Painting" : "Exhibition"} deleted`,

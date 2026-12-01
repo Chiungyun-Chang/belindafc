@@ -1,3 +1,4 @@
+import { readGallery, tursoEnabled } from "@/lib/gallery";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -34,6 +35,7 @@ export const useExhibitions = () => {
   return useQuery({
     queryKey: ["exhibitions"],
     queryFn: async () => {
+      if (tursoEnabled) return readGallery<Exhibition[]>("exhibitions");
       const { data, error } = await supabase
         .from("exhibitions")
         .select("*, exhibition_photos(*)")
@@ -52,6 +54,7 @@ export const useExhibition = (id: string) => {
   return useQuery({
     queryKey: ["exhibition", id],
     queryFn: async () => {
+      if (tursoEnabled) return readGallery<Exhibition | null>("exhibitions", id);
       const { data, error } = await supabase
         .from("exhibitions")
         .select("*, exhibition_photos(*)")
